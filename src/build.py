@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Builds the Carbon Heading static site into ../site"""
+import json, os, html, datetime
+from pages import PAGES, BASE, UPDATED
+
+ROOT = os.path.join(os.path.dirname(__file__), '..', 'site')
+LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 0H35L48 13V38A10 10 0 0 1 38 48H10A10 10 0 0 1 0 38V10A10 10 0 0 1 10 0Z" fill="currentColor"/>'
+        '<path class="lt" d="M17.09 33.26Q15.00 33.26 13.50 32.37Q12.00 31.47 11.19 29.89Q10.39 28.31 10.39 26.23Q10.39 24.13 11.20 22.55Q12.01 20.96 13.51 20.07Q15.02 19.18 17.09 19.18Q18.87 19.18 20.21 19.82Q21.55 20.47 22.33 21.64Q23.11 22.81 23.18 24.40H19.62Q19.52 23.72 19.20 23.20Q18.88 22.69 18.36 22.41Q17.84 22.13 17.14 22.13Q16.26 22.13 15.61 22.60Q14.95 23.07 14.59 23.98Q14.23 24.89 14.23 26.18Q14.23 27.48 14.59 28.41Q14.95 29.33 15.61 29.82Q16.26 30.31 17.14 30.31Q18.12 30.31 18.79 29.69Q19.46 29.08 19.62 27.99H23.18Q23.10 29.55 22.34 30.74Q21.58 31.93 20.25 32.60Q18.92 33.26 17.09 33.26Z M27.19 25.11V33.0H23.42V14.81H27.07V21.78H27.24Q27.70 20.57 28.73 19.87Q29.77 19.18 31.32 19.18Q32.73 19.18 33.79 19.79Q34.86 20.41 35.45 21.56Q36.04 22.70 36.04 24.32V33.0H32.26V24.99Q32.26 23.73 31.61 23.02Q30.97 22.31 29.81 22.31Q29.03 22.31 28.45 22.65Q27.86 22.99 27.53 23.61Q27.19 24.23 27.19 25.11Z" fill="#F6F6F7"/></svg>')
+
+ORG = {"@type": "ProfessionalService", "@id": BASE + "#org", "name": "Carbon Heading", "url": BASE,
+       "logo": BASE + "assets/logo.png", "email": "hello@carbonheading.com",
+       "description": "EU ETS compliance advisers for aircraft operators and ship owners: threshold checks, monitoring plans and readiness for the 2029 changes.",
+       "areaServed": "Europe", "address": {"@type": "PostalAddress", "addressCountry": "MT"},
+       "knowsAbout": ["EU Emissions Trading System", "EU ETS aviation", "EU ETS maritime", "MRV", "CORSIA", "FuelEU Maritime"]}
+
+def nav(active):
+    items = [('aviation.html', 'Aviation', ''), ('marine.html', 'Marine', ''), ('services.html', 'Services', ''), ('guides.html', 'Guides', 'opt'), ('about.html', 'About', 'opt')]
+    links = ''.join(f'<a class="l {c}" href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t, c in items)
+    return (f'<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap">'
+            f'<a class="logo" href="index.html" aria-label="Carbon Heading home">{LOGO}Carbon Heading</a>{links}<a class="btn go" href="contact.html?service=check">Free threshold check</a></div></header>')
+
+def mbar(file):
+    if file == 'contact.html': return ''
+    check = 'aviation.html#check' if file not in ('marine.html',) else 'marine.html#check'
+    if file in ('aviation.html', 'marine.html'): check = '#check'
+    if file == 'index.html': check = '#quick'
+    if file in ('services.html', 'contact.html'): check = 'services.html#chooser' if file == 'contact.html' else '#chooser'
+    return f'<div class="mbar noprint"><a class="btn go" href="{check}">Run the check</a><a class="btn line" href="services.html">Services</a></div>'
+
+
+
+PLIMSOLL = '<svg class="plimsoll" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 10h18" stroke="currentColor" stroke-width="1.6"/></svg>'
+FOOTER = f'''<footer><div class="wrap"><div class="g">
+<div><a class="logo" href="index.html">{LOGO}Carbon Heading</a><p>Independent EU ETS advisers for aircraft operators and ship owners. Based in Malta, working across Europe.</p><p>Our calculators run in your browser. Your logs are never uploaded, stored or tracked.</p></div>
+<div><h3>Aviation</h3><ul><li><a href="aviation.html">Aviation threshold check</a></li><li><a href="eu-ets-1000-tonne-threshold.html">The 1,000 t threshold</a></li><li><a href="eu-ets-business-aviation-compliance.html">What compliance involves</a></li><li><a href="leon-eu-ets-export.html">Exporting from Leon</a></li></ul></div>
+<div><h3>Marine <span title="The Plimsoll mark: the sea's original line you must not cross." >{PLIMSOLL}</span></h3><ul><li><a href="marine.html">Marine ETS check</a></li><li><a href="eu-ets-superyachts.html">EU ETS for yachts</a></li><li><a href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="services.html">Services and prices</a></li><li><a href="about.html">About</a></li><li><a href="readiness-checklist.html">2029 readiness checklist</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy and disclaimer</a></li></ul></div>
+</div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading · Screening estimates, not legal advice</span><span class="metar" id="metar"></span></div></div></footer>'''
+
+def page(p):
+    url = BASE + ('' if p['file'] == 'index.html' else p['file'])
+    graph = [ORG] + json.loads(html.unescape(json.dumps(p.get('ld', []))))
+    if p.get('crumbs'):
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + ('' if h == 'index.html' else h)} for i, (n, h) in enumerate(p['crumbs'])]})
+    if p.get('faq'):
+        graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in p['faq']]})
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=None).replace('</', '<\\/')
+    robots = '<meta name="robots" content="noindex">' if p.get('noindex') else '<meta name="robots" content="index,follow,max-image-preview:large">'
+    scripts = ''.join(f'<script src="assets/{s}" defer></script>' for s in p.get('scripts', []))
+    t = html.escape(html.unescape(p['title'])); d = html.escape(html.unescape(p['desc']))
+    return f'''<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t}</title>
+<meta name="description" content="{d}">
+<link rel="canonical" href="{url}">
+{robots}
+<meta name="theme-color" content="#F6F6F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#021932" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Carbon Heading">
+<meta property="og:type" content="{p.get('ogtype','website')}">
+<meta property="og:title" content="{html.escape(html.unescape(p.get('og', p['title'])))}">
+<meta property="og:description" content="{d}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preload" href="assets/fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+{scripts}
+<script type="application/ld+json">{ld}</script>
+</head>
+<body>
+{nav(p['file'])}
+<main id="main">
+{p['body']}
+</main>
+{FOOTER}
+{mbar(p['file'])}
+</body>
+</html>
+'''
+
+def main():
+    for p in PAGES:
+        with open(os.path.join(ROOT, p['file']), 'w') as f:
+            f.write(page(p))
+    urls = [p for p in PAGES if not p.get('noindex')]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        f'  <url><loc>{BASE}{"" if p["file"] == "index.html" else p["file"]}</loc><lastmod>{UPDATED}</lastmod><priority>{p.get("prio","0.7")}</priority></url>\n' for p in urls) + '</urlset>\n'
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+    fav = LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace('currentColor', '#021932').replace(' class="lt"', '')
+    open(os.path.join(ROOT, 'assets', 'favicon.svg'), 'w').write(fav)
+    print('built', len(PAGES), 'pages')
+
+if __name__ == '__main__':
+    main()
