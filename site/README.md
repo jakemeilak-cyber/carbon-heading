@@ -15,7 +15,6 @@ See the Carbon Heading handbook for everything else.
 - Colours: navy #021932, paper #F6F6F7, slate #5B6676, rule #DFE2E6, mist #E9EDF1. Red #B42318 and green #157347 only mark covered or exempt results.
 - Type: Inter Tight for headings and figures, Inter for body and UI, both self-hosted in assets/fonts.
 - Motif: the same 45-degree cut corner on filled buttons, the quick-check panel, dark side panels and the highlighted price.
-- Photos: our own, in assets/img as WebP, cropped and saved fresh so no camera or GPS metadata is published. Shots that show an airline livery are not used.
 
 ## Services
 The service catalogue (names, prices, what is included) lives in one list, SERVICES in src/pages.py. It drives the services page, the "Which service do you need?" chooser, the home page teaser and the service options on the contact form. Change a price there and rebuild.
