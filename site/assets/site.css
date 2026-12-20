@@ -526,3 +526,54 @@ table.compare tr.tot th,table.compare tr.tot td{font-weight:600;border-top:1px s
 #done .wait a::after{content:"";width:8px;height:8px;border-top:1.5px solid var(--ink);border-right:1.5px solid var(--ink);transform:rotate(45deg);margin-right:6px}
 #done .wait a:hover{color:var(--ink2);text-decoration:underline}
 @media(max-width:600px){#done{padding:30px 24px}}
+.inst .costline{margin:10px 0 0;font:500 14.5px/1.45 var(--ui);color:var(--dktext)}.inst .costline:empty{display:none}
+/* lead capture forms */
+.emailres{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:10px;max-width:560px}
+.emailres .erh{margin:0;font:600 15px var(--ui);color:var(--ink)}
+.erow,.arow{display:flex;gap:8px;flex-wrap:wrap}
+.erow input,.arow input{flex:1 1 220px;min-height:46px}
+.arow select{flex:0 0 140px;min-height:46px}
+.emailres .chk,.alerts .chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink2)}
+.emailres .chk input,.alerts .chk input{margin-top:3px;flex:none}
+.erst{margin:0;font:500 14px var(--ui);color:var(--ink2)}.erst:empty{display:none}
+.hpf{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.emailres.dark{border-top-color:var(--dkline);max-width:none}
+.emailres.dark .erh,.emailres.dark .chk{color:var(--dktext)}
+.emailres.dark .erst{color:var(--dktext)}.emailres.dark .erst a{color:#fff}
+.emailres.dark input[type=email]{background:var(--dk2);border:1px solid var(--dkline);color:#fff;height:46px;padding:0 12px;border-radius:var(--r)}
+.emailres.dark input[type=email]::placeholder{color:var(--dksub)}
+.emailres.dark button{--bf:#fff;color:var(--ink)}
+.alertsband{background:var(--shoal)}
+.alerts{display:grid;gap:12px}
+.alertsbox p{font-size:15px;color:var(--ink2);margin:0 0 12px}
+.alertsbox .arow select{flex-basis:100%}
+.alertsbox .arow button{flex:1 1 100%}
+.emailres:not(.dark) input[type=email],.alerts input[type=email],.alerts select{height:46px;padding:0 12px;border:1px solid #C9CED5;border-radius:var(--r);background:var(--card);font:500 15.5px var(--ui);color:var(--ink)}
+.alerts select{-webkit-appearance:none;appearance:none;padding-right:34px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235B6676' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.emailres:not(.dark) input[type=email]:focus,.alerts input[type=email]:focus,.alerts select:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px var(--shoal-d)}
+.emailres input::placeholder,.alerts input::placeholder{color:var(--soft)}
+.alerts .chk input,.emailres .chk input{width:18px;height:18px;accent-color:var(--ink)}
+/* law updates */
+.updates{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.upd{padding:28px 0;border-bottom:1px solid var(--line)}
+.upd .when{margin:0 0 6px;font:600 14px var(--ui);color:var(--muted)}
+.upd h2{font-size:24px;margin:0 0 10px}
+.upd p{margin:0 0 10px;color:var(--ink2);max-width:680px}
+.upd .src{font-size:14px;color:var(--muted)}
+/* authority finder */
+.finder fieldset{border:0;margin:0 0 16px;padding:0}
+.finder legend{font:600 14px var(--ui);color:var(--dktext);margin-bottom:8px;padding:0}
+.finder .opts{display:flex;flex-wrap:wrap;gap:8px}
+.finder .opts label{position:relative;cursor:pointer}
+.finder .opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.finder .opts span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--dkline);border-radius:var(--r);font:500 15px var(--ui);color:var(--dktext)}
+.finder .opts input:checked+span{background:#fff;border-color:#fff;color:var(--ink)}
+.finder .opts input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+.finder .csel{display:grid;gap:8px;font:600 14px var(--ui);color:var(--dktext)}
+.finder .fout{margin-top:18px;border-top:1px solid var(--dkline);padding-top:16px}
+.finder .rule{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--dktext)}
+.finder .rule a,.finder .nm a{color:#fff}
+.finder .ans{background:var(--dk2);border-radius:var(--r);padding:16px 18px}
+.finder .ans .small{margin:0;color:var(--dksub);font-size:13.5px}
+.finder .nm{margin:4px 0 6px;font:600 20px/1.25 var(--display);letter-spacing:-.02em;color:#fff}
+.finder h2{margin-bottom:18px}

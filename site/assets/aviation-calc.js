@@ -71,7 +71,7 @@
     } else if ((a.zone === 'ch' || a.zone === 'uk') && bE) {
       r.fullScope = true; r.covered = false; r.label = (a.zone === 'ch' ? 'Switzerland' : 'UK') + ' to EEA (not EU ETS)';
     } else if (aE || bE) {
-      r.fullScope = true; r.covered = false; r.label = aE ? 'EEA to non-EEA (exempt 2024-28)' : 'Non-EEA to EEA (exempt 2024-28)';
+      r.fullScope = true; r.covered = false; r.label = aE ? 'EEA to non-EEA (counts, no surrender today)' : 'Non-EEA to EEA (counts, no surrender today)';
     } else {
       r.label = 'Outside EEA';
     }

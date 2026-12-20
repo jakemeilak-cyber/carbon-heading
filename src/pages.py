@@ -1,8 +1,8 @@
 EMAIL = 'hello@carbonheading.com'
 import json, html
 BASE = 'https://carbonheading.com/'
-UPDATED = '2026-12-16'
-UPDATED_TEXT = '16 December 2026'
+UPDATED = '2026-12-20'
+UPDATED_TEXT = '20 December 2026'
 PAGES = []
 
 def add(**p):
@@ -26,12 +26,37 @@ def quick(mode='air', today=True):
 <div class="sea" hidden><div class="grid2" style="margin-bottom:12px"><label>Vessel type<select class="mt"><option value="yacht_private">Private yacht</option><option value="yacht_commercial">Charter yacht</option><option value="general">General cargo</option><option value="offshore">Offshore / supply</option><option value="tanker">Tanker</option><option value="ropax">Ferry / ro-pax</option></select></label><label>Length, m<input class="ml" type="number" min="0" value="45" inputmode="decimal"></label></div>
 <div class="grid2"><label>Fuel a year, litres<input class="mf" type="number" min="0" step="1000" value="300000" inputmode="numeric"></label><label>Gross tonnage<input class="mg" type="number" min="0" value="499" inputmode="numeric"></label></div></div>
 <div class="readline"><span class="num">0</span><span class="u">t CO2 a year, estimated</span></div>
+<p class="costline" aria-live="polite"></p>
 <div class="tape" aria-hidden="true"><div class="bar"></div><div class="tk tk1" style="left:33.3%"><span>1,000 t</span></div><div class="tk" style="left:66.6%"><span>10,000 t</span></div><div class="tk" style="left:79.9%"><span>25,000 t</span></div><div class="ptr" style="left:0"></div></div>
 <dl class="stand" aria-live="polite"><div><dt class="r1">Today</dt><dd class="s1"></dd></div><div><dt class="r2">From 2029, as proposed</dt><dd class="s2"></dd></div></dl>
 <p class="fine"></p>
 <a class="btn go full" href="aviation.html#check">Check with your flight log</a>
+{emailres(True)}
 <p class="egg" aria-live="polite"></p>
 </div>"""
+
+def emailres(dark=False):
+    """'Email me this result' form. The server writes the email from the numbers the calculator passes, never from page text."""
+    return f"""<form class="emailres{' dark' if dark else ''}" novalidate><p class="erh">Email me this result</p>
+<div class="erow"><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Your email address" required><button type="submit">Send</button></div>
+<label class="chk"><input type="checkbox" name="alerts"><span>Also email me when the rules change</span></label>
+<label class="chk"><input type="checkbox" name="follow"><span>Carbon Heading may follow up about this result</span></label>
+<input class="hpf" name="ch_botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" data-lpignore="true" data-1p-ignore>
+<p class="erst" role="status"></p></form>"""
+
+def alerts(sector='both', compact=False):
+    opts = ''.join(f'<option value="{v}"{" selected" if v == sector else ""}>{t}</option>' for v, t in (('aviation', 'Aviation'), ('marine', 'Marine'), ('both', 'Both')))
+    form = f"""<form class="alerts" novalidate>
+<div class="arow"><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Your email address" required><select name="sector" aria-label="Sector">{opts}</select><button type="submit">Sign me up</button></div>
+<label class="chk"><input type="checkbox" name="consent" required><span>Email me EU ETS rule changes for my sector. Unsubscribe any time.</span></label>
+<input class="hpf" name="ch_botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" data-lpignore="true" data-1p-ignore>
+<p class="erst" role="status"></p></form>"""
+    if compact:
+        return f'<div class="panel alertsbox"><h3>Get an email when the rules change</h3><p>A vote, a deal or a new deadline. Nothing else.</p>{form}</div>'
+    return f"""<section id="alerts" class="alertsband"><div class="wrap duo">
+<div><h2>Get an email when the rules change</h2><p class="muted" style="margin-top:14px">Parliament votes early in 2027 and EU ministers are still negotiating. We email you when something changes for your sector: a vote, a deal or a new deadline. Nothing else.</p></div>
+<div>{form}</div></div></section>
+"""
 
 def why_now(sector='air'):
     sea = sector == 'sea'
@@ -76,7 +101,7 @@ def article(file, title, h1, desc, crumb, lede, body, aside, sources, faq=None, 
 {body}
 <p class="src">Sources: {src}. This guide is general information, not legal advice.</p>
 </article>
-<aside class="aside">{aside}<div class="panel"><h3>Keep reading</h3><ul>{rel}</ul></div></aside></div></div>"""
+<aside class="aside">{aside}{alerts(compact=True)}<div class="panel"><h3>Keep reading</h3><ul>{rel}</ul></div></aside></div></div>"""
     if faq:
         b += faq_html(faq, 'Common questions')
     b += BAND
@@ -91,15 +116,15 @@ MA_ASIDE = """<div class="panel dark"><h3>Is your vessel in scope?</h3><p>Enter 
 
 ROUTE = f"""<div class="route">
 <div class="wp done"><div class="when">17 July 2026</div><h3>Commission proposal</h3><p>One 1,000 t threshold for aircraft operators. Selected ship types from 400 GT from 2031.</p></div>
-<div class="wp done"><div class="when">December 2026</div><h3>Positions taken</h3><p>EU ministers agree their position on 11 December. Parliament&#39;s environment committee adds private yachts over 24 m.</p></div>
-<div class="wp next"><div class="when">Early 2027</div><h3>Plenary vote and deal</h3><p>Parliament votes in January or February, then negotiates the final text with the Council.</p></div>
+<div class="wp done"><div class="when">December 2026</div><h3>First positions</h3><p>Parliament&#39;s environment committee adds private yachts over 24 m. EU ministers fail to agree their position on 11 December, so talks continue.</p></div>
+<div class="wp next"><div class="when">2027</div><h3>Positions and deal</h3><p>Parliament votes in plenary, expected in January or February. Ministers try again for a Council position, then both sides negotiate the final text.</p></div>
 <div class="wp"><div class="when">1 January 2029, expected</div><h3>First monitoring year</h3><p>Newly covered operators monitor, report and surrender allowances.</p></div>
 </div>"""
 
 # ---------------------------------------------------------------- home
 HOME_FAQ = [
     ('What is the EU ETS?', 'The EU Emissions Trading System is the EU&#39;s carbon market. Covered operators monitor and report their emissions every year and hand in one allowance for every tonne of CO2 (or CO2 equivalent) they emit. Aviation has been in it since 2012 and shipping since 2024.'),
-    ('Which aircraft operators will be covered from 2029?', 'The European Commission has proposed a single threshold of 1,000 t CO2 a year for every aircraft operator, replacing the flight-count test that exempts most small commercial operators today. EU ministers kept it in their position of 11 December 2026. Industry estimates put the number of newly covered operators at around 400.'),
+    ('Which aircraft operators will be covered from 2029?', 'The European Commission has proposed a single threshold of 1,000 t CO2 a year for every aircraft operator, replacing the flight-count test that exempts most small commercial operators today. EU ministers have not yet agreed their own position: talks on 11 December 2026 ended without a deal and continue in 2027. Industry estimates put the number of newly covered operators at around 400.'),
     ('Will yachts and smaller ships be covered?', 'Today the EU ETS covers ships of 5,000 GT and above. The Commission has proposed adding selected cargo and offshore ship types from 400 GT from 2031, and the European Parliament&#39;s environment committee wants motorised private yachts over 24 m included from 2029. Neither is law yet.'),
     ('Do you file reports or buy allowances for us?', 'No. We are advisers. Your company signs and submits its own monitoring plan and reports and holds its own registry account. We prepare, check and train, so you stay in control and never depend on us to log in.'),
     ('We use Leon. Does that help?', 'Yes. Leon already records the fuel and Journey Log data the EU ETS needs. Our aviation check reads a Leon report export directly, and we have a <a href="leon-eu-ets-export.html">step-by-step guide</a> to setting it up.'),
@@ -134,6 +159,7 @@ add(file='index.html', prio='1.0',
 </div></section>
 
 {why_now()}
+{alerts()}
 
 <section id="services"><div class="wrap">
 <div class="split"><h2>Set up once. Run it yourselves.</h2><p>Fixed fees, delivered remotely. Your company signs and submits every plan and report: we prepare, check and train.</p></div>
@@ -184,7 +210,7 @@ AV_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
     <label><input type="radio" name="optype" id="opcom" value="c" checked> Commercial (AOC)</label>
     <label><input type="radio" name="optype" id="opnon" value="n"> Non-commercial</label>
   </div>
-  <label>Allowance price, EUR per t<input type="number" id="price" min="0" step="1" placeholder="Optional" style="width:150px"></label>
+  <label>Allowance price, € per t<input type="number" id="price" min="0" step="1" value="85" style="width:150px"></label>
   <label id="yearwrap" hidden>Year<select id="year"></select></label>
   <span class="file"><button type="button" tabindex="-1">Upload flight log (CSV)</button><input type="file" id="file" multiple accept=".csv,text/csv" aria-label="Upload flight log CSV"></span>
   <button class="line" type="button" id="pastebtn">Paste</button>
@@ -217,13 +243,14 @@ AV_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
   <div class="strips">
     <div class="strip"><div><h3>Against the thresholds</h3><div class="small">t CO2 a year, log scale</div></div><div class="scale" id="scale"></div></div>
     <div class="strip"><div><h3>Flights per four-month period</h3><div class="small">commercial exemption needs all under 243</div></div><div class="bars" id="periods"></div></div>
-    <div class="strip"><div><h3>Allowances</h3><div class="small">flights with a surrender duty today</div></div><div><div class="val" id="allow">–</div><div class="small" id="allowsub"></div></div></div>
+    <div class="strip"><div><h3>Allowance cost</h3><div class="small">a year, for flights with a surrender duty</div></div><div><div class="val" id="allow">–</div><div class="small" id="allowsub"></div></div></div>
     <div class="strip"><div><h3>Simplified reporting</h3><div class="small">EUROCONTROL Small Emitters Tool</div></div><div><div class="val" id="simple">–</div><div class="small" id="simplesub"></div></div></div>
     <div class="strip"><div><h3>Non-CO2 monitoring</h3><div class="small">jet flights inside the EEA</div></div><div><div class="val" id="nonco2">–</div><div class="small">Turboprops are not subject to it.</div></div></div>
     <div class="strip"><div><h3>CORSIA</h3><div class="small">over 10,000 t on international flights</div></div><div><div class="val" id="corsia">–</div><div class="small" id="corsiasub"></div></div></div>
   </div>
 </div>
 <div class="cta"><p id="ctatext"></p><a class="btn" id="ctabtn" href="contact.html?topic=aviation&amp;service=check">Talk to us about 2029</a></div>
+''' + emailres() + '''
 </div>
 <div class="two">
   <div class="panel"><h3>Your result in words</h3><div class="note" id="note"></div>
@@ -265,11 +292,11 @@ AV_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
 
 <section id="change"><div class="wrap">
 <div class="split"><h2>Most small operators are outside the ETS today. That is about to change.</h2>
-<p>The Commission has proposed one threshold of 1,000 t CO2 a year for every operator. EU environment ministers kept it in the position they agreed on 11 December 2026. Industry estimates put the number of newly covered operators at around 400.</p></div>
+<p>The Commission has proposed one threshold of 1,000 t CO2 a year for every operator. EU environment ministers have not yet agreed their position: talks on 11 December 2026 ended without a deal. Industry estimates put the number of newly covered operators at around 400.</p></div>
 {ROUTE}
 <p style="margin-top:40px"><a class="btn line" href="eu-ets-1000-tonne-threshold.html">Read the full guide</a></p>
 </div></section>
-''' + why_now() + faq_html(AV_FAQ) + BAND
+''' + why_now() + alerts('aviation') + faq_html(AV_FAQ) + BAND
 add(file='aviation.html', prio='0.9',
     title='EU ETS threshold check for business aviation | Carbon Heading',
     desc='Free calculator: load your flight log and see if you are exempt from the EU ETS today and under the proposed 1,000 t threshold from 2029. Runs in your browser.',
@@ -310,7 +337,7 @@ MA_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
   <label>Length overall, m<input type="number" id="q_len" min="0" step="0.1" value="50"></label>
   <label>Main fuel<select id="q_fuel">{FUEL_OPTS}</select></label>
   <label>Fuel used in a year<span class="row" style="gap:6px;flex-wrap:nowrap"><input type="number" id="q_amount" min="0" step="1" value="350000" style="flex:1"><select id="q_unit" aria-label="Fuel unit"><option value="l" selected>litres</option><option value="t">tonnes</option></select></span></label>
-  <label>Allowance price, EUR per t<input type="number" id="q_price" min="0" step="1" placeholder="Optional"></label>
+  <label>Allowance price, € per t<input type="number" id="q_price" min="0" step="1" value="85"></label>
   <label>% burnt between EU/EEA ports<span class="hint">100 % counted</span><input type="number" id="q_intra" min="0" max="100" step="1" value="55"></label>
   <label>% burnt to or from non-EU ports<span class="hint">50 % counted (Monaco, Montenegro, Turkey, UK…)</span><input type="number" id="q_extra" min="0" max="100" step="1" value="20"></label>
   <label>% burnt at berth in EU/EEA ports<span class="hint">100 % counted (generators, hotel load)</span><input type="number" id="q_berth" min="0" max="100" step="1" value="15"></label>
@@ -336,11 +363,12 @@ MA_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
   </div>
 </div>
 <div class="cta"><p id="q_cta"></p><a class="btn" id="q_ctabtn" href="contact.html?topic=marine&amp;service=check">Talk to us</a></div>
+''' + emailres() + '''
 </div>
 
 <div id="pane-log" role="tabpanel" aria-labelledby="tab-log" hidden>
 <div class="controls">
-  <label>Allowance price, EUR per t<input type="number" id="l_price" min="0" step="1" placeholder="Optional" style="width:150px"></label>
+  <label>Allowance price, € per t<input type="number" id="l_price" min="0" step="1" value="85" style="width:150px"></label>
   <label id="l_yearwrap" hidden>Year<select id="l_year"></select></label>
   <span class="file"><button type="button" tabindex="-1">Upload voyage log (CSV)</button><input type="file" id="l_file" accept=".csv,text/csv" aria-label="Upload voyage log CSV"></span>
   <button class="line" type="button" id="l_pastebtn">Paste</button>
@@ -363,6 +391,7 @@ MA_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
 <div class="scroll" style="padding:0 20px 8px"><table class="stack" id="l_ships"><thead><tr><th>Vessel</th><th>Type</th><th class="n">GT</th><th class="n">Length m</th><th class="n">Voyages</th><th class="n">t CO2e in scope</th><th>Today</th><th>Commission</th><th>Parliament</th></tr></thead><tbody></tbody></table></div>
 <div id="l_rateswrap" style="padding:0 20px 16px" hidden><h3 style="font-size:16px;margin:16px 0 4px">Fuel per sea hour</h3><p class="small" style="margin-top:0">Some voyages have hours but no fuel. Enter each vessel&#39;s average tonnes per sea hour.</p><table id="l_rates"><thead><tr><th>Vessel</th><th class="n">t per hour</th></tr></thead><tbody></tbody></table></div>
 <div class="cta"><p id="l_cta"></p><a class="btn" id="l_ctabtn" href="contact.html?topic=marine&amp;service=check">Talk to us</a></div>
+''' + emailres() + '''
 <div style="padding:0 20px">
 <details><summary>Every voyage and how it was counted</summary>
   <div class="scroll"><table id="l_voyages" class="tbl-small"><thead><tr><th>Date</th><th>Vessel</th><th>From</th><th>To</th><th>Scope</th><th>Fuel</th><th class="n">Sea t</th><th class="n">Berth t</th><th class="n">t CO2e in scope</th><th>Note</th></tr></thead><tbody></tbody></table></div>
@@ -401,7 +430,7 @@ MA_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
 </div>
 <p style="margin-top:36px" class="row"><a class="btn line" href="eu-ets-superyachts.html">Yacht guide</a><a class="btn line" href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></p>
 </div></section>
-''' + why_now('sea') + faq_html(MA_FAQ, 'Questions owners ask') + BAND
+''' + why_now('sea') + alerts('marine') + faq_html(MA_FAQ, 'Questions owners ask') + BAND
 add(file='marine.html', prio='0.9',
     title='EU ETS check for yachts and ships under 5,000 GT | Carbon Heading',
     desc='Free EU ETS calculator for yachts over 24 m and ships from 400 GT: emissions in scope, allowance cost and coverage under each proposal. Runs in your browser.',
@@ -420,11 +449,11 @@ article('eu-ets-1000-tonne-threshold.html',
     lede='Most small commercial operators sit outside the EU Emissions Trading System today. A proposal now moving through Brussels would replace the flight-count exemption with a single emissions threshold, and bring around 400 more operators in.',
     aside=AV_ASIDE,
     related=[('What EU ETS compliance involves', 'eu-ets-business-aviation-compliance.html'), ('Aviation threshold check', 'aviation.html'), ('EU ETS for yachts', 'eu-ets-superyachts.html')],
-    sources=[('Commission proposal COM(2026) 616', 'https://www.eerstekamer.nl/bijlage/20260904/com_2026_616_proposal_for_a/document3/f=/vn0ne2c1g9ti.pdf'), ('Council compromise text', 'https://data.consilium.europa.eu/doc/document/ST-16578-2026-INIT/en/pdf'), ('AIN on the operator estimate', 'https://www.ainonline.com/aviation-news/business-aviation/2026-10-06/business-aviation-groups-demand-emissions-policy-changes'), ('Directive 2003/87/EC, Annex I', 'https://eur-lex.europa.eu/eli/dir/2003/87/oj')],
+    sources=[('Commission proposal COM(2026) 616', 'https://www.eerstekamer.nl/bijlage/20260904/com_2026_616_proposal_for_a/document3/f=/vn0ne2c1g9ti.pdf'), ('Council presidency compromise text', 'https://data.consilium.europa.eu/doc/document/ST-16578-2026-INIT/en/pdf'), ('Finnish Government on the 11 December Council', 'https://valtioneuvosto.fi/en/-/1410903/environment-council-did-not-agree-on-general-approach-concerning-emissions-trading-reform'), ('AIN on the operator estimate', 'https://www.ainonline.com/aviation-news/business-aviation/2026-10-06/business-aviation-groups-demand-emissions-policy-changes'), ('Directive 2003/87/EC, Annex I', 'https://eur-lex.europa.eu/eli/dir/2003/87/oj')],
     faq=[('When will the 1,000 t threshold apply?', 'It is expected to apply from the 2029 monitoring year, but the final date depends on the deal between the Council and Parliament, expected in 2027.'),
          ('Does the threshold count all my flights?', 'It counts every flight departing from or arriving at an EEA airport, including arrivals from Switzerland and the UK. Flights by aircraft under 5,700 kg and excluded flights do not count.'),
          ('What happens if I go over 1,000 t?', 'You would need an approved monitoring plan, a Union Registry account and yearly reporting, and you would surrender allowances for flights within the EEA and from the EEA to Switzerland or the UK.')],
-    body='''<div class="box"><p><b>In short:</b> today a commercial operator is exempt with fewer than 243 flights in each four-month period or under 10,000 t CO2 a year. The proposal replaces both tests with one line: 1,000 t CO2 a year, for commercial and non-commercial operators alike. EU ministers kept it in their position on 11 December 2026. The expected start is the 2029 monitoring year.</p></div>
+    body='''<div class="box"><p><b>In short:</b> today a commercial operator is exempt with fewer than 243 flights in each four-month period or under 10,000 t CO2 a year. The proposal replaces both tests with one line: 1,000 t CO2 a year, for commercial and non-commercial operators alike. EU ministers did not agree their position on 11 December 2026, so Council talks continue in 2027. The expected start is the 2029 monitoring year.</p></div>
 <h2>The rules today</h2>
 <p>Annex I of the ETS Directive exempts two groups of aircraft operators. A <b>commercial</b> operator is out if it operates fewer than 243 flights in each of three consecutive four-month periods, or if its flights emit less than 10,000 t CO2 a year. A <b>non-commercial</b> operator is out below 1,000 t a year, an exemption that currently runs to 2030.</p>
 <p>The flight-count test is what keeps most charter and fractional operators outside. A busy light-jet operator can burn well over 1,000 t a year and still never reach 243 flights in a four-month period.</p>
@@ -433,7 +462,7 @@ article('eu-ets-1000-tonne-threshold.html',
 <h2>Where it stands</h2>
 <table><thead><tr><th>Date</th><th>Step</th></tr></thead><tbody>
 <tr><td>17 July 2026</td><td>Commission proposal published</td></tr>
-<tr><td>11 December 2026</td><td>EU environment ministers agree the Council position, keeping the single threshold</td></tr>
+<tr><td>11 December 2026</td><td>EU environment ministers fail to agree a Council position; talks continue</td></tr>
 <tr><td>January or February 2027</td><td>European Parliament plenary vote, moved from December 2026</td></tr>
 <tr><td>2027</td><td>Negotiations between Council and Parliament on the final text</td></tr>
 <tr><td>2029, expected</td><td>First monitoring year for newly covered operators</td></tr></tbody></table>
@@ -548,7 +577,16 @@ G = [('Aviation', 'eu-ets-1000-tonne-threshold.html', 'The EU ETS 1,000 t thresh
      ('Aviation', 'eu-ets-small-emitters-tool.html', 'The Small Emitters Tool', 'Simplified reporting for operators under 25,000 t, and when no verifier is needed.'),
      ('Aviation', 'flight-log-export.html', 'Exporting from any ops platform', 'FL3XX, Avianis, myairops, Jeppesen, EUROCONTROL data or a spreadsheet: getting a year of flights into the check.'),
      ('Aviation', 'leon-eu-ets-export.html', 'EU ETS data from Leon', 'Set up one report in Leon and run your threshold check from it, quarter by quarter.'),
-     ('Both', 'readiness-checklist.html', 'The 2029 readiness checklist', 'Twelve steps from first check to first surrender, in the order they need doing.')]
+     ('Both', 'readiness-checklist.html', 'The 2029 readiness checklist', 'Twelve steps from first check to first surrender, in the order they need doing.'),
+     ('Both', 'updates.html', 'EU ETS law updates', 'Every vote, position and deadline in the revision, newest first, with sources.'),
+     ('Both', 'competent-authorities.html', 'Who regulates you?', 'Find the country and competent authority that administers your aircraft operator or shipping company.'),
+     ('Aviation', 'eu-ets-vs-corsia.html', 'EU ETS or CORSIA?', 'Two schemes, two thresholds: which applies to which flights, and why most business aviation sits below CORSIA.'),
+     ('Aviation', 'eu-ets-monitoring-plan-aircraft-operators.html', 'Your EU ETS monitoring plan', 'The Commission template, what goes in it, and what triggers an update.'),
+     ('Aviation', 'fl3xx-foreflight-eu-ets-export.html', 'FL3XX and ForeFlight exports', 'Getting a year of fuel and flight data out of FL3XX and ForeFlight for the check.'),
+     ('Marine', 'superyacht-mrv.html', 'MRV for superyachts', 'What monitoring, reporting and verification would mean for a yacht: methods, THETIS-MRV and the yearly deadlines.'),
+     ('Marine', 'fueleu-maritime-yachts.html', 'FuelEU Maritime and yachts', 'Who FuelEU covers today, why most yachts are outside it, and what could change.'),
+     ('Both', 'eu-ets-allowance-cost-2029.html', 'What allowances will cost', 'Today&#39;s carbon price, the forecasts, and worked examples for small operators in 2029.'),
+     ('Both', 'methodology.html', 'How our calculators work', 'The factors, rules and sources behind every number the checks show.')]
 add(file='guides.html', prio='0.6', title='EU ETS guides for aviation and shipping | Carbon Heading',
     desc='Plain-English guides to the EU ETS changes for business aviation, yachts and ships under 5,000 GT, updated as the law moves.',
     crumbs=[('Home', 'index.html'), ('Guides', 'guides.html')],
@@ -688,8 +726,9 @@ add(file='privacy.html', prio='0.3', title='Privacy notice and disclaimer | Carb
     crumbs=[('Home', 'index.html'), ('Privacy', 'privacy.html')],
     body=f'''<div class="wrap"><div class="article"><article class="prose"><h1>Privacy notice and disclaimer</h1><p class="meta">Updated {UPDATED_TEXT}</p>
 <h2>Your flight and voyage data</h2><p>The aviation and marine checks run entirely in your browser. Your logs are not uploaded, stored or sent to Carbon Heading or anyone else, and are gone when you close the page. If you use the contact form after running a check, your browser remembers a one-line summary of the result for that tab only, so you can choose to include it in your message.</p>
+<h2>Result emails and rule-change alerts</h2><p>If you ask us to email you a check result, we send it to the address you give, with only the totals and positions, never your log. If you sign up for alerts, we keep your email address with our email provider, Resend, and use it only to tell you when the rules change. Every alert explains how to stop them, and you can unsubscribe at any time.</p>
 <h2>If you contact us</h2><p>We receive only what you send: your name, company, contact details, message and, if you choose, your check&#39;s totals. We use them only to reply and to discuss our services, keep them no longer than 24 months without further contact, and never sell or share them. Messages sent through the contact form are delivered to us by Resend, an email service. You can ask to see, correct or delete them at <a href="mailto:{EMAIL}">{EMAIL}</a>. Carbon Heading is based in Malta.</p>
-<h2>Cookies and tracking</h2><p>This site sets no cookies and loads nothing from other websites. Fonts are served from this site.</p>
+<h2>Cookies and visitor statistics</h2><p>This site sets no cookies and loads nothing from other websites. Fonts are served from this site. We count page visits with Vercel Web Analytics, our hosting provider&#39;s built-in statistics. It uses no cookies, does not identify you and does not follow you to other sites. We see totals only, such as which pages are read most.</p>
 <h2>Disclaimer</h2><p>The checks give screening estimates from block times, fuel figures and average factors. They are not verified emissions figures and not legal advice. Official reporting uses an approved monitoring plan or EUROCONTROL&#39;s Small Emitters Tool. The 1,000 t aviation threshold and the maritime extensions are proposals and may change before they become law.</p>
 </article><aside class="aside"></aside></div></div>''')
 
@@ -849,3 +888,390 @@ add(file='services.html', prio='0.9',
 <div class="wp"><div class="when">Every year</div><h3>Run it</h3><p>Yourselves, with support, or with the report prepared for you.</p></div>
 </div></div></section>
 """ + faq_html(SVC_FAQ, 'Questions about working with us') + BAND)
+
+
+# ---------------------------------------------------------------- methodology, terms, updates
+import re as _re, os as _os
+_calc = open(_os.path.join(_os.path.dirname(__file__), '..', 'site', 'assets', 'aviation-calc.js')).read()
+AC_TYPES = sorted(((m[1], m[2], int(m[3]), int(m[4]), m[5] == 'true') for m in _re.finditer(r"(\w+): \{ name: '([^']+)', kgh: (\d+), mtow: (\d+), jet: (true|false) \}", _calc)), key=lambda r: r[2])
+_type_rows = ''.join(f'<tr><td>{t[1]}</td><td>{t[0]}</td><td class="n">{t[2]:,}</td><td class="n">{t[3]:,}</td><td>{"Jet" if t[4] else "Turboprop"}</td></tr>' for t in AC_TYPES)
+
+add(file='methodology.html', prio='0.5',
+    title='How the EU ETS calculators work: factors, rules and sources | Carbon Heading',
+    desc='The emission factors, fuel-burn rates, scope rules and thresholds behind the Carbon Heading aviation and marine EU ETS calculators, with sources.',
+    crumbs=[('Home', 'index.html'), ('How the calculators work', 'methodology.html')],
+    body=f"""<div class="wrap"><div class="article"><article class="prose">
+<p class="crumbs"><a href="index.html">Home</a> / How the calculators work</p>
+<h1>How our calculators work</h1>
+<p class="lede">Every number our checks show comes from the rules and factors on this page. If your own data is better, such as measured fuel per flight, the calculators use it instead.</p>
+<p class="meta">Carbon Heading. Updated {UPDATED_TEXT}.</p>
+<h2>Aviation</h2>
+<h3>Emissions per flight</h3>
+<p>CO2 is fuel burnt multiplied by 3.16 t of CO2 per tonne of jet fuel, the standard factor for Jet A and Jet A-1 in EU ETS monitoring. When your flight log has a fuel column, we use it. When it does not, we estimate fuel from block time and a typical burn rate for the aircraft type, listed below. The quick check works the same way, from yearly block hours.</p>
+<h3>What counts</h3>
+<ul>
+<li><b>Toward the thresholds:</b> every flight departing from or arriving at an EEA airport. This is the full scope the threshold tests use.</li>
+<li><b>Surrender duty today:</b> flights within the EEA, and departures from the EEA to Switzerland and the UK. Flights between the EEA and other countries count toward the thresholds but carry no surrender duty today.</li>
+<li><b>Left out:</b> aircraft under 5,700 kg maximum take-off mass, and any flight your log marks as excluded under Annex I of the Directive, such as state, military, search and rescue or training flights. Flights between an outermost region and its own Member State are shown separately.</li>
+</ul>
+<h3>Thresholds</h3>
+<ul>
+<li><b>Commercial operators today:</b> exempt with fewer than 243 flights in each four-month period, or under 10,000 t CO2 a year.</li>
+<li><b>Non-commercial operators today:</b> exempt under 1,000 t CO2 a year, until 2030.</li>
+<li><b>Proposal:</b> one threshold of 1,000 t CO2 a year for every operator, expected from the 2029 monitoring year.</li>
+<li><b>Simplified reporting:</b> operators under 25,000 t a year, or under 3,000 t of flights with a surrender duty, can use EUROCONTROL&#39;s Small Emitters Tool, whose report counts as verified when filled with EUROCONTROL data.</li>
+<li><b>CORSIA:</b> flagged above 10,000 t a year on international flights.</li>
+</ul>
+<h3>Part-year logs</h3>
+<p>The thresholds are tested per calendar year, and each year in a log gets its own result. A year with less than about eleven months of data is scaled up to twelve months. Under a month of data is not scaled at all, because that would overstate the result.</p>
+<h3>Typical burn rates</h3>
+<p>Average block fuel per hour, used only when a log has no fuel column. They are planning values for screening. Your own fuel records always give a better answer.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Aircraft</th><th>ICAO type</th><th class="n">kg per block hour</th><th class="n">MTOW, kg</th><th>Engine</th></tr></thead><tbody>{_type_rows}</tbody></table></div>
+<h2>Marine</h2>
+<h3>Emissions per voyage</h3>
+<p>Emissions are fuel burnt multiplied by a factor for each fuel. CO2 factors follow the EU MRV Regulation. Methane and nitrous oxide, part of the EU ETS for shipping from 2026, use FuelEU Maritime default values and 100-year warming potentials of 28 and 265. LNG assumes a dual-fuel medium-speed engine with 3.1 % methane slip.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Fuel</th><th class="n">t CO2 per t fuel</th><th class="n">t CO2e per t fuel</th></tr></thead><tbody>
+<tr><td>Heavy fuel oil</td><td class="n">3.114</td><td class="n">3.163</td></tr>
+<tr><td>Very low sulphur and light fuel oil</td><td class="n">3.151</td><td class="n">3.200</td></tr>
+<tr><td>Marine gas oil and diesel</td><td class="n">3.206</td><td class="n">3.255</td></tr>
+<tr><td>LNG, dual-fuel medium speed</td><td class="n">2.750</td><td class="n">3.561</td></tr>
+<tr><td>Methanol, fossil</td><td class="n">1.375</td><td class="n">1.424</td></tr>
+</tbody></table></div>
+<h3>What counts</h3>
+<ul>
+<li><b>100 %:</b> voyages between two EU or EEA ports, and fuel used at berth in an EU or EEA port.</li>
+<li><b>50 %:</b> voyages between an EU or EEA port and a port outside.</li>
+<li><b>Quick estimate:</b> when you enter yearly fuel instead of a log, you set the share burnt on each kind of voyage and at berth. Fuel given in litres is converted with a typical density for that fuel.</li>
+</ul>
+<h3>Who is in scope</h3>
+<ul>
+<li><b>Today:</b> cargo and passenger ships of 5,000 GT and above, and offshore ships of 5,000 GT and above from 2027.</li>
+<li><b>Commission proposal:</b> selected cargo and offshore ship types from 400 GT, from 2031.</li>
+<li><b>Parliament environment committee:</b> motorised private yachts over 24 m, from 2029.</li>
+</ul>
+<h2>Allowance costs</h2>
+<p>Costs use the allowance price you enter, or €85 a tonne by default, close to the market price in December 2026. Because prices move, we also show a range at €70 and €100 a tonne. Figures are rounded to the nearest thousand euros.</p>
+<h2>Your data</h2>
+<p>Both calculators run entirely in your browser. Your flight or voyage log is never uploaded or stored. If you choose to email yourself a result, only the totals and positions are sent.</p>
+<p class="src">Sources: <a href="https://eur-lex.europa.eu/eli/dir/2003/87/oj" rel="noopener">Directive 2003/87/EC</a> · <a href="https://climate.ec.europa.eu/eu-action/carbon-markets/eu-emissions-trading-system-eu-ets/monitoring-reporting-and-verification-eu-ets-emissions_en" rel="noopener">Commission guidance on EU ETS monitoring and reporting</a> · <a href="https://www.eurocontrol.int/tool/small-emitters-tool" rel="noopener">EUROCONTROL Small Emitters Tool</a> · <a href="https://www.emsa.europa.eu/reducing-emissions/extension-ets/faq-extension-ets.html" rel="noopener">EMSA FAQ on maritime ETS</a>. Estimates for planning, not legal advice.</p>
+</article>
+<aside class="aside">{AV_ASIDE}{MA_ASIDE}</aside></div></div>""" + BAND)
+
+add(file='terms.html', prio='0.2', title='Terms of use and disclaimer | Carbon Heading',
+    desc='Terms of use for carbonheading.com, its calculators and guides, and the limits of the information they give.',
+    crumbs=[('Home', 'index.html'), ('Terms of use', 'terms.html')],
+    body=f"""<div class="wrap"><article class="prose" style="padding:64px 0 96px">
+<h1>Terms of use and disclaimer</h1>
+<p class="meta">Updated {UPDATED_TEXT}.</p>
+<h2>Information, not advice</h2>
+<p>The guides, calculators and updates on this site are general information about the EU Emissions Trading System and related schemes. They are not legal, tax or financial advice, and they do not replace advice on your own situation. The rules described here are partly proposals that may change before they become law.</p>
+<h2>Calculator results</h2>
+<p>Calculator results are estimates based on what you enter and on the factors described in <a href="methodology.html">how our calculators work</a>. They can differ from the figures in an approved monitoring plan, a verified emissions report or a competent authority&#39;s decision. Check any result before relying on it for compliance, budgeting or contracts.</p>
+<h2>Accuracy</h2>
+<p>We take care to keep the site accurate and to link to our sources, but we cannot promise that every page is complete or up to date at every moment. If you spot an error, please tell us at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, we are not liable for any loss arising from use of the site, its calculators or its content. Nothing here limits liability that cannot be limited by law. Work we do for clients is covered by the written terms agreed for that work.</p>
+<h2>Using the site</h2>
+<p>You may use the calculators and read the guides freely, and share links to them. Please do not copy the guides in full or present them as your own. Do not misuse the site&#39;s forms, for example by sending automated or abusive messages.</p>
+<h2>Privacy</h2>
+<p>How we handle personal data is set out in our <a href="privacy.html">privacy notice</a>.</p>
+<h2>Law</h2>
+<p>These terms are governed by the laws of Malta.</p>
+</article></div>""")
+
+UPDATES = [
+  ('11 December 2026', 'EU ministers fail to agree their position', 'At the Environment Council, ministers did not reach a general approach on the EU ETS revision. Talks between Member States continue in 2027, so the Council has no agreed view yet on the 1,000 t aviation threshold or the maritime scope.',
+   [('Finnish Government', 'https://valtioneuvosto.fi/en/-/1410903/environment-council-did-not-agree-on-general-approach-concerning-emissions-trading-reform')], 'both'),
+  ('8 December 2026', 'Council presidency proposes dropping the longer-haul aviation extension', 'Ireland&#39;s presidency circulated a compromise that removes the Commission&#39;s plan to cover departures to destinations within 5,000 km of Frankfurt. Ministers then failed to agree on 11 December, so it is not yet the Council&#39;s position.',
+   [('Reuters, via Yahoo News', 'https://www.yahoo.com/news/science/articles/eu-draft-compromise-carbon-market-114458212.html')], 'aviation'),
+  ('7 December 2026', 'Parliament&#39;s environment committee adds private yachts', 'The committee voted 54 to 31 for its position on the revision, bringing motorised private yachts over 24 m into the EU ETS from 2029. The full Parliament votes in plenary, expected in January or February 2027.',
+   [('Ship &amp; Bunker', 'https://shipandbunker.com/news/emea/740476-european-parliaments-environment-committee-endorses-eu-ets-revisions'), ('Eunews', 'https://www.eunews.it/en/2026/12/07/parliament-approves-the-revision-of-the-ets-system-agreement-reached-betwee-epp-sd-greens-and-the-left/')], 'marine'),
+  ('30 November 2026', 'Flag states ask for a balanced approach on yachts', 'At the transport ministers&#39; meeting, several flag states with large yacht registers, Malta, Cyprus, Greece and Italy among them, called for a balanced approach to bringing yachts into the scheme.',
+   [], 'marine'),
+  ('17 July 2026', 'Commission proposes the revision', 'The proposal, COM(2026) 616, replaces today&#39;s aviation exemptions with one threshold of 1,000 t CO2 a year for every operator and adds selected cargo and offshore ship types from 400 GT, from 2031.',
+   [('Commission proposal COM(2026) 616', 'https://www.eerstekamer.nl/bijlage/20260904/com_2026_616_proposal_for_a/document3/f=/vn0ne2c1g9ti.pdf')], 'both'),
+]
+_tag = {'aviation': 'Aviation', 'marine': 'Marine', 'both': 'Aviation and marine'}
+_upd = ''.join(f"""<li class="upd"><p class="when">{d} · {_tag[s]}</p><h2>{h}</h2><p>{t}</p>{('<p class="src">Source: ' + ' · '.join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in src) + '</p>') if src else ''}</li>""" for d, h, t, src, s in UPDATES)
+add(file='updates.html', prio='0.8',
+    title='EU ETS law updates for aviation and shipping | Carbon Heading',
+    desc='Dated updates on the EU ETS revision for small aircraft operators, yachts and ships: votes, positions and deadlines, with sources.',
+    crumbs=[('Home', 'index.html'), ('Law updates', 'updates.html')],
+    body=f"""<div class="hero"><div class="wrap"><p class="kicker">Law updates</p><h1>Where the EU ETS revision stands</h1>
+<p class="lede">Every step that matters for small aircraft operators, yachts and smaller ships, newest first. Last updated {UPDATED_TEXT}.</p></div></div>
+<section style="padding-top:24px"><div class="wrap"><div class="article"><ol class="updates">{_upd}</ol>
+<aside class="aside">{alerts(compact=True)}{AV_ASIDE}</aside></div></div></section>
+""" + BAND)
+
+
+# ---------------------------------------------------------------- competent authority finder
+CA_LIST = 'https://climate.ec.europa.eu/system/files/2018-03/ca_contacts_en.pdf'
+CA_PAGE = 'https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets/monitoring-reporting-and-verification-eu-ets-emissions/aircraft-operators-and-their-administering-countries_en'
+# (country, authority, link or '', checked this month, also handles shipping where checked)
+AUTHORITIES = [
+  ('Austria', 'Federal Ministry of Agriculture and Forestry, Climate and Environmental Protection, Regions and Water Management (BMLUK)', 'https://www.bmluk.gv.at/themen/klima-und-umwelt/klima/eu_emissionshandel/flugverkehr/basisinfo.html', True, False),
+  ('Belgium', 'Flemish Department of Environment (Flanders) or Walloon Air and Climate Agency (Wallonia), depending on the region', '', False, False),
+  ('Bulgaria', 'Ministry of Environment and Water', '', False, False),
+  ('Croatia', 'Ministry responsible for environment, with the Croatian environment agency', '', False, False),
+  ('Cyprus', 'Department of Environment, Ministry of Agriculture, Rural Development and Environment', '', False, False),
+  ('Czechia', 'Ministry of the Environment', '', False, False),
+  ('Denmark', 'Danish Energy Agency (Energistyrelsen)', '', False, False),
+  ('Estonia', 'Ministry responsible for environment and climate', '', False, False),
+  ('Finland', 'Finnish Transport and Communications Agency (Traficom)', 'https://traficom.fi/en/transport/aviation/eu-emissions-trading-system-aviation-eu-ets', True, True),
+  ('France', 'Directorate General for Civil Aviation (DGAC)', '', False, False),
+  ('Germany', 'German Emissions Trading Authority (DEHSt)', '', False, False),
+  ('Greece', 'Hellenic Civil Aviation Authority, EU ETS Monitoring Office', '', False, False),
+  ('Hungary', 'National climate protection authority, under the responsible ministry', '', False, False),
+  ('Iceland', 'Environment Agency of Iceland', '', False, False),
+  ('Ireland', 'Environmental Protection Agency (EPA)', '', False, False),
+  ('Italy', 'National ETS Committee (Comitato ETS), at the environment ministry', '', False, False),
+  ('Latvia', 'Civil Aviation Agency', '', False, False),
+  ('Liechtenstein', 'Office of Environment', '', False, False),
+  ('Lithuania', 'Ministry of Environment', '', False, False),
+  ('Luxembourg', 'Environment Administration (Administration de l&#39;environnement)', '', False, False),
+  ('Malta', 'Climate Action Authority', 'https://climateaction.gov.mt', True, True),
+  ('Netherlands', 'Dutch Emissions Authority (NEa)', '', False, False),
+  ('Norway', 'Norwegian Environment Agency', '', False, False),
+  ('Poland', 'National Centre for Emissions Management (KOBiZE), National Administration of the Emissions Trading Scheme', '', False, False),
+  ('Portugal', 'Portuguese Environment Agency (APA), Climate Change Department', '', False, False),
+  ('Romania', 'Ministry of Environment, with the National Environmental Protection Agency', '', False, False),
+  ('Slovakia', 'Ministry of Environment', '', False, False),
+  ('Slovenia', 'Ministry responsible for environment, with the Slovenian Environment Agency', '', False, False),
+  ('Spain', 'Spanish Climate Change Office (OECC)', '', False, False),
+  ('Sweden', 'Swedish Environmental Protection Agency', '', False, False),
+]
+_ca_json = json.dumps({a[0]: {'n': html.unescape(a[1]), 'u': a[2], 'c': a[3], 's': a[4]} for a in AUTHORITIES})
+_ca_rows = ''.join(f'<tr><td>{a[0]}</td><td>{f"<a href=\"{a[2]}\" rel=\"noopener\">{a[1]}</a>" if a[2] else a[1]}</td><td>{"Checked December 2026" if a[3] else "Commission list, 2018"}</td></tr>' for a in AUTHORITIES)
+_ca_opts = ''.join(f'<option>{a[0]}</option>' for a in AUTHORITIES)
+CA_FAQ = [
+  ('Which country regulates my aircraft operator?', 'If you hold an operating licence from an EU or EEA country, that country administers you. If you do not, you are administered by the country where most of your flights&#39; emissions are attributed. The European Commission publishes the official list of aircraft operators and their administering countries every year.'),
+  ('Which country regulates my shipping company?', 'If your shipping company is registered in an EU or EEA country, that country is your administering authority. If it is not, the rules look at where your ships call most often. The country&#39;s maritime authority may differ from its aviation authority.'),
+  ('What does the competent authority do?', 'It approves your monitoring plan, receives your verified emissions report by 31 March each year, and checks that you surrender allowances by 30 September. Registry accounts are opened with the national registry administrator, which can be a different body.'),
+  ('What about the UK and Switzerland?', 'Neither is part of the EU ETS. Both run their own linked or similar schemes: the UK ETS and the Swiss ETS. Flights from the EEA to the UK or Switzerland still count under the EU ETS.'),
+]
+add(file='competent-authorities.html', prio='0.8',
+    title='EU ETS competent authorities: who regulates your aircraft or ships? | Carbon Heading',
+    desc='Find which country administers your aircraft operator or shipping company under the EU ETS, and its competent authority, for all 30 EEA countries.',
+    crumbs=[('Home', 'index.html'), ('Guides', 'guides.html'), ('Competent authority finder', 'competent-authorities.html')], faq=CA_FAQ,
+    scripts=['authorities.js'],
+    body=f"""<div class="hero"><div class="wrap"><div class="g">
+<div><p class="kicker">Competent authority finder</p><h1>Who regulates you under the EU ETS?</h1>
+<p class="lede">Every operator in the EU ETS answers to one country. That country&#39;s competent authority approves your monitoring plan and receives your reports. Find yours in two questions.</p></div>
+<div class="inst finder" id="finder"><h2>Find your authority</h2>
+<fieldset><legend>What do you operate?</legend><div class="opts"><label><input type="radio" name="fs" value="air" checked><span>Aircraft</span></label><label><input type="radio" name="fs" value="sea"><span>Yachts or ships</span></label></div></fieldset>
+<fieldset><legend class="q2">Where is your operating licence (AOC) issued?</legend><div class="opts"><label><input type="radio" name="fl" value="yes" checked><span class="l1">In an EU or EEA country</span></label><label><input type="radio" name="fl" value="no"><span class="l2">Elsewhere, or none</span></label></div></fieldset>
+<label class="csel">Country<select id="fc"><option value="">Choose a country</option>{_ca_opts}</select></label>
+<div class="fout" aria-live="polite"></div>
+</div></div></div></div>
+<script>window.CH_CA={_ca_json};</script>
+<section><div class="wrap"><div class="split"><h2>All 30 EEA countries</h2><p>Names marked &ldquo;Commission list, 2018&rdquo; come from the European Commission&#39;s published contact list. Some ministries have since been renamed, so confirm current contact details there before you write.</p></div>
+<div class="scroll" style="margin-top:28px"><table class="stack"><thead><tr><th>Country</th><th>Competent authority for aviation</th><th>Status</th></tr></thead><tbody>{_ca_rows}</tbody></table></div>
+<p class="src" style="margin-top:18px">Sources: <a href="{CA_LIST}" rel="noopener">European Commission, competent authority contacts</a> · <a href="{CA_PAGE}" rel="noopener">Aircraft operators and their administering countries</a> · <a href="https://climateaction.gov.mt" rel="noopener">Climate Action Authority, Malta</a> · <a href="https://traficom.fi/en/transport/aviation/eu-emissions-trading-system-aviation-eu-ets" rel="noopener">Traficom</a>. General information, not legal advice.</p>
+</div></section>
+""" + faq_html(CA_FAQ, 'Common questions') + BAND)
+
+# ---------------------------------------------------------------- new guides (December 2026)
+CMP_TABLE = """<div class="scroll"><table class="stack"><thead><tr><th></th><th>EU ETS</th><th>CORSIA</th></tr></thead><tbody>
+<tr><th scope="row">Run by</th><td>The EU</td><td>ICAO, through national law; in the EEA, through the EU ETS Directive</td></tr>
+<tr><th scope="row">Flights</th><td>Within the EEA, and departures to Switzerland and the UK</td><td>International flights between participating states</td></tr>
+<tr><th scope="row">Who is in</th><td>Today: commercial operators over 243 flights per four-month period and 10,000 t; non-commercial over 1,000 t. Proposed: everyone over 1,000 t</td><td>Operators emitting more than 10,000 t a year on international flights with aeroplanes over 5,700 kg</td></tr>
+<tr><th scope="row">What you hand in</th><td>One allowance for every tonne of CO2 on covered flights</td><td>Eligible emissions units to offset growth above the baseline</td></tr>
+<tr><th scope="row">Deadlines</th><td>Report by 31 March, surrender by 30 September</td><td>Reporting yearly; offsetting at the end of each compliance period</td></tr>
+</tbody></table></div>"""
+article('eu-ets-vs-corsia.html', 'EU ETS or CORSIA? Which applies to business aviation | Carbon Heading',
+  'EU ETS or CORSIA: which applies to your flights?',
+  'How the EU ETS and CORSIA differ for business aviation: thresholds, flights covered, what you hand in, and why most small operators are below CORSIA.',
+  ('Guides', 'guides.html'),
+  'They are often mentioned together, but they work differently and catch different operators. For most small operators, the EU ETS is the one that matters.',
+  f"""<div class="box"><p><b>In short:</b> CORSIA applies only above 10,000 t a year of international flying, so most business aviation is outside it. The EU ETS covers flights within Europe, and the proposed 1,000 t threshold would bring far more small operators in from 2029.</p></div>
+<h2>Two schemes, side by side</h2>
+{CMP_TABLE}
+<h2>CORSIA: high threshold, international flights</h2>
+<p>CORSIA, set up by the International Civil Aviation Organization, applies to aircraft operators whose international flights with aeroplanes over 5,700 kg emit more than 10,000 t of CO2 a year. Instead of buying allowances for every tonne, operators offset growth above a baseline with eligible emissions units. Its first phase runs from 2024 to 2026, and the second from 2027 to 2035.</p>
+<p>Most business jet operators never reach 10,000 t of international emissions a year. That is one of the reasons the European Commission gave for its proposal: business aviation has been largely outside both schemes.</p>
+<h2>EU ETS: lower threshold, flights within Europe</h2>
+<p>The EU ETS covers flights within the European Economic Area, and departures from it to Switzerland and the UK. Covered operators hand in one allowance for every tonne of CO2. Today, most small commercial operators are exempt because they fly fewer than 243 flights in each four-month period. The Commission has proposed replacing that test with a single threshold of 1,000 t a year for every operator, expected from 2029.</p>
+<h2>How the two fit together</h2>
+<ul>
+<li><b>No double charging inside Europe.</b> Operators based in the EEA do not cancel CORSIA units for flights within the EEA, because those flights are already in the EU ETS.</li>
+<li><b>Flights leaving Europe.</b> For now, flights between the EEA and most other countries are left to CORSIA. The Commission&#39;s proposal would keep CORSIA in EU law until 2035 and let operators deduct CORSIA costs on those routes from their EU ETS bill.</li>
+<li><b>One authority, one set of forms.</b> In the EEA, the same competent authority runs both schemes, and the monitoring plan and annual report use joint templates.</li>
+</ul>
+<h2>What to do</h2>
+<p>Check your EU ETS position first, because that is where the 2029 change bites. Our aviation check also flags whether your international flying is near the CORSIA line.</p>""",
+  AV_ASIDE,
+  [('DEHSt on EU ETS and CORSIA participants', 'https://www.dehst.de/EN/Topics/EU-ETS-1/Aviation/Participants/participants_artikel.html'),
+   ('Dutch Emissions Authority on EU ETS and CORSIA inclusion', 'https://www.emissionsauthority.nl/topics/ets-aviation/determining-inclusion-in-eu-ets-ch-ets-and-corsia'),
+   ('Norton Rose Fulbright on the proposal and CORSIA', 'https://www.nortonrosefulbright.com/en/knowledge/publications/043fcad6/the-eus-latest-proposals-for-the-eu-ets-its-interaction-with-corsia'),
+   ('Commission guidance document No. 2 for aircraft operators', 'https://climate.ec.europa.eu/system/files/2023-05/gd2_guidance_aircraft_en.pdf'),
+   ('Jeppesen on CORSIA phases', 'https://ww2.jeppesen.com/emissions-insights/')],
+  faq=[('Is my business jet operation subject to CORSIA?', 'Only if its international flights with aeroplanes over 5,700 kg emit more than 10,000 t of CO2 a year. Most business aviation operators are below that.'),
+       ('Can I be in the EU ETS but not CORSIA?', 'Yes. The EU ETS threshold is much lower, especially under the proposed 1,000 t rule, so many operators will be in the EU ETS without reaching CORSIA.')],
+  related=[('The EU ETS 1,000 t threshold', 'eu-ets-1000-tonne-threshold.html'), ('The Small Emitters Tool', 'eu-ets-small-emitters-tool.html'), ('Who regulates you?', 'competent-authorities.html')])
+
+article('eu-ets-monitoring-plan-aircraft-operators.html', 'EU ETS monitoring plan for aircraft operators: template and contents | Carbon Heading',
+  'Your EU ETS monitoring plan, explained',
+  'What an EU ETS monitoring plan for aircraft operators contains, which Commission template to use, how small emitters simplify it, and when it needs updating.',
+  ('Guides', 'guides.html'),
+  'The monitoring plan is the first document a newly covered operator needs, and it has to be approved before the first monitoring year. Here is what goes in it.',
+  """<div class="box"><p><b>In short:</b> use the Commission&#39;s Template No. 2, submit it to your competent authority, and get it approved before monitoring starts. Operators under 25,000 t can use the simpler Small Emitters Tool route.</p></div>
+<h2>Which template</h2>
+<p>The European Commission publishes Excel templates that competent authorities expect operators to use. For aircraft operators, the monitoring plan is <b>Template No. 2: Monitoring plan for the emissions of aircraft operators for EU ETS and CORSIA and for non-CO2 effects</b>. Some authorities, such as Iceland&#39;s, publish their own versions based on the Commission&#39;s. Check your <a href="competent-authorities.html">competent authority&#39;s</a> website for the version it wants.</p>
+<p>The annual report that follows uses Template No. 5, the annual emissions report for EU ETS, Swiss ETS and CORSIA.</p>
+<h2>What goes in it</h2>
+<ul>
+<li><b>Who you are:</b> company details, the call sign or other designator you use for air traffic control, a responsible person and an address for service.</li>
+<li><b>Who regulates you:</b> your administering Member State and its competent authority.</li>
+<li><b>Your fleet:</b> the aircraft you operate, and how you will handle new types you expect to add.</li>
+<li><b>How you measure fuel:</b> the method for each aircraft, and the data sources it relies on, such as the journey log or tech log.</li>
+<li><b>How data flows:</b> who records what, where it is kept, and the checks that catch errors before the report is verified.</li>
+<li><b>Non-CO2 effects:</b> since 2025, plans also cover monitoring of non-CO2 effects for jet flights within the EEA.</li>
+<li><b>Version control:</b> a version number, so changes can be tracked and approved.</li>
+</ul>
+<h2>The simpler route for small emitters</h2>
+<p>Operators emitting under 25,000 t of CO2 a year count as small emitters. They can estimate fuel with EUROCONTROL&#39;s Small Emitters Tool instead of a full measurement method, which shortens the monitoring plan considerably. Below 25,000 t, a report from the tool filled with EUROCONTROL data counts as verified. Read <a href="eu-ets-small-emitters-tool.html">our guide to the tool</a>.</p>
+<h2>When it needs updating</h2>
+<p>A plan is not a one-off. Significant changes need a new version and fresh approval. Examples include no longer qualifying as a small emitter, or a significant change in the type of fuel you use. Smaller changes, like a new aircraft of a type already in the plan, are usually notified rather than reapproved. Your authority will say which is which.</p>
+<h2>Timing for 2029</h2>
+<p>If the 1,000 t threshold applies from 2029, newly covered operators need an approved plan before 1 January 2029. Authorities will be handling many new plans at once, so submitting during 2028 is sensible. <a href="services.html#readiness">Our readiness pack</a> includes the plan, written around your own platform and data.</p>""",
+  AV_ASIDE,
+  [('European Commission, MRV templates and guidance', 'https://climate.ec.europa.eu/eu-action/carbon-markets/eu-emissions-trading-system-eu-ets/monitoring-reporting-and-verification_en'),
+   ('Monitoring and Reporting Regulation, Annex I contents', 'https://legislation.gov.uk/eur/2012/601/annex/I/division/2/data.pdf'),
+   ('Environment Agency of Iceland on monitoring plans', 'https://ust.is/english/air-climate/eu-ets/aviation/monitoring-and-reporting'),
+   ('Climate Action Authority, Malta, aviation factsheet', 'https://climateaction.gov.mt/wp-content/uploads/2025/05/ETS-AVIATION.pdf')],
+  faq=[('Can I write my own monitoring plan format?', 'Competent authorities expect the Commission template or their own version of it. Using it also makes approval faster.'),
+       ('Who approves the plan?', 'The competent authority of your administering Member State. Use our competent authority finder to see which one that is.')],
+  related=[('The Small Emitters Tool', 'eu-ets-small-emitters-tool.html'), ('EU ETS compliance, step by step', 'eu-ets-business-aviation-compliance.html'), ('Who regulates you?', 'competent-authorities.html')])
+
+article('fl3xx-foreflight-eu-ets-export.html', 'EU ETS data from FL3XX and ForeFlight | Carbon Heading',
+  'Getting EU ETS data out of FL3XX and ForeFlight',
+  'How to export a year of flights with fuel from FL3XX and ForeFlight for an EU ETS threshold check, and what to check before you trust the numbers.',
+  ('Guides', 'guides.html'),
+  'Both platforms already hold most of what the EU ETS needs. The work is getting one clean calendar year out, with actual fuel rather than planned.',
+  """<div class="box"><p><b>In short:</b> you need one calendar year of flights with date, registration, aircraft type, departure and arrival airports, block time and fuel used. Export it as CSV and load it into the <a href="aviation.html#check">aviation check</a>. Nothing is uploaded.</p></div>
+<h2>FL3XX</h2>
+<h3>1. Make sure fuel is in the post-flights</h3>
+<p>FL3XX records flight fuel in each flight&#39;s Post Flight panel, alongside block times. A threshold check is only as good as those entries, so first make sure post-flights for the year are complete and closed. If you use FL3XX&#39;s ReFuelEU indicators, you will already have turned on the extra post-flight fuel fields.</p>
+<h3>2. Build a report and export it</h3>
+<p>In the Reports module, build a flight report filtered to completed flights for one calendar year. Include date, registration, aircraft type, actual departure and arrival airports, block time and fuel used. FL3XX exports reports as CSV, and you can save the report for next year.</p>
+<h3>3. Load and match</h3>
+<p>Load the CSV into the check. If a column name is not recognised, the check asks you to match it once.</p>
+<p>FL3XX can also pass post-flight data straight to emissions providers such as Azzera CELESTE and 4AIR through its API. That suits operators already in the scheme. For a threshold check, a simple CSV is enough.</p>
+<h2>ForeFlight</h2>
+<h3>ForeFlight Dispatch</h3>
+<p>ForeFlight&#39;s ReFuel Reporting Dashboard lets operators filter flights, review fuel burn and export the records as CSV. That export is the closest thing in ForeFlight to a year of fuel per flight. Check whether it shows fuel burnt or fuel planned: flight plans hold planned fuel, and the EU ETS counts fuel actually used.</p>
+<h3>Logbook export for owner-pilots</h3>
+<p>If you fly your own aircraft and log in ForeFlight, you can export your logbook as CSV from ForeFlight on the web: open Logbook, then the Export tab. It gives dates, routes, aircraft and times. Fuel is often missing, in which case the check estimates it from block time and a typical burn rate for the type.</p>
+<h2>Before you trust the result</h2>
+<ul>
+<li><b>Use actual fuel.</b> Planned or flight-plan fuel overstates or understates real burn. Use the tech log or journey log figure.</li>
+<li><b>Use actual airports.</b> A diversion can change which scheme a flight falls under.</li>
+<li><b>Cover a full calendar year.</b> The thresholds are tested per calendar year. Shorter logs are scaled up and are less reliable.</li>
+<li><b>Include every flight under your designator,</b> including flights flown for others.</li>
+</ul>
+<p>Using Leon instead? See <a href="leon-eu-ets-export.html">our Leon guide</a>. Another platform? <a href="flight-log-export.html">This guide covers the rest</a>.</p>""",
+  AV_ASIDE,
+  [('FL3XX Post Flight', 'https://www.fl3xx.com/kb/flight-items-post-flight-techlog-and-de-icing'),
+   ('FL3XX Reports module', 'https://fl3xx.com/kb/reports-module'),
+   ('FL3XX ReFuelEU indicators', 'https://www.fl3xx.com/kb/refueleu'),
+   ('FL3XX and Azzera CELESTE', 'https://www.fl3xx.com/kb/azzera-celeste'),
+   ('ForeFlight ReFuel Reporting Dashboard', 'https://ba.foreflight.com/releases/refuel-reporting-dashboard'),
+   ('ForeFlight logbook export', 'https://support.foreflight.com/hc/en-us/articles/215600817-Is-it-possible-to-export-ForeFlight-Logbook-data')],
+  related=[('EU ETS data from Leon', 'leon-eu-ets-export.html'), ('Exporting from any ops platform', 'flight-log-export.html'), ('How our calculators work', 'methodology.html')])
+
+article('superyacht-mrv.html', 'MRV for superyachts: monitoring, reporting and verification | Carbon Heading',
+  'MRV for superyachts: what it would involve',
+  'What EU MRV monitoring, reporting and verification would mean for a yacht if the EU ETS is extended to yachts over 24 m: methods, THETIS-MRV and deadlines.',
+  ('Guides', 'guides.html'),
+  'If yachts over 24 m join the EU ETS, they will need the same monitoring, reporting and verification that large ships do today. It is manageable, but it needs setting up before the first year.',
+  """<div class="box"><p><b>In short:</b> each yacht would need a monitoring plan, a fuel-measurement method, a yearly verified emissions report in THETIS-MRV and allowances surrendered by 30 September. Parliament&#39;s environment committee wants this from 2029. It is not law yet.</p></div>
+<h2>Where yachts stand</h2>
+<p>The EU MRV Regulation covers ships of 5,000 GT and above, and since 2025 also general cargo ships between 400 and 5,000 GT and offshore ships of 400 GT and above. Private yachts are not in it today. In December 2026, the European Parliament&#39;s environment committee voted to bring motorised private yachts over 24 m into the EU ETS from 2029. The final scope depends on the deal between Parliament and the Council in 2027.</p>
+<h2>The four steps</h2>
+<h3>1. A monitoring plan for each yacht</h3>
+<p>The monitoring plan is an electronic document describing how the yacht will measure fuel and record voyages, including quality checks on measuring equipment. It is drafted in THETIS-MRV, the European Maritime Safety Agency&#39;s system, and assessed by an accredited verifier.</p>
+<h3>2. Choosing a fuel method</h3>
+<ul>
+<li><b>Method A:</b> bunker delivery notes plus periodic stock-takes of fuel tanks.</li>
+<li><b>Method B:</b> monitoring bunker fuel tanks on board.</li>
+<li><b>Method C:</b> flow meters on the engines and generators.</li>
+<li><b>Method D:</b> direct measurement of emissions.</li>
+</ul>
+<p>Methods can be combined. Many yachts already keep bunker notes and tank soundings, which makes Method A or B a natural fit.</p>
+<h3>3. Monitoring and reporting</h3>
+<p>Through the year, the yacht records fuel by voyage and at berth. Voyages between EU or EEA ports and fuel burnt at berth in those ports count in full. Voyages in or out of the EU count at 50 %. Methane and nitrous oxide are included alongside CO2 from 2026. The verified report goes to the administering authority through THETIS-MRV by 31 March.</p>
+<h3>4. Allowances</h3>
+<p>Allowances for the year are surrendered by 30 September from a Maritime Operator Holding Account in the Union Registry. For ships already in the scheme, the surrender duty phased in at 40 % of 2024 emissions and 70 % of 2025, and is 100 % from 2026.</p>
+<h2>Getting ready</h2>
+<p>The most useful step now is a year of fuel and voyage data in one place. Our <a href="marine.html#check">marine check</a> turns a voyage log into an estimate under each proposal. <a href="services.html#marine">Marine readiness</a> sets up the plan, data process and registry account per vessel.</p>""",
+  MA_ASIDE,
+  [('Lloyd&#39;s Register on the EU MRV Regulation', 'https://www.lr.org/en/services/statutory-compliance/eu-ets-and-eu-mrv/eu-mrv-regulation/'),
+   ('EMSA on THETIS-MRV', 'https://emsa.europa.eu/operational-scenarios/download/5715/3602/23.html'),
+   ('Council analysis of MRV and FuelEU scope', 'https://data.consilium.europa.eu/doc/document/ST-12280-2026-INIT/en/pdf'),
+   ('Traficom on maritime EU ETS', 'https://traficom.fi/en/marine-environment/emissions-trading-maritime-transport-eu-region'),
+   ('Ship &amp; Bunker on the ENVI vote', 'https://shipandbunker.com/news/emea/740476-european-parliaments-environment-committee-endorses-eu-ets-revisions')],
+  faq=[('Does MRV apply to my yacht today?', 'Not if it is a private yacht. MRV currently covers ships of 5,000 GT and above, plus general cargo and offshore ships from 400 GT.'),
+       ('Who submits the report for a yacht?', 'The shipping company responsible for the vessel, usually the owner or the ISM company the owner has authorised.')],
+  related=[('EU ETS for yachts', 'eu-ets-superyachts.html'), ('FuelEU Maritime and yachts', 'fueleu-maritime-yachts.html'), ('Who regulates you?', 'competent-authorities.html')])
+
+article('fueleu-maritime-yachts.html', 'FuelEU Maritime and yachts: does it apply? | Carbon Heading',
+  'FuelEU Maritime and yachts: does it apply?',
+  'Who FuelEU Maritime covers, why private yachts and most charter yachts are outside it, the GHG intensity targets and penalties, and the 2027 review.',
+  ('Guides', 'guides.html'),
+  'FuelEU Maritime often comes up alongside the EU ETS. For almost every yacht it does not apply today, but it is worth knowing how it works.',
+  """<div class="box"><p><b>In short:</b> FuelEU covers commercial ships above 5,000 GT that carry passengers or cargo. Private yachts are outside it, and so are almost all charter yachts, which are under 5,000 GT. The scope is due for review by the end of 2027.</p></div>
+<h2>What FuelEU Maritime does</h2>
+<p>FuelEU Maritime sets a limit on the greenhouse gas intensity of the energy a ship uses on board, measured from well to wake. The limit tightens every five years compared with the 2020 average:</p>
+<div class="scroll"><table><thead><tr><th>From</th><th class="n">Reduction</th></tr></thead><tbody>
+<tr><td>2025</td><td class="n">2 %</td></tr><tr><td>2030</td><td class="n">6 %</td></tr><tr><td>2035</td><td class="n">14.5 %</td></tr><tr><td>2040</td><td class="n">31 %</td></tr><tr><td>2045</td><td class="n">62 %</td></tr><tr><td>2050</td><td class="n">80 %</td></tr>
+</tbody></table></div>
+<p>It counts all energy used on voyages and port calls within the EU and EEA, and half the energy on voyages in or out. Ships above the limit pay a penalty of €2,400 per tonne of very low sulphur fuel oil energy equivalent, or can use flexibility such as pooling with other ships.</p>
+<h2>Who it covers</h2>
+<p>FuelEU applies to all commercial ships above 5,000 GT that transport passengers or cargo, whatever their flag. That rules out:</p>
+<ul>
+<li><b>Private yachts,</b> which do not carry passengers or cargo for commercial purposes.</li>
+<li><b>Almost all charter yachts,</b> which are under 5,000 GT. The very largest charter yachts should check with their verifier whether they count as passenger transport.</li>
+<li><b>Offshore ships,</b> which are outside FuelEU for now.</li>
+</ul>
+<h2>FuelEU and the EU ETS are different</h2>
+<p>The EU ETS puts a price on each tonne of emissions. FuelEU limits how carbon-intensive the fuel is. A yacht could come into the EU ETS from 2029 under Parliament&#39;s position without being in FuelEU at all. For yacht owners, the EU ETS is the nearer question. <a href="eu-ets-superyachts.html">Read our yacht guide</a>.</p>
+<h2>What could change</h2>
+<p>The regulation is due for review by the end of 2027, and the scope could change then. If smaller ships or yachts were brought in, they would need the same fuel and voyage data that MRV and the EU ETS already require. Setting that up once covers both.</p>""",
+  MA_ASIDE,
+  [('European Commission, FuelEU Maritime Q&amp;A', 'https://transport.ec.europa.eu/transport-modes/maritime/decarbonising-maritime-transport-fueleu-maritime/questions-and-answers-regulation-eu-20231805-use-renewable-and-low-carbon-fuels-maritime-transport_en'),
+   ('DNV on FuelEU compliance', 'https://www.dnv.com/news/fueleu-maritime-how-to-prepare-for-compliance/'),
+   ('Clean Hydrogen Observatory on FuelEU targets', 'https://observatory.clean-hydrogen.europa.eu/eu-policy/fueleu-maritime'),
+   ('ABS FuelEU FAQ', 'https://ww2.eagle.org/en/rules-and-resources/regulatory-updates/fueleu-maritime/fuel-eu-faqs.html')],
+  related=[('EU ETS for yachts', 'eu-ets-superyachts.html'), ('MRV for superyachts', 'superyacht-mrv.html'), ('Ships under 5,000 GT', 'eu-ets-ships-under-5000-gt.html')])
+
+def _cost_rows():
+    rows = [('One light jet, 650 hours', 1000), ('Two midsize jets', 1500), ('A super-midsize fleet of three', 3000), ('A 45 m motor yacht', 600), ('A 60 m motor yacht', 1200)]
+    k = lambda n: f'€{round(n / 1000) * 1000:,}'
+    return ''.join(f'<tr><td>{d}</td><td class="n">{t:,} t</td><td class="n">{k(t * 70)}</td><td class="n">{k(t * 85)}</td><td class="n">{k(t * 100)}</td></tr>' for d, t in rows)
+article('eu-ets-allowance-cost-2029.html', 'What EU ETS allowances will cost small operators in 2029 | Carbon Heading',
+  'What allowances will cost in 2029',
+  'Today&#39;s EU carbon price, the forecasts, and worked examples of yearly allowance costs for small aircraft operators and yachts under the 2029 proposals.',
+  ('Guides', 'guides.html'),
+  'Once you are in the EU ETS, every tonne of CO2 needs one allowance. The price moves, so plan with a range rather than a single number.',
+  f"""<div class="box"><p><b>In short:</b> allowances traded at around €80 to €86 a tonne in December 2026. At €85, an operator emitting 1,000 t a year would pay about €85,000 a year. The first payment for 2029 emissions would be due by 30 September 2030.</p></div>
+<h2>Where the price is now</h2>
+<p>EU allowances are traded daily. On 18 December 2026, Platts assessed the nearest December contract at €86.22 a tonne, its highest since August 2023. A few days earlier, the failure of EU ministers to agree their position had pushed the price below €80. Analysts expect the supply of allowances to keep shrinking: ING forecasts an average of €88 a tonne in 2027.</p>
+<p>Nobody can forecast the price in 2029 with confidence. The reform still being negotiated, the market stability reserve and a possible link with the UK market will all affect it.</p>
+<h2>Worked examples</h2>
+<p>Illustrative emissions only. Your own figure comes from your flight or voyage log.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Example</th><th class="n">t CO2 a year</th><th class="n">At €70</th><th class="n">At €85</th><th class="n">At €100</th></tr></thead><tbody>{_cost_rows()}</tbody></table></div>
+<h2>When you pay</h2>
+<p>Emissions in one calendar year are reported by 31 March of the next, and the matching allowances surrendered by 30 September. So the first bill for a 2029 monitoring year falls in September 2030. Allowances can be bought at any time before then, which lets you spread the purchase.</p>
+<h2>Is anything free?</h2>
+<p>Free allocation of allowances to aviation has ended. Aircraft operators can still apply for allowances linked to their use of eligible sustainable aviation fuels, through 2030. Your competent authority runs the application.</p>
+<h2>Plan for it now</h2>
+<p>Put a range in the 2029 budget rather than one figure. Our calculators show your cost at today&#39;s price and at €70 and €100 a tonne: <a href="aviation.html#check">aviation</a> or <a href="marine.html#check">marine</a>.</p>""",
+  AV_ASIDE,
+  [('S&amp;P Global on EU carbon prices, 19 December 2026', 'https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/121925-eu-carbon-prices-hit-new-highs-after-contract-rollover-ukas-rally-on-political-commitments'),
+   ('S&amp;P Global on the Council deadlock', 'https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/121426-politics-clouds-eu-ets-reform-as-council-fails-to-strike-a-deal'),
+   ('GMK Center on ING&#39;s 2027 forecast', 'https://gmk.center/en/news/european-carbon-prices-stand-at-e84-85-t-in-mid-december/amp/'),
+   ('ING on falling allowance supply', 'https://think.ing.com/downloads/pdf/article/falling-allowance-supply-to-tighten-eu-carbon-market'),
+   ('Climate Action Authority, Malta, aviation factsheet', 'https://climateaction.gov.mt/wp-content/uploads/2025/05/ETS-AVIATION.pdf')],
+  faq=[('Do I have to buy allowances at auction?', 'No. Allowances can be bought through brokers, banks or exchanges. Hold them in your Union Registry account and surrender them by 30 September.'),
+       ('Will the price be €85 in 2029?', 'Nobody knows. It has ranged roughly from €70 to €90 during 2026. Plan with a range.')],
+  related=[('The EU ETS 1,000 t threshold', 'eu-ets-1000-tonne-threshold.html'), ('EU ETS for yachts', 'eu-ets-superyachts.html'), ('How our calculators work', 'methodology.html')])

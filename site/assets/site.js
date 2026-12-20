@@ -6,6 +6,12 @@ new MutationObserver(() => {
   }
 }).observe(document, { childList: true, subtree: true });
 
+// Visitor statistics: Vercel Web Analytics, cookie-free, only on the live domain
+if (/(^|\.)carbonheading\.com$/.test(location.hostname)) {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  const s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s);
+}
+
 window.CH = {
   // Remember a one-line result summary for the contact form (this browser tab only)
   saveResult(text) { try { sessionStorage.setItem('ch_result', text); } catch (e) {} },
@@ -81,4 +87,39 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => { mark.style.transform = ''; }, 3000);
     }
   }, true);
+})();
+
+// Lead capture: "email me this result" and rule-change alerts.
+// Calculators call CH.setResult with numbers only; the server writes the email from those.
+(function () {
+  const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+    .then(r => r.ok).catch(() => false);
+  const okEmail = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  window.CH.setResult = r => { window.CH.result = r; };
+  document.addEventListener('submit', async e => {
+    const f = e.target;
+    if (!f.matches('form.emailres, form.alerts')) return;
+    e.preventDefault();
+    const st = f.querySelector('.erst'), btn = f.querySelector('button[type=submit]'), email = f.email.value.trim();
+    if (!okEmail(email)) { st.textContent = 'Please check your email address.'; f.email.focus(); return; }
+    let url, body;
+    if (f.matches('.emailres')) {
+      if (!window.CH.result) { st.textContent = 'Run the check first, then send the result.'; return; }
+      url = '/api/result';
+      body = { email, alerts: f.alerts.checked, follow: f.follow.checked, r: window.CH.result, botcheck: f.ch_botcheck.value };
+    } else {
+      if (!f.consent.checked) { st.textContent = 'Please tick the box so we can email you.'; return; }
+      url = '/api/subscribe';
+      body = { email, sector: f.sector.value, consent: true, botcheck: f.ch_botcheck.value };
+    }
+    btn.disabled = true; st.textContent = 'Sending…';
+    const ok = await post(url, body);
+    btn.disabled = false;
+    if (ok) {
+      st.textContent = f.matches('.emailres') ? 'Sent. Check your inbox in a minute.' : 'You are on the list. We have sent you a confirmation.';
+      f.email.value = '';
+    } else {
+      st.innerHTML = 'That did not go through. Please try again, or email <a href="mailto:hello@carbonheading.com">hello@carbonheading.com</a>.';
+    }
+  });
 })();

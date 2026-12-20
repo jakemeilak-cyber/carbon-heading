@@ -21,6 +21,11 @@ function tape(t) {
   const pos = v => Math.min(100, Math.max(0, (Math.log10(Math.max(v, 100)) - 2) / 3 * 100));
   $('.ptr').style.left = pos(t) + '%';
 }
+function cost(t, covered) {
+  const el = root.querySelector('.costline'); if (!el) return;
+  const k = n => fmt(Math.round(n / 1000) * 1000);
+  el.textContent = !covered || t <= 0 ? '' : `Allowances would cost about €${k(t * 85)} a year at around €85 a tonne, today's price (€${k(t * 70)} to €${k(t * 100)} at €70 to €100).`;
+}
 function stand(a, b) {
   const pill = ([k, label, txt]) => `<b class="${k}">${label}</b><span>${txt}</span>`;
   $('.s1').innerHTML = pill(a); $('.s2').innerHTML = pill(b);
@@ -37,6 +42,9 @@ function calc() {
     });
     $('.num').textContent = fmt(t);
     tape(t);
+    cost(t, t >= 1000);
+    { const pvt0 = (root.querySelector('input[name=qop]:checked') || {}).value === 'pvt';
+      window.CH.setResult({ kind: 'air-quick', t, proposed: t >= 1000 ? 'covered' : 'exempt', today: showToday ? ((pvt0 ? t >= 1000 : t >= 10000) ? 'covered' : 'exempt') : undefined }); }
     const pvt = (root.querySelector('input[name=qop]:checked') || {}).value === 'pvt';
     stand(
       pvt ? (t < 1000 ? ['ex', 'Exempt', 'Private operators under 1,000 t are exempt until 2030.'] : ['cov', 'Covered', 'Private operators over 1,000 t are already in the EU ETS.'])
@@ -49,6 +57,8 @@ function calc() {
     $('.num').textContent = fmt(e.ets);
     tape(e.ets);
     const T = e.tests;
+    cost(e.ets, T.today || T.parl || T.comm);
+    window.CH.setResult({ kind: 'sea', t: e.ets, today: T.today ? 'covered' : 'not covered', proposed: (T.today || T.parl || T.comm) ? 'covered' : 'not covered' });
     stand(T.today ? ['cov', 'Covered', 'Ships of 5,000 GT and above are already in the EU ETS.'] : ['ex', 'Not covered', 'Today the EU ETS starts at 5,000 GT.'],
       T.today ? ['cov', 'Covered', 'Stays in scope under every proposal.']
         : T.parl ? ['cov', 'Covered', 'Parliament&#39;s position adds private yachts over 24 m from 2029.']

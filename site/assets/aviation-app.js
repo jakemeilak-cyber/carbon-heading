@@ -34,9 +34,10 @@ function render() {
   $('scale').innerHTML = '<div class="track"></div>' + ticks.map(([v, l]) => `<div class="tick" style="left:${pos(v)}%"><span>${l}</span></div>`).join('') + `<div class="mark" style="left:${pos(y.fullAnnual)}%"></div>`;
   const names = ['Jan–Apr', 'May–Aug', 'Sep–Dec'], maxP = Math.max(300, ...y.periods);
   $('periods').innerHTML = y.periods.map((n, i) => `<div class="bar"><span>${names[i]}</span><span class="b"><i class="${n >= 243 ? 'over' : ''}" style="width:${n / maxP * 100}%"></i><s style="left:${243 / maxP * 100}%"></s></span><span class="n">${n}</span></div>`).join('');
-  $('allow').textContent = `${fmt(y.reducedAnnual)} t`;
-  $('allowsub').textContent = (!t.currentExempt ? 'Due under today\'s rules.' : t.proposedExempt ? 'Not due: exempt today and under the proposal.' : 'Not due today; would be due under the proposal.')
-    + (price > 0 ? ` At EUR ${fmt(price)} a tonne, these would cost about EUR ${fmt(y.reducedAnnual * price)} a year.` : ' Enter a price to estimate the cost.');
+  const due = !t.currentExempt || !t.proposedExempt, k = n => fmt(Math.round(n / 1000) * 1000);
+  $('allow').textContent = !due ? '€0' : price > 0 ? `€${k(y.reducedAnnual * price)}` : `${fmt(y.reducedAnnual)} t`;
+  $('allowsub').textContent = (!t.currentExempt ? 'Due under today\'s rules' : t.proposedExempt ? 'Not due: exempt today and under the proposal' : 'Not due today; would be due under the proposal')
+    + (due && price > 0 ? `, for about ${fmt(y.reducedAnnual)} t at €${fmt(price)} a tonne (€${k(y.reducedAnnual * 70)} to €${k(y.reducedAnnual * 100)} at €70 to €100).` : due ? '. Enter a price to estimate the cost.' : '.');
   $('simple').textContent = t.simplified28a4 ? 'Eligible' : t.smallEmitter ? 'Small emitter tool only' : 'Not eligible';
   $('simplesub').textContent = t.simplified28a4 ? 'Under 25,000 t: the report from the tool, using EUROCONTROL data, counts as verified.' : t.smallEmitter ? 'Can estimate fuel with the tool, but needs a verifier.' : 'Needs a full monitoring method.';
   $('nonco2').textContent = `${fmt(y.nonCO2Flights)} flights`;
@@ -50,6 +51,7 @@ function render() {
   $('ctabtn').href = `/contact?topic=aviation&service=${cta[1]}`; $('ctabtn').textContent = cta[2];
   $('aircraft').tBodies[0].innerHTML = Object.values(y.byAircraft).sort((a, b) => b.fullCO2 - a.fullCO2).map(a => `<tr><td>${esc(a.reg)}</td><td>${esc(a.type)}</td><td class="n">${fmt(a.flights)}</td><td class="n">${fmt(a.fullCO2 * y.factor)}</td></tr>`).join('');
   $('note').textContent = note(y);
+  window.CH.setResult({ kind: 'air', t: y.fullAnnual, tc: y.reducedAnnual, year: y.year, flights: y.fullFlights, today: t.currentExempt ? 'exempt' : 'covered', proposed: t.proposedExempt ? 'exempt' : 'covered', price: price || 85 });
   if (!isSample) window.CH.saveResult(`Aviation check (${y.year}, ${y.commercial ? 'commercial' : 'non-commercial'}): about ${fmt(y.fullAnnual)} t CO2 a year, flights per period ${y.periods.join('/')}. Today: ${t.currentExempt ? 'exempt' : 'covered'}. Under the 1,000 t proposal: ${t.proposedExempt ? 'exempt' : 'covered'}.`);
   renderFlights();
 }
