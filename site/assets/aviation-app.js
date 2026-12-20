@@ -47,7 +47,7 @@ function render() {
     : !t.proposedExempt ? ['Exempt today, but covered under the proposal. A readiness pack gets your monitoring plan, registry account and reporting in place before the first monitoring year.', 'check,readiness', 'Get a fixed quote']
     : ['Exempt both today and under the proposal. Growth or a new aircraft can change that: a free yearly re-check keeps you ahead.', 'check', 'Book my free re-check'];
   $('ctatext').textContent = cta[0];
-  $('ctabtn').href = `contact.html?topic=aviation&service=${cta[1]}`; $('ctabtn').textContent = cta[2];
+  $('ctabtn').href = `/contact?topic=aviation&service=${cta[1]}`; $('ctabtn').textContent = cta[2];
   $('aircraft').tBodies[0].innerHTML = Object.values(y.byAircraft).sort((a, b) => b.fullCO2 - a.fullCO2).map(a => `<tr><td>${esc(a.reg)}</td><td>${esc(a.type)}</td><td class="n">${fmt(a.flights)}</td><td class="n">${fmt(a.fullCO2 * y.factor)}</td></tr>`).join('');
   $('note').textContent = note(y);
   if (!isSample) window.CH.saveResult(`Aviation check (${y.year}, ${y.commercial ? 'commercial' : 'non-commercial'}): about ${fmt(y.fullAnnual)} t CO2 a year, flights per period ${y.periods.join('/')}. Today: ${t.currentExempt ? 'exempt' : 'covered'}. Under the 1,000 t proposal: ${t.proposedExempt ? 'exempt' : 'covered'}.`);

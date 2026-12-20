@@ -17,7 +17,7 @@ function render() {
   document.getElementById('rec').innerHTML = r.ids.map(i =>
     `<li><a href="#${i}"><b>${S[i].name}</b></a><span>${S[i].price}</span></li>`).join('');
   const go = document.getElementById('recgo');
-  go.href = `contact.html?topic=${r.sector}&service=${r.ids.join(',')}`;
+  go.href = `/contact?topic=${r.sector}&service=${r.ids.join(',')}`;
   go.textContent = r.ids[0] === 'check' ? 'Book the free check' : 'Ask for a fixed quote';
 }
 box.addEventListener('change', render); render();

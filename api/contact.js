@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
   b = b || {};
-  if (clean(b.website, 200)) return res.status(200).json({ ok: true });   // honeypot: bots fill it, people never see it
+  if (clean(b.botcheck, 200)) return res.status(200).json({ ok: true });   // honeypot: bots fill it, people never see it
 
   const email = clean(b.email, 254), name = clean(b.name, 120), company = clean(b.company, 160);
   const message = clean(b.message, 8000);

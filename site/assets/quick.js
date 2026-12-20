@@ -62,7 +62,7 @@ function setMode(m) {
   mode = m;
   root.querySelectorAll('.seg2 button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
   $('.air').hidden = m !== 'air'; $('.sea').hidden = m !== 'sea';
-  $('.full').href = m === 'air' ? 'aviation.html#check' : 'marine.html#check';
+  $('.full').href = m === 'air' ? '/aviation#check' : '/marine#check';
   $('.full').textContent = m === 'air' ? 'Check with your flight log' : 'Check your vessel in detail';
   $('.u').textContent = m === 'air' ? 't CO2 a year, estimated' : 't CO2e a year in scope, estimated';
   root.querySelector('.sub').textContent = m === 'air' ? `Enter your fleet and yearly block hours. We estimate your CO2 and show where you stand ${showToday ? 'today and ' : ''}from 2029.` : `Enter your vessel and yearly fuel. We estimate your in-scope CO2 and show where you stand ${showToday ? 'today and ' : ''}under the proposals.`;

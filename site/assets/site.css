@@ -514,3 +514,15 @@ table.compare tr.tot th,table.compare tr.tot td{font-weight:600;border-top:1px s
 @media(max-width:760px){.plan li{grid-template-columns:minmax(0,1fr);gap:4px}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #done:focus{outline:none}
+#done{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:44px 44px 40px}
+#done .okmark{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;background:linear-gradient(225deg,transparent 12px,var(--ink) 12.5px) border-box no-repeat;border-radius:8px;border-top-right-radius:0;margin-bottom:22px}
+#done h2{font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin:0 0 12px}
+#done>p{margin:0 0 26px;color:var(--ink2);font-size:17px}
+#done .next{margin:0 0 30px}
+#done h3{font-size:18px;margin:0 0 10px}
+#done .wait{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+#done .wait li{border-bottom:1px solid var(--line)}
+#done .wait a{display:flex;justify-content:space-between;align-items:center;min-height:52px;font:500 16px var(--ui);color:var(--ink);text-decoration:none}
+#done .wait a::after{content:"";width:8px;height:8px;border-top:1.5px solid var(--ink);border-right:1.5px solid var(--ink);transform:rotate(45deg);margin-right:6px}
+#done .wait a:hover{color:var(--ink2);text-decoration:underline}
+@media(max-width:600px){#done{padding:30px 24px}}

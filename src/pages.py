@@ -669,12 +669,16 @@ add(file='contact.html', prio='0.6', title='Contact Carbon Heading | EU ETS thre
 <label class="full">Country of registration or AOC (optional)<input id="c_country" placeholder="e.g. Malta"></label>
 <label class="full">Anything else? (optional)<textarea id="c_msg" rows="3" placeholder="Ops platform, aircraft or vessel types, deadlines"></textarea></label>
 <div class="full" id="c_resultwrap" hidden><label class="chk"><input type="checkbox" id="c_attach" checked> Add my check result (totals only, never the log)</label><p class="small" id="c_result" style="margin:6px 0 0 28px"></p></div>
-<label class="hp" aria-hidden="true">Leave this empty<input id="c_web" name="website" tabindex="-1" autocomplete="off"></label>
+<label class="hp" aria-hidden="true">Leave this empty<input id="c_web" name="ch_botcheck" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label>
 <label class="chk full"><input type="checkbox" id="c_ok" required><span>I agree that Carbon Heading may use these details to reply to me, as set out in the <a href="privacy.html">privacy notice</a>.</span></label>
 <div class="full row"><button type="submit" id="c_submit">Request my free check</button><a class="btn line" id="bookbtn" href="#" hidden>Book a 20-minute call</a><span id="cerr" role="status"></span></div>
 <p class="full small" style="margin:0">Free and no obligation. A reply within two working days.</p>
 </form>
-<div id="done" class="panel" hidden tabindex="-1"><h2 style="font-size:28px">Thank you. Your enquiry is on its way.</h2><p style="margin-bottom:0">We reply within two working days, from hello@carbonheading.com. If you sent a check result, we will start from that.</p></div>
+<div id="done" hidden tabindex="-1"><span class="okmark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<h2>Thank you. Your enquiry is on its way.</h2>
+<p>We reply within two working days from hello@carbonheading.com. If you sent a check result, we start from that.</p>
+<h3>While you wait</h3>
+<ul class="wait"><li><a href="aviation.html#check">Run the full aviation check with your flight log</a></li><li><a href="marine.html#check">Run the marine check with your voyage log</a></li><li><a href="eu-ets-1000-tonne-threshold.html">Read the guide to the 1,000 t threshold</a></li></ul></div>
 <div id="sent" class="panel" hidden><p style="margin-top:0;color:var(--ink)"><b>Almost done.</b> Your message is ready. Send it to ''' + EMAIL + ''' from your own email.</p>
 <div class="row"><a class="btn" id="mailbtn" href="#">Open in my email app</a><button type="button" class="line" id="copymsg">Copy message</button><span class="small" id="copied4"></span></div><pre id="msgtext"></pre></div>
 </div></div></section>''')

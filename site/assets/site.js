@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Type "mayday" anywhere
     if (e.key.length === 1) {
       typed = (typed + e.key.toLowerCase()).slice(-6);
-      if (typed === 'mayday') CH.toast('Mayday received. Help is one short form away: <a href="contact.html">talk to us</a>.', 6000);
+      if (typed === 'mayday') CH.toast('Mayday received. Help is one short form away: <a href="/contact">talk to us</a>.', 6000);
     }
   });
   // 4. Click the logo mark five times quickly to set a new heading

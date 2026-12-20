@@ -46,7 +46,7 @@ $('cform').addEventListener('submit', async e => {
     try {
       $('c_submit').disabled = true; $('cerr').textContent = 'Sending…';
       const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ subject, message: text, email: $('c_email').value.trim(), name: $('c_name').value.trim(), company: $('c_company').value.trim(), website: $('c_web').value }) });
+        body: JSON.stringify({ subject, message: text, email: $('c_email').value.trim(), name: $('c_name').value.trim(), company: $('c_company').value.trim(), botcheck: $('c_web').value }) });
       if (!r.ok) throw new Error();
       $('cform').hidden = true; $('done').hidden = false; $('done').focus(); return;
     } catch (err) { /* fall back to email below */ }
