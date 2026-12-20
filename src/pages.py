@@ -15,9 +15,9 @@ GRAT = '<svg class="hero-art" viewBox="0 0 1400 700" preserveAspectRatio="xMidYM
 
 PROOF = f'<div class="proof"><span>{TICK}Free and instant</span><span>{TICK}Your data never leaves your browser</span><span>{TICK}Fixed fees, no obligation</span></div>'
 
-def quick(mode='air'):
-    return f"""<div class="inst" id="quick" data-mode="{mode}">
-<h2>Quick check</h2><p class="sub">Enter your fleet and yearly hours. We estimate your CO2 and show where you stand today and from 2029.</p>
+def quick(mode='air', today=True):
+    return f"""<div class="inst{'' if today else ' no-today'}" id="quick" data-mode="{mode}">
+<h2>Quick check</h2><p class="sub"></p>
 <div class="seg2" role="group" aria-label="Sector"><button type="button" data-m="air" aria-pressed="true">Aircraft</button><button type="button" data-m="sea" aria-pressed="false">Yacht or ship</button></div>
 <div class="air">
 <div class="opsel" role="group" aria-label="How you operate"><span>You fly</span><label><input type="radio" name="qop" value="com" checked><span>Commercially (AOC)</span></label><label><input type="radio" name="qop" value="pvt"><span>Privately</span></label></div>
@@ -91,7 +91,7 @@ add(file='index.html', prio='1.0',
 <p class="lede">From 2029 the EU plans one 1,000&nbsp;t threshold for every aircraft operator, and large yachts and smaller ships could follow. We check where you stand for free, then set you up to run compliance yourselves.</p>
 <div class="row"><a class="btn go" href="#quick">Try the quick check</a><a class="btn line" href="contact.html">Book a free threshold check</a></div>
 {PROOF}</div>
-{quick('air')}
+{quick('air', today=False)}
 </div></div></div>
 
 <section id="sectors"><div class="wrap">

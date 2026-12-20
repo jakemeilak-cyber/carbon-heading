@@ -9,6 +9,7 @@ const COMMON = ['PC12', 'B350', 'C25A', 'C25B', 'C25C', 'E55P', 'C56X', 'C68A', 
 const types = COMMON.filter(k => A.TYPES[k]);
 const opts = sel => types.map(k => `<option value="${k}"${k === sel ? ' selected' : ''}>${A.TYPES[k].name}</option>`).join('');
 let mode = root.dataset.mode || 'air';
+const showToday = !root.classList.contains('no-today');
 
 function row(type, hrs) {
   const d = document.createElement('div'); d.className = 'fleetrow';
@@ -64,7 +65,7 @@ function setMode(m) {
   $('.full').href = m === 'air' ? 'aviation.html#check' : 'marine.html#check';
   $('.full').textContent = m === 'air' ? 'Check with your flight log' : 'Check your vessel in detail';
   $('.u').textContent = m === 'air' ? 't CO2 a year, estimated' : 't CO2e a year in scope, estimated';
-  root.querySelector('.sub').textContent = m === 'air' ? 'Enter your fleet and yearly block hours. We estimate your CO2 and show where you stand today and from 2029.' : 'Enter your vessel and yearly fuel. We estimate your in-scope CO2 and show where you stand today and under the proposals.';
+  root.querySelector('.sub').textContent = m === 'air' ? `Enter your fleet and yearly block hours. We estimate your CO2 and show where you stand ${showToday ? 'today and ' : ''}from 2029.` : `Enter your vessel and yearly fuel. We estimate your in-scope CO2 and show where you stand ${showToday ? 'today and ' : ''}under the proposals.`;
   $('.r2').textContent = m === 'air' ? 'From 2029, as proposed' : 'Under the proposals';
   $('.tk1 span').textContent = '1,000 t';
   calc();
