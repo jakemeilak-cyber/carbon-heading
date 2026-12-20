@@ -12,13 +12,17 @@ let mode = root.dataset.mode || 'air';
 
 function row(type, hrs) {
   const d = document.createElement('div'); d.className = 'fleetrow';
-  d.innerHTML = `<label>Aircraft type<select class="qt">${opts(type)}</select></label><label>Hours a year<input class="qh" type="number" min="0" step="10" value="${hrs}" inputmode="numeric"></label><button type="button" class="x" aria-label="Remove this aircraft">✕</button>`;
+  d.innerHTML = `<select class="qt" aria-label="Aircraft type">${opts(type)}</select><span class="hrs"><input class="qh" type="number" min="0" step="10" value="${hrs}" inputmode="numeric" aria-label="Block hours a year"><span aria-hidden="true">h a year</span></span><button type="button" class="x" aria-label="Remove this aircraft">✕</button>`;
   d.querySelector('.x').addEventListener('click', () => { if ($('.fleet').children.length > 1) { d.remove(); calc(); } });
   return d;
 }
 function tape(t) {
   const pos = v => Math.min(100, Math.max(0, (Math.log10(Math.max(v, 100)) - 2) / 3 * 100));
   $('.ptr').style.left = pos(t) + '%';
+}
+function stand(a, b) {
+  const pill = ([k, label, txt]) => `<b class="${k}">${label}</b><span>${txt}</span>`;
+  $('.s1').innerHTML = pill(a); $('.s2').innerHTML = pill(b);
 }
 function calc() {
   const egg = $('.egg'); egg.textContent = '';
@@ -32,17 +36,25 @@ function calc() {
     });
     $('.num').textContent = fmt(t);
     tape(t);
-    const v = $('.verdict-line');
-    v.innerHTML = t >= 1000 ? '<b class="cov">Covered</b>Over the proposed 1,000 t line from 2029.' : t >= 700 ? '<b class="ex">Exempt</b>But within 30 % of the line. Growth would tip you over.' : '<b class="ex">Exempt</b>Under the proposed 1,000 t threshold.';
-    $('.fine').textContent = (light ? 'Aircraft under 5,700 kg are outside the scheme and not counted. ' : '') + 'Assumes all hours are on flights to, from or within Europe. Your flight log gives the real figure.';
+    const pvt = (root.querySelector('input[name=qop]:checked') || {}).value === 'pvt';
+    stand(
+      pvt ? (t < 1000 ? ['ex', 'Exempt', 'Private operators under 1,000 t are exempt until 2030.'] : ['cov', 'Covered', 'Private operators over 1,000 t are already in the EU ETS.'])
+          : (t < 10000 ? ['ex', 'Exempt', 'Commercial operators under 10,000 t a year are exempt.'] : ['cov', 'Likely covered', 'Over 10,000 t, unless every four-month period has fewer than 243 flights.']),
+      t >= 1000 ? ['cov', 'Covered', 'Over the proposed 1,000 t line, which applies to every operator.']
+        : t >= 700 ? ['ex', 'Exempt', 'But within 30 % of the 1,000 t line. Growth would tip you over.'] : ['ex', 'Exempt', 'Under the proposed 1,000 t line.']);
+    $('.fine').textContent = 'How we estimate: typical fuel burn for each type, times block hours, times 3.16 t of CO2 per tonne of fuel. Assumes every flight starts or ends in the EEA.' + (light ? ' Aircraft under 5,700 kg are outside the scheme and not counted.' : '');
   } else {
     const e = M.estimate({ type: $('.mt').value, gt: $('.mg').value, length: $('.ml').value, fuelL: $('.mf').value, fuelType: 'MGO', intraPct: 60, extraPct: 20, berthPct: 15 });
     $('.num').textContent = fmt(e.ets);
     tape(e.ets);
-    const T = e.tests, v = $('.verdict-line');
-    v.innerHTML = T.today ? '<b class="cov">Covered</b>Already in the EU ETS today.' : T.parl ? '<b class="cov">Covered</b>Under Parliament\'s proposal for yachts over 24 m, from 2029.' : T.comm ? '<b class="cov">Covered</b>Under the Commission\'s 400 GT proposal, from 2031.' : '<b class="ex">Not covered</b>On current proposals. The scope is still being negotiated.';
+    const T = e.tests;
+    stand(T.today ? ['cov', 'Covered', 'Ships of 5,000 GT and above are already in the EU ETS.'] : ['ex', 'Not covered', 'Today the EU ETS starts at 5,000 GT.'],
+      T.today ? ['cov', 'Covered', 'Stays in scope under every proposal.']
+        : T.parl ? ['cov', 'Covered', 'Parliament&#39;s position adds private yachts over 24 m from 2029.']
+        : T.comm ? ['cov', 'Covered', 'The Commission adds this ship type from 400 GT, from 2031.']
+        : ['ex', 'Not covered', 'Not caught by current proposals. The scope is still being negotiated.']);
     if (Number($('.ml').value) === 24) $('.egg').textContent = 'Exactly 24 m: the line is "over 24 m", so you\'re clear by a whisker. Measure twice.';
-    $('.fine').textContent = 'Assumes marine gas oil, with 75 % of fuel burnt in EU waters or at berth. The full check uses your own split.';
+    $('.fine').textContent = 'How we estimate: litres of marine gas oil converted to CO2, with 75 % burnt on EU voyages or at berth. The full check uses your own split.';
   }
 }
 function setMode(m) {
@@ -51,7 +63,9 @@ function setMode(m) {
   $('.air').hidden = m !== 'air'; $('.sea').hidden = m !== 'sea';
   $('.full').href = m === 'air' ? 'aviation.html#check' : 'marine.html#check';
   $('.full').textContent = m === 'air' ? 'Check with your flight log' : 'Check your vessel in detail';
-  $('.u').textContent = m === 'air' ? 't CO2 a year' : 't CO2e a year in scope';
+  $('.u').textContent = m === 'air' ? 't CO2 a year, estimated' : 't CO2e a year in scope, estimated';
+  root.querySelector('.sub').textContent = m === 'air' ? 'Enter your fleet and yearly block hours. We estimate your CO2 and show where you stand today and from 2029.' : 'Enter your vessel and yearly fuel. We estimate your in-scope CO2 and show where you stand today and under the proposals.';
+  $('.r2').textContent = m === 'air' ? 'From 2029, as proposed' : 'Under the proposals';
   $('.tk1 span').textContent = '1,000 t';
   calc();
 }

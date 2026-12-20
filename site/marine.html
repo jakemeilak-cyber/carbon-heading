@@ -37,14 +37,17 @@
 <div class="row"><a class="btn go" href="#check">Check your vessel in detail</a><a class="btn line" href="eu-ets-superyachts.html">Read the yacht guide</a></div>
 <div class="proof"><span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Free and instant</span><span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Your data never leaves your browser</span><span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Fixed fees, no obligation</span></div></div>
 <div class="inst" id="quick" data-mode="sea">
-<h2>Quick check</h2><p class="sub">Twenty seconds, no sign-up. Then run the full check with your own data.</p>
+<h2>Quick check</h2><p class="sub">Enter your fleet and yearly hours. We estimate your CO2 and show where you stand today and from 2029.</p>
 <div class="seg2" role="group" aria-label="Sector"><button type="button" data-m="air" aria-pressed="true">Aircraft</button><button type="button" data-m="sea" aria-pressed="false">Yacht or ship</button></div>
-<div class="air"><div class="fleet"></div><button type="button" class="add">Add another aircraft</button></div>
+<div class="air">
+<div class="opsel" role="group" aria-label="How you operate"><span>You fly</span><label><input type="radio" name="qop" value="com" checked><span>Commercially (AOC)</span></label><label><input type="radio" name="qop" value="pvt"><span>Privately</span></label></div>
+<div class="fleethead" aria-hidden="true"><span>Aircraft type</span><span>Block hours a year</span><span></span></div>
+<div class="fleet"></div><button type="button" class="add">Add another aircraft</button></div>
 <div class="sea" hidden><div class="grid2" style="margin-bottom:12px"><label>Vessel type<select class="mt"><option value="yacht_private">Private yacht</option><option value="yacht_commercial">Charter yacht</option><option value="general">General cargo</option><option value="offshore">Offshore / supply</option><option value="tanker">Tanker</option><option value="ropax">Ferry / ro-pax</option></select></label><label>Length, m<input class="ml" type="number" min="0" value="45" inputmode="decimal"></label></div>
 <div class="grid2"><label>Fuel a year, litres<input class="mf" type="number" min="0" step="1000" value="300000" inputmode="numeric"></label><label>Gross tonnage<input class="mg" type="number" min="0" value="499" inputmode="numeric"></label></div></div>
-<div class="readline"><span class="num">0</span><span class="u">t CO2 a year</span></div>
+<div class="readline"><span class="num">0</span><span class="u">t CO2 a year, estimated</span></div>
 <div class="tape" aria-hidden="true"><div class="bar"></div><div class="tk tk1" style="left:33.3%"><span>1,000 t</span></div><div class="tk" style="left:66.6%"><span>10,000 t</span></div><div class="tk" style="left:79.9%"><span>25,000 t</span></div><div class="ptr" style="left:0"></div></div>
-<p class="verdict-line" aria-live="polite"></p>
+<dl class="stand" aria-live="polite"><div><dt class="r1">Today</dt><dd class="s1"></dd></div><div><dt class="r2">From 2029, as proposed</dt><dd class="s2"></dd></div></dl>
 <p class="fine"></p>
 <a class="btn go full" href="aviation.html#check">Check with your flight log</a>
 <p class="egg" aria-live="polite"></p>
