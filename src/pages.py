@@ -33,6 +33,32 @@ def quick(mode='air', today=True):
 <p class="egg" aria-live="polite"></p>
 </div>"""
 
+def why_now(sector='air'):
+    sea = sector == 'sea'
+    r1 = ('<h3>Monitoring starts before the law feels real</h3><p>Under Parliament&#39;s position, private yachts over 24 m start monitoring on 1 January 2029. Under the Commission&#39;s, selected ships from 400 GT follow in 2031. Either way, the monitoring plan comes first, and every voyage counts from day one.</p>'
+          if sea else
+          '<h3>Your plan must be approved before day one</h3><p>Monitoring is expected to start on 1 January 2029. Your monitoring plan needs your authority&#39;s approval before then, and every flight from that date counts.</p>')
+    r2 = ('<h3>This year&#39;s voyages show where you stand</h3><p>A full year of fuel and voyage data tells you whether you are in, out or close, while there is still time to plan around it.</p>'
+          if sea else
+          '<h3>This year&#39;s flying shows where you stand</h3><p>The threshold is tested on a full calendar year. A year of real data now tells you whether you are in, out or close, while there is still time to plan around it.</p>')
+    r3 = '<h3>Data habits take a season to fix</h3><p>' + ('Fuel per voyage, port calls and time at berth' if sea else 'Fuel per flight, exclusions and callsigns') + ' need recording the same way every time. A practice year finds the gaps before a verifier does.</p>'
+    r4 = '<h3>Everyone else starts at the same time</h3><p>Newly covered operators across Europe will all need plans, registry accounts and verifiers in the same months. Early operators are not queuing behind them.</p>'
+    yr = '1 January 2029 or 2031' if sea else '1 January 2029'
+    rows = [('2027', 'Know your number', 'Run a full year through the check, tidy how fuel is recorded and choose the simplest route you qualify for.'),
+            ('2028', 'Get approved', 'Monitoring plan submitted and approved, Union Registry account opened, a practice report on your own data, and allowances in the budget.'),
+            (yr, 'Monitoring starts', 'Every ' + ('EU voyage and day at berth' if sea else 'flight to, from or within the EEA') + ' counts.'),
+            ('31 March, the year after', 'First report', 'Your emissions report for the first year is due.'),
+            ('30 September, the year after', 'First allowances due', 'Allowances for the first year are surrendered. At &euro;80 a tonne, 1,000 t is about &euro;80,000.')]
+    plan = ''.join(f'<li><span class="when">{w}</span><b>{t}</b><span>{d}</span></li>' for w, t, d in rows)
+    return f"""<section id="why-now"><div class="wrap">
+<div class="split"><h2>Why start planning now</h2><p>The rules are not final yet, but the deadlines they lead to are already close. Starting now means setting up calmly, on your own data, instead of in a rush once the final text lands.</p></div>
+<div class="principles why">{''.join(f'<div>{r}</div>' for r in (r1, r2, r3, r4))}</div>
+<h3 class="planh">Working back from the first deadline</h3>
+<ol class="plan">{plan}</ol>
+<div class="row" style="margin-top:32px"><a class="btn go" href="contact.html?service=check">Start with the free check</a><a class="btn line" href="services.html#readiness">See the readiness pack</a></div>
+</div></section>
+"""
+
 def faq_html(items, heading='Questions operators ask', eyebrow=None):
     rows = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items)
     return f"""<section id="faq"><div class="wrap"><div class="split"><h2>{heading}</h2><p>Short answers, as the rules stand on {UPDATED_TEXT}. The proposals can still change before they become law.</p></div><div class="faq">{rows}</div></div></section>"""
@@ -106,6 +132,8 @@ add(file='index.html', prio='1.0',
 {ROUTE}
 <p class="src">As reported on {UPDATED_TEXT}. Sources are listed in the <a href="eu-ets-1000-tonne-threshold.html">aviation guide</a> and the <a href="eu-ets-superyachts.html">yacht guide</a>.</p>
 </div></section>
+
+{why_now()}
 
 <section id="services"><div class="wrap">
 <div class="split"><h2>Set up once. Run it yourselves.</h2><p>Fixed fees, delivered remotely. Your company signs and submits every plan and report: we prepare, check and train.</p></div>
@@ -241,7 +269,7 @@ AV_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
 {ROUTE}
 <p style="margin-top:40px"><a class="btn line" href="eu-ets-1000-tonne-threshold.html">Read the full guide</a></p>
 </div></section>
-''' + faq_html(AV_FAQ) + BAND
+''' + why_now() + faq_html(AV_FAQ) + BAND
 add(file='aviation.html', prio='0.9',
     title='EU ETS threshold check for business aviation | Carbon Heading',
     desc='Free calculator: load your flight log and see if you are exempt from the EU ETS today and under the proposed 1,000 t threshold from 2029. Runs in your browser.',
@@ -373,7 +401,7 @@ MA_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
 </div>
 <p style="margin-top:36px" class="row"><a class="btn line" href="eu-ets-superyachts.html">Yacht guide</a><a class="btn line" href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></p>
 </div></section>
-''' + faq_html(MA_FAQ, 'Questions owners ask') + BAND
+''' + why_now('sea') + faq_html(MA_FAQ, 'Questions owners ask') + BAND
 add(file='marine.html', prio='0.9',
     title='EU ETS check for yachts and ships under 5,000 GT | Carbon Heading',
     desc='Free EU ETS calculator for yachts over 24 m and ships from 400 GT: emissions in scope, allowance cost and coverage under each proposal. Runs in your browser.',
