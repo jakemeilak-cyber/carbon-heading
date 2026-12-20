@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 // Set these when the site is live
-const FORM_ENDPOINT = '';   // e.g. a Formspree endpoint; empty = prepare an email instead
+const FORM_ENDPOINT = '/api/contact';   // Vercel function that sends through Resend; falls back to an email if it fails
 const BOOKING_URL = '';     // e.g. a Calendly link
 const TO = 'hello@carbonheading.com';
 const $ = id => document.getElementById(id);
@@ -44,10 +44,13 @@ $('cform').addEventListener('submit', async e => {
   const text = message(), subject = `EU ETS enquiry: ${$('c_company').value.trim()}${chosen().length ? ' (' + chosen().join(', ') + ')' : ''}`;
   if (FORM_ENDPOINT) {
     try {
-      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ subject, message: text, email: $('c_email').value.trim() }) });
+      $('c_submit').disabled = true; $('cerr').textContent = 'Sending…';
+      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ subject, message: text, email: $('c_email').value.trim(), name: $('c_name').value.trim(), company: $('c_company').value.trim(), website: $('c_web').value }) });
       if (!r.ok) throw new Error();
-      $('cform').reset(); $('cerr').textContent = 'Thank you. We will reply within two working days.'; return;
+      $('cform').hidden = true; $('done').hidden = false; $('done').focus(); return;
     } catch (err) { /* fall back to email below */ }
+    $('c_submit').disabled = false; $('cerr').textContent = '';
   }
   $('msgtext').textContent = text;
   $('mailbtn').href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;

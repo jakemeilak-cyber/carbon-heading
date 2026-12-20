@@ -669,10 +669,12 @@ add(file='contact.html', prio='0.6', title='Contact Carbon Heading | EU ETS thre
 <label class="full">Country of registration or AOC (optional)<input id="c_country" placeholder="e.g. Malta"></label>
 <label class="full">Anything else? (optional)<textarea id="c_msg" rows="3" placeholder="Ops platform, aircraft or vessel types, deadlines"></textarea></label>
 <div class="full" id="c_resultwrap" hidden><label class="chk"><input type="checkbox" id="c_attach" checked> Add my check result (totals only, never the log)</label><p class="small" id="c_result" style="margin:6px 0 0 28px"></p></div>
+<label class="hp" aria-hidden="true">Leave this empty<input id="c_web" name="website" tabindex="-1" autocomplete="off"></label>
 <label class="chk full"><input type="checkbox" id="c_ok" required><span>I agree that Carbon Heading may use these details to reply to me, as set out in the <a href="privacy.html">privacy notice</a>.</span></label>
 <div class="full row"><button type="submit" id="c_submit">Request my free check</button><a class="btn line" id="bookbtn" href="#" hidden>Book a 20-minute call</a><span id="cerr" role="status"></span></div>
 <p class="full small" style="margin:0">Free and no obligation. A reply within two working days.</p>
 </form>
+<div id="done" class="panel" hidden tabindex="-1"><h2 style="font-size:28px">Thank you. Your enquiry is on its way.</h2><p style="margin-bottom:0">We reply within two working days, from hello@carbonheading.com. If you sent a check result, we will start from that.</p></div>
 <div id="sent" class="panel" hidden><p style="margin-top:0;color:var(--ink)"><b>Almost done.</b> Your message is ready. Send it to ''' + EMAIL + ''' from your own email.</p>
 <div class="row"><a class="btn" id="mailbtn" href="#">Open in my email app</a><button type="button" class="line" id="copymsg">Copy message</button><span class="small" id="copied4"></span></div><pre id="msgtext"></pre></div>
 </div></div></section>''')
@@ -682,7 +684,7 @@ add(file='privacy.html', prio='0.3', title='Privacy notice and disclaimer | Carb
     crumbs=[('Home', 'index.html'), ('Privacy', 'privacy.html')],
     body=f'''<div class="wrap"><div class="article"><article class="prose"><h1>Privacy notice and disclaimer</h1><p class="meta">Updated {UPDATED_TEXT}</p>
 <h2>Your flight and voyage data</h2><p>The aviation and marine checks run entirely in your browser. Your logs are not uploaded, stored or sent to Carbon Heading or anyone else, and are gone when you close the page. If you use the contact form after running a check, your browser remembers a one-line summary of the result for that tab only, so you can choose to include it in your message.</p>
-<h2>If you contact us</h2><p>We receive only what you send: your name, company, contact details, message and, if you choose, your check&#39;s totals. We use them only to reply and to discuss our services, keep them no longer than 24 months without further contact, and never sell or share them. You can ask to see, correct or delete them at <a href="mailto:{EMAIL}">{EMAIL}</a>. Carbon Heading is based in Malta.</p>
+<h2>If you contact us</h2><p>We receive only what you send: your name, company, contact details, message and, if you choose, your check&#39;s totals. We use them only to reply and to discuss our services, keep them no longer than 24 months without further contact, and never sell or share them. Messages sent through the contact form are delivered to us by Resend, an email service. You can ask to see, correct or delete them at <a href="mailto:{EMAIL}">{EMAIL}</a>. Carbon Heading is based in Malta.</p>
 <h2>Cookies and tracking</h2><p>This site sets no cookies and loads nothing from other websites. Fonts are served from this site.</p>
 <h2>Disclaimer</h2><p>The checks give screening estimates from block times, fuel figures and average factors. They are not verified emissions figures and not legal advice. Official reporting uses an approved monitoring plan or EUROCONTROL&#39;s Small Emitters Tool. The 1,000 t aviation threshold and the maritime extensions are proposals and may change before they become law.</p>
 </article><aside class="aside"></aside></div></div>''')
