@@ -14,10 +14,10 @@
 
   async function load() {
     if (!live) { data = sample(); return show(); }
-    const r = await fetch(`/api/stats?days=${Math.min(range * 2, 400)}`, { headers: { Authorization: `Bearer ${key()}` }, cache: 'no-store' }).catch(() => null);
+    const r = await fetch(`/api/stats?days=${Math.min(range * 2, 400)}`, { headers: key() ? { Authorization: `Bearer ${key()}` } : {}, credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
     if (!r || r.status === 401 || r.status === 429) {
-      setKey(''); $('dash').hidden = true; $('ctrl').hidden = true; $('login').hidden = false;
-      $('loginmsg').textContent = !r ? 'Could not reach the server. Try again.' : r.status === 429 ? 'Too many wrong tries. Wait 15 minutes.' : (key() ? '' : 'That password is not right.');
+      const tried = !!key(); setKey(''); $('dash').hidden = true; $('ctrl').hidden = true; $('login').hidden = false;
+      $('loginmsg').textContent = !r ? 'Could not reach the server. Try again.' : r.status === 429 ? 'Too many wrong tries. Wait 15 minutes.' : tried ? 'That password is not right.' : firstMsg;
       return;
     }
     const j = await r.json().catch(() => ({}));
@@ -31,7 +31,7 @@
   const leadsIn = (days) => { const from = days[0] && days[0].day; return (data.leads || []).filter(l => (l.at || '').slice(0, 10) >= from); };
 
   function show() {
-    $('login').hidden = true; $('dash').hidden = false; $('ctrl').hidden = false; $('sample').hidden = live;
+    $('login').hidden = true; $('dash').hidden = false; $('ctrl').hidden = false; $('sample').hidden = live; $('who').textContent = data.user ? `Signed in as ${data.user}` : '';
     const all = data.days, cur = all.slice(-range), prev = all.length >= range * 2 ? all.slice(-range * 2, -range) : null;
     const v = sum(cur, 'views'), r = sum(cur, 'runs');
     const leads = leadsIn(cur);
@@ -162,7 +162,12 @@
   }
 
   // ---------- controls
-  $('login').addEventListener('submit', e => { e.preventDefault(); setKey($('pw').value.trim()); $('pw').value = ''; $('loginmsg').textContent = ''; load(); });
+  function signinMsg() {
+    const s = new URLSearchParams(location.search).get('signin');
+    return s === 'denied' ? 'That GitHub account is not on the list for this dashboard.' : s === 'failed' ? 'GitHub sign-in did not complete. Try again.' : s === 'setup' ? 'GitHub sign-in is not set up yet: add the GitHub settings in Vercel and redeploy.' : '';
+  }
+  const firstMsg = signinMsg(); if (/[?&]signin=/.test(location.search)) history.replaceState(null, '', location.pathname);
+  $('pwform').addEventListener('submit', e => { e.preventDefault(); setKey($('pw').value.trim()); $('pw').value = ''; $('loginmsg').textContent = ''; load(); });
   for (const b of document.querySelectorAll('[data-days]')) b.addEventListener('click', () => {
     range = +b.dataset.days; document.querySelectorAll('[data-days]').forEach(x => x.setAttribute('aria-checked', x === b)); live ? load() : show();
   });
@@ -170,9 +175,9 @@
     ltype = b.dataset.t; lmax = 25; document.querySelectorAll('#ltype button').forEach(x => x.setAttribute('aria-checked', x === b)); leadsTable(leadsIn(data.days.slice(-range)));
   });
   $('refresh').addEventListener('click', load);
-  $('signout').addEventListener('click', () => { setKey(''); location.reload(); });
+  $('signout').addEventListener('click', () => { setKey(''); if (live) location.href = '/api/auth/logout'; else location.reload(); });
   $('csv').addEventListener('click', csv);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => data && show(), 150); });
 
-  if (!live || key()) load();
+  load();
 })();
