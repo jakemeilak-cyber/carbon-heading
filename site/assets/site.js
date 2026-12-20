@@ -95,7 +95,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
     .then(r => r.ok).catch(() => false);
   const okEmail = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
-  window.CH.setResult = r => { window.CH.result = r; };
+  // Anonymous usage counts: which calculator was used and a coarse result band. Never the figures, the log or who you are.
+  const live = /(^|\.)carbonheading\.com$/.test(location.hostname);
+  const beacon = o => { if (!live) return; try { navigator.sendBeacon('/api/event', JSON.stringify(o)); } catch (e) {} };
+  const band = t => t < 500 ? 'under-500' : t < 1000 ? '500-1000' : t < 2500 ? '1000-2500' : t < 10000 ? '2500-10000' : 'over-10000';
+  const counted = {}; let timer;
+  window.CH.setResult = r => {
+    window.CH.result = r;
+    const calc = r.src || r.kind; if (counted[calc] || !(r.t >= 0)) return;
+    clearTimeout(timer);   // wait until the numbers settle, then count this calculator once per visit to the page
+    timer = setTimeout(() => { counted[calc] = 1; beacon({ e: 'calc', calc, page: location.pathname, band: band(r.t), proposed: r.proposed }); }, 2500);
+  };
+  if (!/^\/admin/.test(location.pathname)) {
+    let ref = ''; try { const h = new URL(document.referrer).hostname; if (h && h !== location.hostname) ref = h; } catch (e) {}
+    beacon({ e: 'view', page: location.pathname, ref });
+  }
   document.addEventListener('submit', async e => {
     const f = e.target;
     if (!f.matches('form.emailres, form.alerts')) return;

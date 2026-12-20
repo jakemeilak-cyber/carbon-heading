@@ -46,7 +46,7 @@ function quick() {
   $('q_ctabtn').href = `/contact?topic=marine&service=${qs[0]}`; $('q_ctabtn').textContent = qs[1];
   const summary = `Marine quick estimate: ${M.TYPES[e.ship.type]}, ${o.gt || '?'} GT, ${o.length || '?'} m; about ${fmt(e.ets)} t CO2e a year in EU ETS scope. Today: ${t.today ? 'covered' : 'not covered'}. Commission proposal: ${t.today || t.comm ? 'covered' : 'not covered'}. Parliament committee (yachts over 24 m): ${t.today || t.parl ? 'covered' : 'not covered'}.`;
   $('q_note').textContent = summary;
-  window.CH.setResult({ kind: 'sea', t: e.ets, today: t.today ? 'covered' : 'not covered', proposed: covered ? 'covered' : 'not covered', price: price || 85 });
+  window.CH.setResult({ kind: 'sea', src: 'sea-quick', t: e.ets, today: t.today ? 'covered' : 'not covered', proposed: covered ? 'covered' : 'not covered', price: price || 85 });
   if (touched && $('q_amount').value) window.CH.saveResult(summary);
 }
 for (const id of ['q_type', 'q_gt', 'q_len', 'q_fuel', 'q_amount', 'q_unit', 'q_intra', 'q_extra', 'q_berth', 'q_price']) {
@@ -89,7 +89,7 @@ function render() {
   const covered = y.etsComm > y.etsToday || y.etsParl > y.etsToday;
   $('l_cta').textContent = covered ? 'Some of these vessels would come into the EU ETS under current proposals. A readiness review sets up monitoring, registry accounts and allowance budgets in time.' : 'No vessel here is caught by the current proposals beyond today\'s rules. A yearly re-check keeps you ahead as the scope is negotiated.';
   $('l_ctabtn').href = `/contact?topic=marine&service=${covered ? 'check,marine' : 'check'}`; $('l_ctabtn').textContent = covered ? 'Get a fixed quote' : 'Book my free re-check';
-  window.CH.setResult({ kind: 'sea', t: y.etsAll, tc: Math.max(y.etsToday, y.etsComm, y.etsParl), today: y.etsToday > 0 ? 'covered' : 'not covered', proposed: covered || y.etsToday > 0 ? 'covered' : 'not covered', price: price || 85 });
+  window.CH.setResult({ kind: 'sea', src: 'sea-log', t: y.etsAll, tc: Math.max(y.etsToday, y.etsComm, y.etsParl), today: y.etsToday > 0 ? 'covered' : 'not covered', proposed: covered || y.etsToday > 0 ? 'covered' : 'not covered', price: price || 85 });
   if (!isSample) window.CH.saveResult(`Marine voyage log (${y.year}, ${y.ships.length} vessels): ${fmt(y.etsAll)} t CO2e a year in EU ETS scope; ${fmt(y.etsToday)} t covered today, ${fmt(y.etsComm)} t under the Commission proposal, ${fmt(y.etsParl)} t under the Parliament committee position.`);
   renderVoyages();
 }

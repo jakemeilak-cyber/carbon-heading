@@ -1,5 +1,6 @@
 // Rule-change alerts sign-up: adds the address to the Resend audience, tells Carbon Heading, and confirms to the subscriber.
 const { TO, EMAIL, clean, guard, shell, send, addContact } = require('./_lib');
+const { lead } = require('./_store');
 const SECTORS = { aviation: 'aviation', marine: 'marine', both: 'aviation and marine' };
 
 module.exports = async (req, res) => {
@@ -14,6 +15,7 @@ module.exports = async (req, res) => {
     await send({ to: [email], reply_to: TO, subject: 'You will hear from us when the rules change',
       text: `Thank you for signing up. We will email you when the EU ETS rules for ${SECTORS[sector]} change: a vote, a deal or a new deadline. No more than that.\n\nTo stop at any time, reply to this email with "unsubscribe".\n\nCarbon Heading · carbonheading.com`,
       html: shell(`<p>Thank you for signing up. We will email you when the EU ETS rules for ${SECTORS[sector]} change: a vote, a deal or a new deadline. No more than that.</p><p>To stop at any time, reply to this email with &ldquo;unsubscribe&rdquo;.</p>`) }).catch(() => {});
+    await lead({ type: 'alerts', email, sector });
     return res.status(200).json({ ok: true });
   } catch (e) { return res.status(502).json({ ok: false }); }
 };

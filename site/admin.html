@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard | Carbon Heading</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 0H35L48 13V38A10 10 0 0 1 38 48H10A10 10 0 0 1 0 38V10A10 10 0 0 1 10 0Z" fill="currentColor"/><path class="lt" d="M17.09 33.26Q15.00 33.26 13.50 32.37Q12.00 31.47 11.19 29.89Q10.39 28.31 10.39 26.23Q10.39 24.13 11.20 22.55Q12.01 20.96 13.51 20.07Q15.02 19.18 17.09 19.18Q18.87 19.18 20.21 19.82Q21.55 20.47 22.33 21.64Q23.11 22.81 23.18 24.40H19.62Q19.52 23.72 19.20 23.20Q18.88 22.69 18.36 22.41Q17.84 22.13 17.14 22.13Q16.26 22.13 15.61 22.60Q14.95 23.07 14.59 23.98Q14.23 24.89 14.23 26.18Q14.23 27.48 14.59 28.41Q14.95 29.33 15.61 29.82Q16.26 30.31 17.14 30.31Q18.12 30.31 18.79 29.69Q19.46 29.08 19.62 27.99H23.18Q23.10 29.55 22.34 30.74Q21.58 31.93 20.25 32.60Q18.92 33.26 17.09 33.26Z M27.19 25.11V33.0H23.42V14.81H27.07V21.78H27.24Q27.70 20.57 28.73 19.87Q29.77 19.18 31.32 19.18Q32.73 19.18 33.79 19.79Q34.86 20.41 35.45 21.56Q36.04 22.70 36.04 24.32V33.0H32.26V24.99Q32.26 23.73 31.61 23.02Q30.97 22.31 29.81 22.31Q29.03 22.31 28.45 22.65Q27.86 22.99 27.53 23.61Q27.19 24.23 27.19 25.11Z" fill="#F6F6F7"/></svg>Carbon Heading <span>Dashboard</span></a>
+  <div class="ctrl" id="ctrl" hidden>
+    <div class="seg" role="radiogroup" aria-label="Period">
+      <button type="button" data-days="7" role="radio" aria-checked="false">7 days</button>
+      <button type="button" data-days="30" role="radio" aria-checked="true">30 days</button>
+      <button type="button" data-days="90" role="radio" aria-checked="false">90 days</button>
+      <button type="button" data-days="365" role="radio" aria-checked="false">12 months</button>
+    </div>
+    <button type="button" class="ghost" id="refresh">Refresh</button>
+    <button type="button" class="ghost" id="signout">Sign out</button>
+  </div>
+</div></header>
+
+<main class="in">
+  <form id="login" class="login">
+    <h1>Sign in to the dashboard</h1>
+    <p>Enter the dashboard password you set as <code>DASHBOARD_TOKEN</code> in Vercel. It is kept in this browser tab only.</p>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required minlength="12">
+    <button type="submit">Sign in</button>
+    <p class="msg" id="loginmsg" role="status"></p>
+  </form>
+
+  <div id="dash" hidden>
+    <p class="note" id="sample" hidden>Sample data. Open this page on carbonheading.com to see real numbers.</p>
+    <section class="kpis" id="kpis" aria-label="Totals for the period"></section>
+
+    <section class="grid2">
+      <figure class="card"><figcaption><h2>Page visits per day</h2><p id="v_sub"></p></figcaption><div class="chart" id="c_views"></div></figure>
+      <figure class="card"><figcaption><h2>Calculator runs per day</h2><p id="r_sub"></p></figcaption><div class="chart" id="c_runs"></div></figure>
+    </section>
+
+    <section class="grid3">
+      <figure class="card"><figcaption><h2>Runs by calculator</h2><p>Counted once per visit to the page</p></figcaption><div id="b_calc"></div></figure>
+      <figure class="card"><figcaption><h2>Result bands</h2><p>Estimated tonnes of CO2 a year, all calculators</p></figcaption><div id="b_band"></div></figure>
+      <figure class="card"><figcaption><h2>Covered from 2029?</h2><p>Share of runs the proposal would cover</p></figcaption><div id="b_prop"></div></figure>
+    </section>
+
+    <section class="grid2">
+      <div class="card"><h2>Most visited pages</h2><div id="t_pages"></div></div>
+      <div class="card"><h2>Where visitors came from</h2><div id="t_refs"></div></div>
+    </section>
+
+    <section class="card">
+      <div class="head"><h2>Leads</h2><div class="tools"><div class="seg sm" role="radiogroup" aria-label="Lead type" id="ltype">
+        <button type="button" data-t="" role="radio" aria-checked="true">All</button>
+        <button type="button" data-t="contact" role="radio" aria-checked="false">Enquiries</button>
+        <button type="button" data-t="result" role="radio" aria-checked="false">Result emails</button>
+        <button type="button" data-t="alerts" role="radio" aria-checked="false">Alert sign-ups</button>
+      </div><button type="button" class="ghost" id="csv">Download CSV</button></div></div>
+      <div id="t_leads"></div>
+    </section>
+
+    <section class="card links">
+      <h2>Elsewhere</h2>
+      <ul>
+        <li><a href="https://vercel.com/dashboard" rel="noopener">Vercel Web Analytics</a><span>Countries, devices and browsers</span></li>
+        <li><a href="https://search.google.com/search-console" rel="noopener">Google Search Console</a><span>Search queries, clicks and rankings</span></li>
+        <li><a href="https://www.bing.com/webmasters" rel="noopener">Bing Webmaster Tools</a><span>Search on Bing and the AI answers built on it</span></li>
+        <li><a href="https://resend.com/emails" rel="noopener">Resend</a><span>Every email sent, delivered or bounced</span></li>
+      </ul>
+    </section>
+    <p class="foot" id="gen"></p>
+  </div>
+</main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="assets/admin.js"></script>
+</body>
+</html>

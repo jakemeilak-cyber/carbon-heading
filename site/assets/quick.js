@@ -44,7 +44,7 @@ function calc() {
     tape(t);
     cost(t, t >= 1000);
     { const pvt0 = (root.querySelector('input[name=qop]:checked') || {}).value === 'pvt';
-      window.CH.setResult({ kind: 'air-quick', t, proposed: t >= 1000 ? 'covered' : 'exempt', today: showToday ? ((pvt0 ? t >= 1000 : t >= 10000) ? 'covered' : 'exempt') : undefined }); }
+      window.CH.setResult({ kind: 'air-quick', src: 'air-quick', t, proposed: t >= 1000 ? 'covered' : 'exempt', today: showToday ? ((pvt0 ? t >= 1000 : t >= 10000) ? 'covered' : 'exempt') : undefined }); }
     const pvt = (root.querySelector('input[name=qop]:checked') || {}).value === 'pvt';
     stand(
       pvt ? (t < 1000 ? ['ex', 'Exempt', 'Private operators under 1,000 t are exempt until 2030.'] : ['cov', 'Covered', 'Private operators over 1,000 t are already in the EU ETS.'])
@@ -58,7 +58,7 @@ function calc() {
     tape(e.ets);
     const T = e.tests;
     cost(e.ets, T.today || T.parl || T.comm);
-    window.CH.setResult({ kind: 'sea', t: e.ets, today: T.today ? 'covered' : 'not covered', proposed: (T.today || T.parl || T.comm) ? 'covered' : 'not covered' });
+    window.CH.setResult({ kind: 'sea', src: 'sea-quick', t: e.ets, today: T.today ? 'covered' : 'not covered', proposed: (T.today || T.parl || T.comm) ? 'covered' : 'not covered' });
     stand(T.today ? ['cov', 'Covered', 'Ships of 5,000 GT and above are already in the EU ETS.'] : ['ex', 'Not covered', 'Today the EU ETS starts at 5,000 GT.'],
       T.today ? ['cov', 'Covered', 'Stays in scope under every proposal.']
         : T.parl ? ['cov', 'Covered', 'Parliament&#39;s position adds private yachts over 24 m from 2029.']

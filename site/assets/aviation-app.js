@@ -51,7 +51,7 @@ function render() {
   $('ctabtn').href = `/contact?topic=aviation&service=${cta[1]}`; $('ctabtn').textContent = cta[2];
   $('aircraft').tBodies[0].innerHTML = Object.values(y.byAircraft).sort((a, b) => b.fullCO2 - a.fullCO2).map(a => `<tr><td>${esc(a.reg)}</td><td>${esc(a.type)}</td><td class="n">${fmt(a.flights)}</td><td class="n">${fmt(a.fullCO2 * y.factor)}</td></tr>`).join('');
   $('note').textContent = note(y);
-  window.CH.setResult({ kind: 'air', t: y.fullAnnual, tc: y.reducedAnnual, year: y.year, flights: y.fullFlights, today: t.currentExempt ? 'exempt' : 'covered', proposed: t.proposedExempt ? 'exempt' : 'covered', price: price || 85 });
+  window.CH.setResult({ kind: 'air', src: 'air-log', t: y.fullAnnual, tc: y.reducedAnnual, year: y.year, flights: y.fullFlights, today: t.currentExempt ? 'exempt' : 'covered', proposed: t.proposedExempt ? 'exempt' : 'covered', price: price || 85 });
   if (!isSample) window.CH.saveResult(`Aviation check (${y.year}, ${y.commercial ? 'commercial' : 'non-commercial'}): about ${fmt(y.fullAnnual)} t CO2 a year, flights per period ${y.periods.join('/')}. Today: ${t.currentExempt ? 'exempt' : 'covered'}. Under the 1,000 t proposal: ${t.proposedExempt ? 'exempt' : 'covered'}.`);
   renderFlights();
 }

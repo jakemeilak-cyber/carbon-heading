@@ -1,5 +1,6 @@
 // Contact form: emails each enquiry to Carbon Heading, then sends the visitor a short confirmation.
 const { TO, EMAIL, clean, esc, guard, shell, send } = require('./_lib');
+const { lead } = require('./_store');
 
 module.exports = async (req, res) => {
   const b = guard(req, res); if (!b) return;
@@ -21,6 +22,7 @@ module.exports = async (req, res) => {
       text: `Hello ${name.split(/\s+/)[0]},\n\nThank you for getting in touch. We have your enquiry and will reply within two working days.\n\nIf you have a year of flights or voyages to hand, you can run the full check while you wait: https://carbonheading.com/aviation or https://carbonheading.com/marine\n\nCarbon Heading`,
       html: shell(`<p>Hello ${first},</p><p>Thank you for getting in touch. We have your enquiry and will reply within two working days.</p><p>If you have a year of flights or voyages to hand, you can run the full check while you wait: <a href="https://carbonheading.com/aviation" style="color:#021932">aviation</a> or <a href="https://carbonheading.com/marine" style="color:#021932">marine</a>.</p><p>Carbon Heading</p>`)
     }).catch(() => {});
+    await lead({ type: 'contact', email, name, company, subject });
     return res.status(200).json({ ok: true });
   } catch (e) { return res.status(502).json({ ok: false }); }
 };

@@ -1,6 +1,7 @@
 // "Email me this result": the email is written here from numbers and fixed choices only.
 // Free text from the page never reaches the recipient, so the form cannot be used to send anyone else a message.
 const { TO, EMAIL, clean, num, fmt, k, guard, shell, send, addContact } = require('./_lib');
+const { lead } = require('./_store');
 const STATUS = new Set(['covered', 'exempt', 'not covered']);
 const st = v => (STATUS.has(v) ? v : null);
 
@@ -43,6 +44,8 @@ module.exports = async (req, res) => {
     if (alerts) await addContact(email);
     await send({ to: [TO], reply_to: email, subject: `Result emailed: ${email}`,
       text: [`${email} emailed themselves a check result.`, `Rule-change alerts: ${alerts ? 'yes' : 'no'}. Happy to be contacted about it: ${follow ? 'yes' : 'no'}.`, '', ...lines].join('\n') }).catch(() => {});
+    const r = b.r || {}, t = num(r.t, 5e6);
+    await lead({ type: 'result', email, kind: String(r.src || r.kind || '').slice(0, 20), t: t == null ? null : Math.round(t), today: st(r.today), proposed: st(r.proposed), alerts, follow });
     return res.status(200).json({ ok: true });
   } catch (e) { return res.status(502).json({ ok: false }); }
 };
