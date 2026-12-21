@@ -65,7 +65,7 @@ def page(p):
 <meta property="og:title" content="{html.escape(html.unescape(p.get('og', p['title'])))}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}assets/og.png">
+<meta property="og:image" content="{BASE}assets/og.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
