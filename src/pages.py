@@ -65,9 +65,10 @@ def checklist_form(sector='both'):
 
 def checklist_offer(sector='both'):
     return f"""<section id="alerts" class="alertsband"><div class="wrap offer">
-<img class="thumb" src="assets/checklist-thumb.png" width="440" height="622" alt="First page of the EU ETS 2029 readiness checklist" loading="lazy">
-<div><p class="kicker" style="margin:0 0 10px">Free PDF, two pages</p><h2>The EU ETS 2029 readiness checklist</h2><p class="muted" style="margin:14px 0 22px">Twelve steps from your first threshold check to your first surrender of allowances, with when to do each one, the yearly deadlines and how to budget for allowances. We email it to you.</p>
-{checklist_form(sector)}</div></div></section>
+<a href="readiness-planner.html" class="thumbl" aria-hidden="true" tabindex="-1"><img class="thumb" src="assets/planner-thumb.png" width="857" height="900" alt="" loading="lazy"></a>
+<div><p class="kicker" style="margin:0 0 10px">Free readiness planner</p><h2>Your EU ETS plan, with dates</h2><p class="muted" style="margin:14px 0 22px">Answer five questions and get every step from today to your first surrender of allowances, dated for your start year, with your competent authority and the guide for each step. Tick steps off, add the dates to your calendar, print it for the board.</p>
+<p><a class="btn go" href="readiness-planner.html{'#s=ship' if sector == 'marine' else ''}">Build my plan</a></p>
+<details class="pdfalt"><summary>Prefer a PDF? Get the two-page checklist by email</summary>{checklist_form(sector)}</details></div></div></section>
 """
 
 def why_now(sector='air'):
@@ -147,7 +148,7 @@ add(file='index.html', prio='1.0',
     desc='Free EU ETS threshold checks for business aviation, yachts and small ships, and fixed-fee readiness for the 2029 changes. Calculators run in your browser.',
     og='EU ETS advisers for aircraft and ship operators',
     scripts=['aviation-calc.js', 'marine-calc.js', 'quick.js'], faq=HOME_FAQ,
-    ld=[{"@type": "WebSite", "@id": BASE + "#site", "name": "Carbon Heading", "url": BASE, "publisher": {"@id": BASE + "#org"}, "inLanguage": "en-GB"}],
+    ld=[{"@type": "WebSite", "@id": BASE + "#site", "name": "Carbon Heading", "alternateName": ["CarbonHeading", "carbonheading.com", "Carbon Heading EU ETS"], "url": BASE, "publisher": {"@id": BASE + "#org"}, "inLanguage": "en-GB"}],
     body=f"""<div class="hero">{GRAT}<div class="wrap"><div class="g">
 <div><p class="kicker">EU ETS readiness for aviation and shipping</p>
 <h1>Small operators are joining the EU carbon market. <span class="thin">Are you one?</span></h1>
@@ -797,7 +798,7 @@ add(file='readiness-checklist.html', prio='0.6',
     desc='A printable 12-step checklist for aircraft operators and ship owners coming into the EU ETS: from the first threshold check to the first surrender of allowances.',
     crumbs=[('Home', 'index.html'), ('Readiness checklist', 'readiness-checklist.html')],
     ld=[{"@type": "HowTo", "name": "Get ready for the EU ETS", "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(CHECK)]}],
-    body=f"""<div class="hero"><div class="wrap"><p class="kicker">Readiness checklist</p><h1>Twelve steps to your first EU ETS year</h1><p class="lede">In the order they need doing. Tick them off here, or print the page for your next management meeting.</p><div class="noprint" style="max-width:640px;margin-top:26px"><p style="margin:0 0 10px;font-weight:600">Get the designed two-page PDF, with timings, deadlines and an allowance budget, by email:</p>{checklist_form()}<p class="small" style="margin-top:10px"><button type="button" class="linkish" onclick="window.print()">Or print this page</button> · <a href="contact.html">Get help with any step</a></p></div></div></div>
+    body=f"""<div class="hero"><div class="wrap"><p class="kicker">Readiness checklist</p><h1>Twelve steps to your first EU ETS year</h1><p class="lede">In the order they need doing. Tick them off here, or print the page for your next management meeting.</p><div class="noprint" style="max-width:640px;margin-top:26px"><p style="margin:0 0 14px"><a class="btn go" href="readiness-planner.html">Build a dated plan for your operation</a></p><p style="margin:0 0 10px;font-weight:600">Or get the designed two-page PDF, with timings, deadlines and an allowance budget, by email:</p>{checklist_form()}<p class="small" style="margin-top:10px"><button type="button" class="linkish" onclick="window.print()">Or print this page</button> · <a href="contact.html">Get help with any step</a></p></div></div></div>
 <section><div class="wrap" style="max-width:860px"><ol class="check">{''.join(f'<li><input type="checkbox" aria-label="{t}"><div><b>{i + 1}. {t}</b><span>{d}</span></div></li>' for i, (t, d) in enumerate(CHECK))}</ol>
 <p class="small" style="margin-top:24px">Your ticks stay on this page only. Carbon Heading, carbonheading.com. General information, not legal advice. Updated {UPDATED_TEXT}.</p></div></section>""" + BAND)
 
@@ -1552,3 +1553,49 @@ add(file='partners.html', prio='0.5', title='For ops platforms, consultants and 
 <section><div class="wrap duo"><div><h2>Refer an operator</h2><p class="muted" style="margin-top:12px">If an operator you work with is coming into the EU ETS and needs a monitoring plan, data set-up or training, introduce us. We are advisers only: the operator stays your client for everything else, and we never file or hold registry logins.</p></div>
 <div style="align-self:center"><a class="btn go" href="contact.html?service=check">Introduce an operator</a> <a class="btn line" href="mailto:{EMAIL}">Email us</a></div></div></section>
 <script>document.getElementById('copyembed').addEventListener('click',()=>window.CH.copy(document.getElementById('embedcode').textContent,'copiedembed'))</script>""" + BAND)
+
+# ---------------------------------------------------------------- readiness planner
+def _radios(name, opts, first):
+    return ''.join(f'<label><input type="radio" name="p_{name}" value="{v}"{" checked" if v == first else ""}><span>{t}</span></label>' for v, t in opts)
+PLAN_FAQ = [
+  ('Where do the dates come from?', 'They are counted back from your first monitoring year. The monitoring plan must be approved before 1 January of that year, the first report is due by 31 March of the next and the first surrender by 30 September. The steps before that are spaced so each has time, with a trial year to find data gaps.'),
+  ('What if the start year changes?', 'Change the year in the planner and every date moves. The 2029 date for aircraft operators and yachts, and 2031 for ships, are the proposals as they stand; the final law, expected during 2027, can change them.'),
+  ('Is anything I enter sent to you?', 'No. The planner runs in your browser. Your answers are kept in the page address so you can bookmark or share it, and your ticks are saved in this browser only. Only if you ask us to email you the plan do we receive your email address and your answers.'),
+  ('Can you do some of these steps for us?', 'Yes, as advisers. Our readiness pack covers the route, the monitoring plan, the registry account, procedures and training. Your company always signs and submits, and keeps its own registry logins.'),
+]
+add(file='readiness-planner.html', prio='0.8',
+    title='EU ETS readiness planner: your dated plan for 2029 | Carbon Heading',
+    desc='Answer five questions and get a dated EU ETS readiness plan for your aircraft, yacht or ships: monitoring plan, authority, registry, budget and deadlines. Free, runs in your browser.',
+    crumbs=[('Home', 'index.html'), ('Readiness planner', 'readiness-planner.html')], faq=PLAN_FAQ,
+    scripts=['planner.js'],
+    ld=[{"@type": "WebApplication", "name": "EU ETS readiness planner", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": BASE + "readiness-planner.html"}],
+    body=f"""<div class="hero noprint"><div class="wrap"><p class="kicker">Readiness planner</p><h1>Your EU ETS plan, with dates</h1><p class="lede">Answer five questions. Get every step from today to your first surrender of allowances, dated for your start year, with your competent authority and the guide for each step. Free, and nothing you enter leaves your browser.</p></div></div>
+<section class="planner-sec"><div class="wrap planner" id="planner">
+<form class="pform inst noprint" onsubmit="return false"><h2>Your answers</h2>
+<fieldset><legend>What do you operate?</legend><div class="pills">{_radios('s', [('air', 'Aircraft'), ('yacht', 'Yachts'), ('ship', 'Ships')], 'air')}</div></fieldset>
+<fieldset class="aironly"><legend>How do you fly?</legend><div class="pills">{_radios('op', [('com', 'Commercially (AOC)'), ('pvt', 'Privately')], 'com')}</div></fieldset>
+<fieldset><legend>Where do you stand today?</legend><div class="pills col">{_radios('st', [('unknown', 'Not sure yet'), ('over', 'Probably over 1,000 t'), ('under', 'Probably under 1,000 t'), ('in', 'Already in the EU ETS')], 'unknown')}</div></fieldset>
+<label class="fld">First monitoring year<select id="p_y"><option>2029</option><option>2030</option><option>2031</option></select><span class="small yhint"></span></label>
+<label class="fld">Country that licenses or registers you<select id="p_c"><option value="">Not sure</option>{_ca_opts}</select></label>
+<fieldset class="aironly"><legend>Ops platform</legend><div class="pills">{_radios('p', [('leon', 'Leon'), ('fl3xx', 'FL3XX'), ('foreflight', 'ForeFlight'), ('other', 'Other'), ('sheet', 'Spreadsheet')], 'other')}</div></fieldset>
+<label class="fld">Estimated tonnes of CO2 a year <span class="opt">optional</span><input id="p_t" inputmode="numeric" placeholder="e.g. 1,400" autocomplete="off"></label>
+<p class="small" style="margin:4px 0 0">Not sure of your tonnes? <a href="index.html#quick">Quick check</a> takes twenty seconds.</p>
+</form>
+<div class="pout">
+<div class="phead"><div class="brand printonly">{'Carbon Heading'}: EU ETS readiness plan</div><div class="psum"></div><div class="pnext"></div></div>
+<div class="pnote box" hidden></div>
+<ol class="psteps"></ol>
+<p class="small pupdated"></p>
+<div class="pactions noprint">
+<div class="row"><button type="button" class="btn line" id="p_print">Print or save as PDF</button><button type="button" class="btn line" id="p_ics">Add the dates to my calendar</button><button type="button" class="btn line" id="p_copy">Copy a link to this plan</button><span class="small" id="p_copied" role="status"></span></div>
+<form class="planmail" novalidate><h3>Email me my plan</h3><p class="small" style="margin:0 0 10px">We send you the dates and a link back to this plan. Nothing else unless you tick the box.</p>
+<div class="arow"><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Your email address" required><button type="submit">Email my plan</button></div>
+<label class="chk"><input type="checkbox" name="alerts"><span>Also email me when the EU ETS rules change. Unsubscribe any time.</span></label>
+<input class="hpf" name="ch_botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" data-lpignore="true" data-1p-ignore>
+<p class="erst" role="status"></p></form>
+<div class="phelp"><p><b>Want help with any step?</b> Our readiness pack covers the route, monitoring plan, registry account, procedures and training. Your company signs and submits.</p><a class="btn go" href="contact.html?service=readiness">Get a fixed quote</a></div>
+</div></div>
+</div></section>
+<script>window.CH_CA={_ca_json};</script>
+<p class="printonly small" style="padding:0 0 0">General information, not legal advice. Innovaxin International Ltd, trading as Carbon Heading · carbonheading.com</p>
+<div class="noprint">""" + faq_html(PLAN_FAQ, 'About the planner') + BAND + "</div>")

@@ -2,7 +2,7 @@
 // (which calculator and a coarse result band). No IP address, cookie, ID or calculator figures are stored.
 const { bump } = require('./_store');
 const ALLOWED = /^https:\/\/([a-z0-9-]+\.)*carbonheading\.com$/i;
-const CALCS = new Set(['air-log', 'air-quick', 'sea-quick', 'sea-log']);
+const CALCS = new Set(['air-log', 'air-quick', 'sea-quick', 'sea-log', 'planner']);
 const BANDS = new Set(['under-500', '500-1000', '1000-2500', '2500-10000', 'over-10000']);
 const STATUS = new Set(['covered', 'exempt', 'not covered']);
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|monitor/i;

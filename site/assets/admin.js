@@ -4,9 +4,9 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nf = new Intl.NumberFormat('en-GB');
   const live = /(^|\.)carbonheading\.com$|\.vercel\.app$/.test(location.hostname) && !/[?&]demo/.test(location.search);
-  const CALC = { 'air-quick': 'Aviation quick check', 'air-log': 'Aviation flight log', 'sea-quick': 'Marine quick check', 'sea-log': 'Marine voyage log' };
+  const CALC = { 'air-quick': 'Aviation quick check', 'air-log': 'Aviation flight log', 'sea-quick': 'Marine quick check', 'sea-log': 'Marine voyage log', planner: 'Readiness planner' };
   const BANDS = [['under-500', 'Under 500 t'], ['500-1000', '500 to 1,000 t'], ['1000-2500', '1,000 to 2,500 t'], ['2500-10000', '2,500 to 10,000 t'], ['over-10000', 'Over 10,000 t']];
-  const TYPES = { contact: 'Enquiry', result: 'Result email', alerts: 'Alert sign-up', checklist: 'Checklist' };
+  const TYPES = { contact: 'Enquiry', result: 'Result email', alerts: 'Alert sign-up', checklist: 'Checklist', plan: 'Plan emailed' };
   let range = 30, data = null, ltype = '', lmax = 25;
 
   const key = () => { try { return sessionStorage.getItem('ch_dash') || ''; } catch (e) { return ''; } };
@@ -36,7 +36,7 @@
     const v = sum(cur, 'views'), r = sum(cur, 'runs');
     const leads = leadsIn(cur);
     const pv = prev && sum(prev, 'views'), pr = prev && sum(prev, 'runs');
-    const pl = prev && sum(prev, d => (d['lead:contact'] || 0) + (d['lead:result'] || 0) + (d['lead:alerts'] || 0) + (d['lead:checklist'] || 0));
+    const pl = prev && sum(prev, d => (d['lead:contact'] || 0) + (d['lead:result'] || 0) + (d['lead:alerts'] || 0) + (d['lead:checklist'] || 0) + (d['lead:plan'] || 0));
     const subs = data.audience ? data.audience.active : null;
     const kpi = (l, n, p, note) => {
       let d = note || '';
@@ -111,13 +111,14 @@
     if (!rows.length) { $('t_leads').innerHTML = '<p class="empty">No leads of this kind in this period yet.</p>'; return; }
     const what = l => l.type === 'contact' ? esc(l.subject || '') + (l.company ? `<br><span style="color:#5B6676">${esc(l.name || '')}, ${esc(l.company)}</span>` : '')
       : l.type === 'result' ? `${esc(CALC[l.kind] || l.kind || 'Check')}: ${l.t == null ? '' : nf.format(l.t) + ' t, '}${esc(l.proposed || '')} from 2029${l.follow ? '<br><b>Happy to be contacted</b>' : ''}${l.alerts ? ' · alerts' : ''}`
+      : l.type === 'plan' ? `Plan: ${esc(l.sector || '')}, ${esc(l.stand || '')}, from ${esc(l.start || '')}${l.country ? ', ' + esc(l.country) : ''}${l.t ? ', ' + nf.format(l.t) + ' t' : ''}${l.alerts ? ' · alerts' : ''}`
       : l.type === 'checklist' ? `Readiness checklist, ${esc(l.sector || 'both')}${l.alerts ? ' · alerts' : ''}` : `Alerts: ${esc(l.sector || 'both')}`;
     $('t_leads').innerHTML = `<div class="scroll"><table class="leads"><thead><tr><th>When</th><th>Type</th><th>Email</th><th>Details</th></tr></thead><tbody>${rows.map(l => `<tr><td style="white-space:nowrap">${new Date(l.at).toLocaleString('en-GB', { timeZone: 'Europe/Malta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td><span class="pill ${esc(l.type)}">${TYPES[l.type] || esc(l.type)}</span></td><td><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></td><td>${what(l)}</td></tr>`).join('')}</tbody></table></div>${every.length > lmax ? `<p style="margin:14px 0 0"><button type="button" class="ghost" id="more">Show ${Math.min(25, every.length - lmax)} more of ${every.length - lmax}</button></p>` : ''}`;
     const m = $('more'); if (m) m.addEventListener('click', () => { lmax += 25; leadsTable(all); });
   }
 
   function csv() {
-    const cols = ['at', 'type', 'email', 'name', 'company', 'subject', 'kind', 't', 'today', 'proposed', 'sector', 'alerts', 'follow'];
+    const cols = ['at', 'type', 'email', 'name', 'company', 'subject', 'kind', 't', 'today', 'proposed', 'sector', 'stand', 'start', 'country', 'alerts', 'follow'];
     const q = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? `"${s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : s; };
     const rows = (data.leads || []).filter(l => !ltype || l.type === ltype);
     const blob = new Blob([[cols.join(','), ...rows.map(l => cols.map(c => q(l[c])).join(','))].join('\n')], { type: 'text/csv' });
