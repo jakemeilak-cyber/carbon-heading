@@ -1,0 +1,12 @@
+import { geoConicConformal, geoPath, geoGraticule10 } from 'd3-geo';
+import { createRequire } from 'module'; const require = createRequire(import.meta.url);
+const topo = require('/tmp/geo/node_modules/topojson-client');
+const land = require('/tmp/geo/node_modules/world-atlas/land-50m.json');
+const geo = topo.feature(land, land.objects.land);
+const W = 900, H = 650;
+const proj = geoConicConformal().parallels([38, 50]).rotate([-4, 0]).center([0, 44.5]).scale(1900).translate([590, 325]).clipExtent([[-5, -5], [W + 5, H + 5]]);
+const path = geoPath(proj).digits(0);
+const R = p => proj(p).map(Math.round);
+const sea = [[2.65, 39.57], [3.6, 40.0], [5.0, 40.9], [6.3, 41.9], [7.0, 42.9], [7.42, 43.73]];
+const seaPath = geoPath(proj).digits(1)({ type: 'LineString', coordinates: sea });
+console.log(JSON.stringify({ d: path(geo), grid: geoPath(proj).digits(0)(geoGraticule10()), EGLF: R([-0.78, 51.28]), LSGG: R([6.11, 46.24]), PMI: R([2.65, 39.57]), MON: R([7.42, 43.73]), seaPath, ROME: R([12.5, 41.9]) }));
