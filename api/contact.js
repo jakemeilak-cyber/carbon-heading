@@ -1,5 +1,5 @@
 // Contact form: emails each enquiry to Carbon Heading, then sends the visitor a short confirmation.
-const { TO, EMAIL, clean, esc, guard, shell, send } = require('./_lib');
+const { TO, EMAIL, SITE, clean, esc, guard, shell, layout, btn, p, small, link, send } = require('./_lib');
 const { lead } = require('./_store');
 
 module.exports = async (req, res) => {
@@ -20,7 +20,11 @@ module.exports = async (req, res) => {
     await send({
       to: [email], reply_to: TO, subject: 'We have your enquiry',
       text: `Hello ${name.split(/\s+/)[0]},\n\nThank you for getting in touch. We have your enquiry and will reply within two working days.\n\nIf you have a year of flights or voyages to hand, you can run the full check while you wait: https://carbonheading.com/aviation or https://carbonheading.com/marine\n\nCarbon Heading`,
-      html: shell(`<p>Hello ${first},</p><p>Thank you for getting in touch. We have your enquiry and will reply within two working days.</p><p>If you have a year of flights or voyages to hand, you can run the full check while you wait: <a href="https://carbonheading.com/aviation" style="color:#021932">aviation</a> or <a href="https://carbonheading.com/marine" style="color:#021932">marine</a>.</p><p>Carbon Heading</p>`)
+      html: layout({ preheader: 'We will reply within two working days.', title: `Thank you, ${first}`,
+        body: p('We have your enquiry and will reply within two working days, with a fixed quote if you need one.')
+          + p('If you have a year of flights or voyages to hand, you can run the full check while you wait:')
+          + `<div style="margin:8px 0 4px">${btn(`${SITE}/aviation`, 'Aviation check')}${btn(`${SITE}/marine`, 'Marine check', true)}</div>`
+          + small('Carbon Heading is advisory only: your company signs and submits every plan and report.') })
     }).catch(() => {});
     await lead({ type: 'contact', email, name, company, subject });
     return res.status(200).json({ ok: true });

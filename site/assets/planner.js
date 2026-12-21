@@ -133,7 +133,7 @@ function render() {
     const st = status(s), when = s.fixed ? fmtD(s.due) : s.due <= addD(TODAY, 14) ? 'Now' : 'By ' + fmtM(s.due);
     html += `<li class="step ${st}${under && i > 4 && !s.fixed ? ' dim' : ''}">
       ${s.fixed ? '<span class="dl" aria-hidden="true"></span>' : `<input type="checkbox" data-id="${s.id}" ${ticks[s.id] ? 'checked' : ''} aria-label="Done: ${esc(s.title.replace(/&#39;/g, "'"))}">`}
-      <details${i === 0 || (nxt && s.id === nxt.id) ? ' open' : ''}><summary><span class="t">${s.title}</span><span class="w">${when}${LABEL[st] ? ` <em>${LABEL[st]}</em>` : ''}</span></summary>
+      <details${i === 0 || (nxt && s.id === nxt.id) ? ' open' : ''}><summary><span class="t">${s.title}</span><span class="w">${when}${LABEL[st] && when !== 'Now' ? ` <em>${LABEL[st]}</em>` : ''}</span></summary>
       <div class="b">${s.body}${s.link ? `<p><a href="${s.link[1]}">${s.link[0]}</a></p>` : ''}</div></details></li>`;
   });
   $('.psteps').innerHTML = html;

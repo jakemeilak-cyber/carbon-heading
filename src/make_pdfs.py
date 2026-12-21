@@ -10,7 +10,7 @@ OUT = os.path.join(SITE, 'downloads'); os.makedirs(OUT, exist_ok=True)
 FONTS = 'file://' + os.path.abspath(os.path.join(SITE, 'assets', 'fonts'))
 LOGO = re.search(r'<a class="logo"[^>]*>(<svg.*?</svg>)', open(os.path.join(SITE, 'index.html')).read(), re.S).group(1)
 DATE = '21 December 2026'
-LEGAL = 'Innovaxin International Ltd, trading as Carbon Heading · carbonheading.com · hello@carbonheading.com'
+LEGAL = 'Carbon Heading · carbonheading.com · hello@carbonheading.com'
 
 CSS = f'''
 @font-face{{font-family:"Inter Tight";font-weight:700;src:url({FONTS}/inter-tight-latin-700-normal.woff2)}}

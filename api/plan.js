@@ -1,5 +1,5 @@
 // "Email me my plan" from the readiness planner. The email is built here from fixed choices only; no text from the page reaches it.
-const { TO, EMAIL, clean, guard, shell, send, addContact } = require('./_lib');
+const { TO, EMAIL, SITE, clean, guard, layout, btn, p, small, link, send, addContact } = require('./_lib');
 const { lead } = require('./_store');
 const S = { air: 'aircraft operator', yacht: 'yacht owner or manager', ship: 'shipping company' };
 const ST = { unknown: 'not sure yet', over: 'probably over 1,000 t', under: 'probably under 1,000 t', in: 'already in the EU ETS' };
@@ -7,6 +7,19 @@ const P = ['leon', 'fl3xx', 'foreflight', 'other', 'sheet'];
 const COUNTRY = /^[A-Z][a-z]+( [A-Z][a-z]+)?$/;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const m = (y, i) => `${MONTHS[((i % 12) + 12) % 12]} ${y + Math.floor(i / 12)}`;
+
+function html({ who, steps, url, alerts, y, st }) {
+  const F = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+  const key = d => /^1 January/.test(d);
+  const table = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 4px">${steps.map(([d, s]) => `<tr><td style="padding:11px 14px 11px 0;border-top:1px solid #DFE2E6;font:600 14px ${F};color:${key(d) ? '#021932' : '#5B6676'};white-space:nowrap;vertical-align:top">${d}</td><td style="padding:11px 0;border-top:1px solid #DFE2E6;font:${key(d) ? '700' : '400'} 15px/1.5 ${F};color:#021932;vertical-align:top">${s.charAt(0).toUpperCase() + s.slice(1)}</td></tr>`).join('')}</table>`;
+  return layout({ preheader: st === 'in' ? 'Your yearly EU ETS deadlines.' : `Every step to your first surrender of allowances, dated for ${y}.`,
+    title: st === 'in' ? 'Your EU ETS deadlines' : `Your EU ETS plan for ${y}`,
+    body: `<p style="margin:0 0 18px;font:15px ${F};color:#5B6676">${who.charAt(0).toUpperCase() + who.slice(1)}</p>${table}`
+      + `<div style="margin:22px 0 6px">${btn(url, 'Open your full plan')}${btn(`${SITE}/contact?service=readiness`, 'Get help with it', true)}</div>`
+      + p('Your full plan lets you tick off steps, see what is due next and add every date to your calendar.', 'margin-top:12px')
+      + (alerts ? small('We will also email you when the EU ETS rules change. Reply &ldquo;unsubscribe&rdquo; to stop at any time.') : '')
+      + small('General information, not legal advice. Dates depend on the final law. Reply to this email with any question.') });
+}
 
 module.exports = async (req, res) => {
   const b = guard(req, res); if (!b) return;
@@ -26,12 +39,7 @@ module.exports = async (req, res) => {
     const ok = await send({ to: [email], reply_to: TO, subject: `Your EU ETS readiness plan${a.st === 'in' ? '' : ' for ' + y}`,
       text: [`Your EU ETS readiness plan (${who}).`, '', ...steps.map(([d, s]) => `${d}: ${s}`), '', `Open your full plan, tick off steps and add the dates to your calendar: ${url}`, '',
         'Want help with any step? Reply to this email.', alerts ? '\nWe will also email you when the EU ETS rules change. Reply "unsubscribe" to stop at any time.' : '', '', 'General information, not legal advice. Dates depend on the final law.', 'Carbon Heading · carbonheading.com'].join('\n'),
-      html: shell(`<h2 style="font-size:22px;margin:0 0 6px">Your EU ETS readiness plan</h2><p style="color:#5B6676;margin:0 0 16px">${who}</p>
-<table style="border-collapse:collapse;width:100%;font-size:15px">${steps.map(([d, s]) => `<tr><td style="padding:8px 12px 8px 0;border-bottom:1px solid #DFE2E6;white-space:nowrap;font-weight:600">${d}</td><td style="padding:8px 0;border-bottom:1px solid #DFE2E6">${s}</td></tr>`).join('')}</table>
-<p style="margin:22px 0"><a href="${url}" style="background:#021932;color:#fff;padding:12px 18px;border-radius:6px;text-decoration:none;font-weight:600">Open your full plan</a></p>
-<p>Tick off steps, see what is due next and add every date to your calendar. Want help with any step? Reply to this email.</p>
-${alerts ? '<p style="color:#5B6676">We will also email you when the EU ETS rules change. Reply &ldquo;unsubscribe&rdquo; to stop at any time.</p>' : ''}
-<p style="font-size:13px;color:#5B6676">General information, not legal advice. Dates depend on the final law.</p>`) });
+      html: html({ who, steps, url, alerts, y, st: a.st }) });
     if (!ok) return res.status(502).json({ ok: false });
     if (alerts) await addContact(email);
     await send({ to: [TO], reply_to: email, subject: `Plan emailed: ${email} (${who})`, text: `${email} emailed themselves a readiness plan.\n${who}, first year ${a.y}${a.t ? ', about ' + a.t + ' t' : ''}, platform ${a.p}.\nAlerts: ${alerts ? 'yes' : 'no'}.\n${url}` }).catch(() => {});
@@ -39,3 +47,5 @@ ${alerts ? '<p style="color:#5B6676">We will also email you when the EU ETS rule
     return res.status(200).json({ ok: true });
   } catch (e) { return res.status(502).json({ ok: false }); }
 };
+
+module.exports.html = html;

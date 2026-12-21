@@ -13,6 +13,7 @@ TICK = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path
 
 GRAT = '<svg class="hero-art" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="1060" cy="330" r="300" class="ring"/><circle cx="1060" cy="330" r="210" class="ring"/><path d="M1060.0 52.0L1060.0 30.0M1085.3 41.1L1086.1 31.1M1110.4 44.4L1112.1 34.6M1135.1 49.9L1137.6 40.2M1159.2 57.5L1162.6 48.1M1182.6 67.2L1186.8 58.1M1199.0 89.2L1210.0 70.2M1226.3 92.4L1232.1 84.3M1246.4 107.8L1252.8 100.2M1265.1 124.9L1272.1 117.9M1282.2 143.6L1289.8 137.2M1297.6 163.7L1305.7 157.9M1300.8 191.0L1319.8 180.0M1322.8 207.4L1331.9 203.2M1332.5 230.8L1341.9 227.4M1340.1 254.9L1349.8 252.4M1345.6 279.6L1355.4 277.9M1348.9 304.7L1358.9 303.9M1338.0 330.0L1360.0 330.0M1348.9 355.3L1358.9 356.1M1345.6 380.4L1355.4 382.1M1340.1 405.1L1349.8 407.6M1332.5 429.2L1341.9 432.6M1322.8 452.6L1331.9 456.8M1300.8 469.0L1319.8 480.0M1297.6 496.3L1305.7 502.1M1282.2 516.4L1289.8 522.8M1265.1 535.1L1272.1 542.1M1246.4 552.2L1252.8 559.8M1226.3 567.6L1232.1 575.7M1199.0 570.8L1210.0 589.8M1182.6 592.8L1186.8 601.9M1159.2 602.5L1162.6 611.9M1135.1 610.1L1137.6 619.8M1110.4 615.6L1112.1 625.4M1085.3 618.9L1086.1 628.9M1060.0 608.0L1060.0 630.0M1034.7 618.9L1033.9 628.9M1009.6 615.6L1007.9 625.4M984.9 610.1L982.4 619.8M960.8 602.5L957.4 611.9M937.4 592.8L933.2 601.9M921.0 570.8L910.0 589.8M893.7 567.6L887.9 575.7M873.6 552.2L867.2 559.8M854.9 535.1L847.9 542.1M837.8 516.4L830.2 522.8M822.4 496.3L814.3 502.1M819.2 469.0L800.2 480.0M797.2 452.6L788.1 456.8M787.5 429.2L778.1 432.6M779.9 405.1L770.2 407.6M774.4 380.4L764.6 382.1M771.1 355.3L761.1 356.1M782.0 330.0L760.0 330.0M771.1 304.7L761.1 303.9M774.4 279.6L764.6 277.9M779.9 254.9L770.2 252.4M787.5 230.8L778.1 227.4M797.2 207.4L788.1 203.2M819.2 191.0L800.2 180.0M822.4 163.7L814.3 157.9M837.8 143.6L830.2 137.2M854.9 124.9L847.9 117.9M873.6 107.8L867.2 100.2M893.7 92.4L887.9 84.3M921.0 89.2L910.0 70.2M937.4 67.2L933.2 58.1M960.8 57.5L957.4 48.1M984.9 49.9L982.4 40.2M1009.6 44.4L1007.9 34.6M1034.7 41.1L1033.9 31.1" class="tk"/><path d="M1060 330L1385.3 4.7" class="hdg"/></svg>'
 
+PROOF_SVC = f'<div class="proof"><span>{TICK}Fixed fee in writing first</span><span>{TICK}Reply within two working days</span><span>{TICK}You sign and submit everything</span></div>'
 PROOF = f'<div class="proof"><span>{TICK}Free and instant</span><span>{TICK}Your data never leaves your browser</span><span>{TICK}Fixed fees, no obligation</span></div>'
 
 def quick(mode='air', today=True, lead=True):
@@ -31,6 +32,7 @@ def quick(mode='air', today=True, lead=True):
 <dl class="stand" aria-live="polite"><div><dt class="r1">Today</dt><dd class="s1"></dd></div><div><dt class="r2">From 2029, as proposed</dt><dd class="s2"></dd></div></dl>
 <p class="fine"></p>
 <a class="btn go full" href="aviation.html#check">Check with your flight log</a>
+{'<p class="confirm">Near the line or over it? <a href="contact.html?service=check">Have us confirm it, free</a></p>' if lead else ''}
 {emailres(True) if lead else ''}
 <p class="egg" aria-live="polite"></p>
 </div>"""
@@ -151,7 +153,7 @@ add(file='index.html', prio='1.0',
     ld=[{"@type": "WebSite", "@id": BASE + "#site", "name": "Carbon Heading", "alternateName": ["CarbonHeading", "carbonheading.com", "Carbon Heading EU ETS"], "url": BASE, "publisher": {"@id": BASE + "#org"}, "inLanguage": "en-GB"}],
     body=f"""<div class="hero">{GRAT}<div class="wrap"><div class="g">
 <div><p class="kicker">EU ETS readiness for aviation and shipping</p>
-<h1>Small operators are joining the EU carbon market. <span class="thin">Are you one?</span></h1>
+<h1>Will the EU ETS cover you from 2029? <span class="thin">Find out in twenty seconds.</span></h1>
 <p class="lede">From 2029 the EU plans one 1,000&nbsp;t threshold for every aircraft operator, and large yachts and smaller ships could follow. We check where you stand for free, then set you up to run compliance yourselves.</p>
 <div class="row"><a class="btn go" href="#quick">Try the quick check</a><a class="btn line" href="contact.html">Book a free threshold check</a></div>
 {PROOF}</div>
@@ -206,7 +208,7 @@ AV_FAQ = [
 ]
 AV_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
 <div><p class="kicker">EU ETS threshold check for business aviation</p>
-<h1>The exemption is shrinking to 1,000&nbsp;t. <span class="thin">Know where you stand.</span></h1>
+<h1>The exemption is set to shrink to 1,000&nbsp;t. <span class="thin">Know where you stand.</span></h1>
 <p class="lede">From 2029 the EU plans one emissions threshold for every aircraft operator, and the 243-flight exemption goes. Estimate your fleet in twenty seconds, or load a year of flights for the real answer.</p>
 <div class="row"><a class="btn go" href="#check">Check with your flight log</a><a class="btn line" href="eu-ets-1000-tonne-threshold.html">Read the guide</a></div>
 {PROOF}</div>
@@ -609,9 +611,9 @@ add(file='guides.html', prio='0.6', title='EU ETS guides for aviation and shippi
 add(file='about.html', prio='0.5', title='About Carbon Heading | EU ETS advisers, Malta',
     desc='Carbon Heading is an independent EU ETS advisory based in Malta, working with aircraft operators and ship owners across Europe. Advisory only, fixed fees.',
     crumbs=[('Home', 'index.html'), ('About', 'about.html')],
-    body='''<div class="hero"><div class="wrap"><p class="kicker">About</p><h1>Independent EU ETS advice for small operators</h1><p class="lede">Carbon Heading helps small aircraft operators and ship owners get ready for the EU ETS without hiring a compliance department.</p></div></div>
+    body='''<div class="hero"><div class="wrap"><p class="kicker">About</p><h1>Independent EU ETS advice for business aviation and yachts</h1><p class="lede">Carbon Heading helps business aviation operators, yacht owners and smaller ship operators get ready for the EU ETS without hiring a compliance department.</p></div></div>
 <section><div class="wrap duo">
-<div><h2 class="statement">Small operators are about to face a scheme designed for airlines and shipping lines. It is manageable once it is set up properly.</h2><p class="muted" style="margin-top:18px">We understand both the regulation and how day-to-day operations produce their data, so the set-up fits the way you already work.</p></div>
+<div><h2 class="statement">Smaller operators may soon face a scheme designed for airlines and shipping lines. It is manageable once it is set up properly.</h2><p class="muted" style="margin-top:18px">We understand both the regulation and how day-to-day operations produce their data, so the set-up fits the way you already work.</p></div>
 <div><ul class="creds"><li><b>Sectors</b><span>Business and private aviation, yachts and smaller ships</span></li><li><b>Schemes</b><span>EU ETS, MRV, CORSIA, non-CO2 monitoring, ReFuelEU and FuelEU Maritime</span></li><li><b>Working</b><span>Remotely, with operators across Europe</span></li><li><b>Based in</b><span>Malta</span></li></ul>
 <div class="principles" style="grid-template-columns:minmax(0,1fr);gap:20px;margin-top:36px"><div><h3>Advisory only</h3><p>Your company signs and submits everything and keeps its own registry credentials.</p></div><div><h3>Independent</h3><p>No link to verifiers, ops platforms or allowance brokers.</p></div><div><h3>Private by design</h3><p>Our calculators run in your browser. We never see your logs unless you send them.</p></div></div></div>
 </div></section>''' + BAND)
@@ -740,7 +742,7 @@ add(file='privacy.html', prio='0.3', title='Privacy notice and disclaimer | Carb
     body=f'''<div class="wrap"><div class="article"><article class="prose"><h1>Privacy notice and disclaimer</h1><p class="meta">Updated {UPDATED_TEXT}</p>
 <h2>Your flight and voyage data</h2><p>The aviation and marine checks run entirely in your browser. Your logs are not uploaded, stored or sent to Carbon Heading or anyone else, and are gone when you close the page. We count how often each calculator is used, with a rough result band such as &ldquo;1,000 to 2,500 t&rdquo; and whether the 2029 proposal would cover it. That count carries no figures from your log, no aircraft or vessel details and nothing that identifies you. If you use the contact form after running a check, your browser remembers a one-line summary of the result for that tab only, so you can choose to include it in your message.</p>
 <h2>Result emails and rule-change alerts</h2><p>If you ask us to email you a check result, we send it to the address you give, with only the totals and positions, never your log. If you sign up for alerts, we keep your email address with our email provider, Resend, and use it only to tell you when the rules change. Every alert explains how to stop them, and you can unsubscribe at any time.</p>
-<h2>If you contact us</h2><p>We receive only what you send: your name, company, contact details, message and, if you choose, your check&#39;s totals. We use them only to reply and to discuss our services, keep them no longer than 24 months without further contact, and never sell or share them. Messages sent through the contact form are delivered to us by Resend, an email service. A copy of each enquiry, result request and sign-up is kept in our private database with Upstash, a data storage provider, so we can follow up. You can ask to see, correct or delete them at <a href="mailto:{EMAIL}">{EMAIL}</a>. Carbon Heading is a trading name of Innovaxin International Ltd, a company registered in Malta, which is the controller of your personal data.</p>
+<h2>If you contact us</h2><p>We receive only what you send: your name, company, contact details, message and, if you choose, your check&#39;s totals. We use them only to reply and to discuss our services, keep them no longer than 24 months without further contact, and never sell or share them. Messages sent through the contact form are delivered to us by Resend, an email service. A copy of each enquiry, result request and sign-up is kept in our private database with Upstash, a data storage provider, so we can follow up. You can ask to see, correct or delete them at <a href="mailto:{EMAIL}">{EMAIL}</a>. Carbon Heading, based in Malta, is the controller of your personal data.</p>
 <h2>Cookies and visitor statistics</h2><p>This site sets no cookies for visitors and loads nothing from other websites. The only cookie is a sign-in cookie for our own private dashboard. Fonts are served from this site. We count page visits with Vercel Web Analytics, our hosting provider&#39;s built-in statistics. It uses no cookies, does not identify you and does not follow you to other sites. We also keep our own daily totals of page visits and the website that sent each visit, such as a search engine, without IP addresses, cookies or any ID. We see totals only, such as which pages are read most.</p>
 <h2>Disclaimer</h2><p>The checks give screening estimates from block times, fuel figures and average factors. They are not verified emissions figures and not legal advice. Official reporting uses an approved monitoring plan or EUROCONTROL&#39;s Small Emitters Tool. The 1,000 t aviation threshold and the maritime extensions are proposals and may change before they become law.</p>
 </article><aside class="aside"></aside></div></div>''')
@@ -884,8 +886,7 @@ add(file='services.html', prio='0.9',
 <h1>Fixed fees. You stay in control.</h1>
 <p class="lede">Start with a free check. If you are coming into scope, we set you up once, then help as much or as little as you want each year. Your company signs and submits everything.</p>
 <div class="row"><a class="btn go" href="contact.html?service=check">Book your free check</a><a class="btn line" href="#compare">Compare support levels</a></div>
-<nav class="jump" aria-label="Services on this page">{''.join(f'<a href="#{s[0]}">{s[2]}</a>' for s in SERVICES)}</nav>
-{PROOF}</div>
+{PROOF_SVC}</div>
 {CHOOSER}
 </div></div></div>
 <script>window.CH_SERVICES={SVC_JSON};</script>
@@ -977,7 +978,7 @@ add(file='terms.html', prio='0.2', title='Terms of use and disclaimer | Carbon H
 <h1>Terms of use and disclaimer</h1>
 <p class="meta">Updated {UPDATED_TEXT}.</p>
 <h2>Who we are</h2>
-<p>Carbon Heading is a trading name of Innovaxin International Ltd, a company registered in Malta. &ldquo;We&rdquo; and &ldquo;us&rdquo; on this site mean Innovaxin International Ltd.</p>
+<p>&ldquo;We&rdquo; and &ldquo;us&rdquo; on this site mean Carbon Heading, based in Malta. You can reach us at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>Information, not advice</h2>
 <p>The guides, calculators and updates on this site are general information about the EU Emissions Trading System and related schemes. They are not legal, tax or financial advice, and they do not replace advice on your own situation. The rules described here are partly proposals that may change before they become law.</p>
 <h2>Calculator results</h2>
@@ -1597,5 +1598,5 @@ add(file='readiness-planner.html', prio='0.8',
 </div></div>
 </div></section>
 <script>window.CH_CA={_ca_json};</script>
-<p class="printonly small" style="padding:0 0 0">General information, not legal advice. Innovaxin International Ltd, trading as Carbon Heading · carbonheading.com</p>
+<p class="printonly small" style="padding:0 0 0">General information, not legal advice. Carbon Heading · carbonheading.com</p>
 <div class="noprint">""" + faq_html(PLAN_FAQ, 'About the planner') + BAND + "</div>")

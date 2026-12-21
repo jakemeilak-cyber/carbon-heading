@@ -714,3 +714,17 @@ body.bare{background:transparent}
 .pdfalt summary::after{width:8px;height:8px}
 .pdfalt[open] summary{margin-bottom:14px}
 @media print{.phead .brand{grid-column:1/-1}.step summary::after{display:none}.step details summary{grid-template-columns:minmax(0,1fr) 200px}}
+
+/* mobile menu */
+.top .menu{display:none;margin-left:auto;font:600 15px var(--ui);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;min-height:40px;padding:0 14px;cursor:pointer}
+.top .menu:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mnav{display:none}
+@media(max-width:640px){.top .menu{display:inline-flex;align-items:center}
+.top.open .mnav{display:block;border-top:1px solid var(--line);background:var(--paper)}
+.mnav .wrap{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding-top:8px;padding-bottom:18px}
+.mnav a:not(.btn){font:500 18px var(--ui);color:var(--ink);text-decoration:none;padding:13px 0;border-bottom:1px solid var(--line2)}
+.mnav a[aria-current]{font-weight:600}
+.top .mnav .btn{display:flex;margin-top:16px;min-height:48px}}
+/* quick check: route to a confirmed check */
+.confirm{margin:14px 0 0;font-size:14px;color:#B9C7D8;text-align:center}
+.confirm a{color:#fff;text-decoration:underline;text-underline-offset:3px}

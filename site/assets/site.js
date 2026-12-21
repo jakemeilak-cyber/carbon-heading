@@ -38,13 +38,12 @@ document.addEventListener('DOMContentLoaded', () => {
     cd.querySelector('[data-d]').textContent = days.toLocaleString('en-GB');
     cd.querySelector('[data-w]').textContent = Math.floor(days / 7).toLocaleString('en-GB');
   }
-  // Footer METAR, built from the current UTC time. CAVOK, always.
-  const m = document.getElementById('metar');
-  if (m) {
-    const d = new Date(), p = n => String(n).padStart(2, '0');
-    m.textContent = `METAR LMML ${p(d.getUTCDate())}${p(d.getUTCHours())}${p(Math.floor(d.getUTCMinutes() / 30) * 30)}Z 31008KT CAVOK 18/09 Q1016 NOSIG`;
-    m.title = 'Malta, wind from 310° at 8 knots, ceiling and visibility OK. The runway in use is 31, naturally.';
-  }
+  // Mobile menu
+  const mb = document.querySelector('.top .menu');
+  if (mb) mb.addEventListener('click', () => {
+    const open = document.querySelector('.top').classList.toggle('open');
+    mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu';
+  });
 });
 
 /* ---------- easter eggs ---------- */

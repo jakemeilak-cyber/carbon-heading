@@ -12,14 +12,19 @@ LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 0H35L48 13V38A
 ORG = {"@type": "ProfessionalService", "@id": BASE + "#org", "name": "Carbon Heading", "url": BASE,
        "logo": BASE + "assets/icon-512.png", "email": "hello@carbonheading.com",
        "description": "EU ETS compliance advisers for aircraft operators and ship owners: threshold checks, monitoring plans and readiness for the 2029 changes.",
-       "legalName": "Innovaxin International Ltd", "areaServed": "Europe", "address": {"@type": "PostalAddress", "addressCountry": "MT"},
+       "areaServed": "Europe", "address": {"@type": "PostalAddress", "addressCountry": "MT"},
        "knowsAbout": ["EU Emissions Trading System", "EU ETS aviation", "EU ETS maritime", "MRV", "CORSIA", "FuelEU Maritime"]}
 
 def nav(active):
     items = [('aviation.html', 'Aviation', ''), ('marine.html', 'Marine', ''), ('services.html', 'Services', ''), ('guides.html', 'Guides', 'opt'), ('about.html', 'About', 'opt')]
     links = ''.join(f'<a class="l {c}" href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t, c in items)
     return (f'<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap">'
-            f'<a class="logo" href="index.html" aria-label="Carbon Heading home">{LOGO}Carbon Heading</a>{links}<a class="btn go" href="contact.html?service=check">Free threshold check</a></div></header>')
+            f'<a class="logo" href="index.html" aria-label="Carbon Heading home">{LOGO}Carbon Heading</a>{links}<a class="btn go" href="contact.html?service=check">Free threshold check</a>'
+            f'<button class="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div>'
+            f'<nav class="mnav" id="mnav" aria-label="Menu"><div class="wrap">'
+            + ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t, c in items)
+            + '<a href="readiness-planner.html">Readiness planner</a><a href="questions.html">Questions and answers</a>'
+            '<a class="btn go" href="contact.html?service=check">Book a free threshold check</a></div></nav></header>')
 
 def nav_i18n(p):
     L, t, pre = p['lang'], i18n.T[p['lang']], '../'
@@ -38,7 +43,7 @@ def footer_i18n(p):
 <div><h3>{t["foot_guides"]}</h3><ul><li><a href="{pre}{S["threshold"][L]}">{t["nav_threshold"]}</a></li><li><a href="{pre}{S["yachts"][L]}">{t["nav_yachts"]}</a></li></ul></div>
 <div><h3>{t["foot_site"]}</h3><ul><li><a href="{pre}aviation.html">{t["foot_calc_air"]}</a></li><li><a href="{pre}marine.html">{t["foot_calc_sea"]}</a></li><li><a href="{pre}services.html">{t["foot_services"]}</a></li><li><a href="{pre}contact.html">{t["foot_contact"]}</a></li><li><a href="{pre}privacy.html">{t["foot_privacy"]}</a></li></ul></div>
 <div><h3>{t["lang_h"]}</h3><ul>{langs}</ul></div>
-</div><div class="bottom"><span>© {datetime.date.today().year} Innovaxin International Ltd, trading as Carbon Heading · {t["foot_legal"]}</span><span class="metar" id="metar"></span></div></div></footer>'''
+</div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading · {t["foot_legal"]}</span></div></div></footer>'''
 
 def alternates(file):
     for g in i18n.ALTS:
@@ -63,7 +68,7 @@ FOOTER = f'''<footer><div class="wrap"><div class="g">
 <div><h3>Aviation</h3><ul><li><a href="aviation.html">Aviation threshold check</a></li><li><a href="eu-ets-1000-tonne-threshold.html">The 1,000 t threshold</a></li><li><a href="eu-ets-business-aviation-compliance.html">What compliance involves</a></li><li><a href="leon-eu-ets-export.html">Exporting from Leon</a></li></ul></div>
 <div><h3>Marine <span title="The Plimsoll mark: the sea's original line you must not cross." >{PLIMSOLL}</span></h3><ul><li><a href="marine.html">Marine ETS check</a></li><li><a href="eu-ets-superyachts.html">EU ETS for yachts</a></li><li><a href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="services.html">Services and prices</a></li><li><a href="about.html">About</a></li><li><a href="updates.html">Law updates</a></li><li><a href="questions.html">Questions and answers</a></li><li><a href="partners.html">For partners</a></li><li><a href="readiness-planner.html">Readiness planner</a></li><li><a href="readiness-checklist.html">2029 readiness checklist</a></li><li><a href="methodology.html">How the calculators work</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
-</div><div class="bottom"><span>© {datetime.date.today().year} Innovaxin International Ltd, trading as Carbon Heading · Screening estimates, not legal advice · <a href="it/index.html" hreflang="it" lang="it">Italiano</a> · <a href="fr/index.html" hreflang="fr" lang="fr">Français</a> · <a href="de/index.html" hreflang="de" lang="de">Deutsch</a></span><span class="metar" id="metar"></span></div></div></footer>'''
+</div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading · Screening estimates, not legal advice · <a href="it/index.html" hreflang="it" lang="it">Italiano</a> · <a href="fr/index.html" hreflang="fr" lang="fr">Français</a> · <a href="de/index.html" hreflang="de" lang="de">Deutsch</a></span></div></div></footer>'''
 
 # Link preview image by sector: marine pages get the yacht map, aviation pages the flight map, the rest the general card.
 MARINE = {i18n.SLUG['yachts'][k] for k in i18n.LANGS} | {'marine.html'} | {h for s, h, *_ in G if s == 'Marine'} | {f'{a[0]}.html' for a in ANSWERS if a[1] == 'Marine'}

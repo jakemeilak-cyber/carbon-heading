@@ -1,5 +1,5 @@
 // Rule-change alerts sign-up: adds the address to the Resend audience, tells Carbon Heading, and confirms to the subscriber.
-const { TO, EMAIL, clean, guard, shell, send, addContact } = require('./_lib');
+const { TO, EMAIL, SITE, clean, guard, layout, p, small, link, send, addContact } = require('./_lib');
 const { lead } = require('./_store');
 const SECTORS = { aviation: 'aviation', marine: 'marine', both: 'aviation and marine' };
 
@@ -14,7 +14,10 @@ module.exports = async (req, res) => {
     if (!added && !told) return res.status(502).json({ ok: false });
     await send({ to: [email], reply_to: TO, subject: 'You will hear from us when the rules change',
       text: `Thank you for signing up. We will email you when the EU ETS rules for ${SECTORS[sector]} change: a vote, a deal or a new deadline. No more than that.\n\nTo stop at any time, reply to this email with "unsubscribe".\n\nCarbon Heading · carbonheading.com`,
-      html: shell(`<p>Thank you for signing up. We will email you when the EU ETS rules for ${SECTORS[sector]} change: a vote, a deal or a new deadline. No more than that.</p><p>To stop at any time, reply to this email with &ldquo;unsubscribe&rdquo;.</p>`) }).catch(() => {});
+      html: layout({ preheader: 'Only when something changes: a vote, a deal or a new deadline.', title: 'You are signed up for rule-change alerts',
+        body: p(`We will email you when the EU ETS rules for ${SECTORS[sector]} change: a vote, a deal or a new deadline. No more than that.`)
+          + p(`Meanwhile, the ${link(`${SITE}/updates`, 'law updates page')} shows where things stand today.`)
+          + small('To stop at any time, reply to this email with &ldquo;unsubscribe&rdquo;.') }) }).catch(() => {});
     await lead({ type: 'alerts', email, sector });
     return res.status(200).json({ ok: true });
   } catch (e) { return res.status(502).json({ ok: false }); }
