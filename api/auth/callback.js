@@ -1,5 +1,5 @@
 // Step 2: GitHub sends the owner back here. Check who they are and, if they are on the list, sign them in.
-const { STATE, ready, allowed, cookies, issue, set, same } = require('../_session');
+const { env, STATE, ready, allowed, cookies, issue, set, same } = require('../_session');
 const back = (res, q, cookie) => {
   res.setHeader('Set-Cookie', [set(STATE, '', 0), ...(cookie ? [cookie] : [])]);
   res.setHeader('Cache-Control', 'no-store');
@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
   try {
     const t = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ client_id: process.env.GITHUB_CLIENT_ID, client_secret: process.env.GITHUB_CLIENT_SECRET, code, redirect_uri: `https://${req.headers.host}/api/auth/callback` })
+      body: JSON.stringify({ client_id: env('GITHUB_CLIENT_ID'), client_secret: env('GITHUB_CLIENT_SECRET'), code, redirect_uri: `https://${req.headers.host}/api/auth/callback` })
     }).then(r => r.json());
     if (!t.access_token) return back(res, 'failed');
     const u = await fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${t.access_token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'carbonheading-dashboard' } }).then(r => r.json());

@@ -1,9 +1,10 @@
 // Dashboard sign-in with GitHub: a signed, HttpOnly session cookie for the site owner only. Visitors never get a cookie.
 const crypto = require('crypto');
 const COOKIE = 'ch_admin', STATE = 'ch_oauth_state', DAYS = 7;
-const secret = () => process.env.SESSION_SECRET || process.env.GITHUB_CLIENT_SECRET || '';
+const env = k => String(process.env[k] || '').trim();
+const secret = () => env('SESSION_SECRET') || env('GITHUB_CLIENT_SECRET');
 const allowed = () => String(process.env.DASHBOARD_GITHUB_USERS || '').toLowerCase().split(/[\s,]+/).filter(Boolean);
-const ready = () => !!(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET && allowed().length);
+const ready = () => !!(env('GITHUB_CLIENT_ID') && env('GITHUB_CLIENT_SECRET') && allowed().length);
 const sign = v => crypto.createHmac('sha256', secret()).update(v).digest('base64url');
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 
@@ -29,4 +30,4 @@ function user(req) {
 }
 const clear = () => [set(COOKIE, '', 0), set(STATE, '', 0)];
 
-module.exports = { COOKIE, STATE, ready, allowed, cookies, set, issue, user, clear, same };
+module.exports = { env, COOKIE, STATE, ready, allowed, cookies, set, issue, user, clear, same };
