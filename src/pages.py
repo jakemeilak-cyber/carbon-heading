@@ -173,7 +173,7 @@ add(file='index.html', prio='1.0',
 <div><h3>Independent</h3><p>No link to verifiers, ops platforms or allowance brokers, and we never verify work we prepared.</p></div>
 <div><h3>Built around operations</h3><p>We start from the data your ops platform already records, not from a blank template.</p></div>
 </div>
-<div class="more"><div><h3>Also available</h3><p>Annual reporting done for you, a simplified reporting review for operators already in the ETS, ops platform set-up, CORSIA and non-CO2, marine readiness and team training.</p></div><a class="btn line" href="services.html">See every service and price</a></div>
+<div class="more"><div><h3>Also available</h3><p>An annual report check, a simplified reporting review for operators already in the ETS, ops platform set-up, CORSIA and non-CO2, marine readiness and team training.</p></div><a class="btn line" href="services.html">See every service and price</a></div>
 <p class="small" style="margin-top:20px">Prices exclude VAT. Marine readiness is quoted per fleet.</p>
 </div></section>
 
@@ -618,13 +618,13 @@ SERVICES = [
   ('simplify', 'ready', 'Simplified reporting review', 'Fixed fee', 'quoted after the check', 'Operators already in the EU ETS who pay for full monitoring and verification.',
    ['Check whether you qualify for EUROCONTROL&#39;s Small Emitters Tool', 'Below 25,000 t, the tool&#39;s report counts as verified: no verifier fee', 'Monitoring plan update for the simpler route', 'A note of what you save each year'], 'Remote, fixed fee'),
   ('schemes', 'ready', 'CORSIA, non-CO2 and ReFuelEU', 'Add-on', 'quoted with any plan', 'Operators with international flying, jets in the EEA, or fuel uplift duties.',
-   ['CORSIA monitoring plan and reporting above 10,000 t on international flights', 'Non-CO2 monitoring for jet flights inside the EEA', 'ReFuelEU Aviation reporting where it applies', 'One process for every scheme, not one per regulator'], 'Added to a readiness pack or support plan'),
+   ['CORSIA monitoring plan set-up above 10,000 t on international flights', 'Non-CO2 monitoring set-up for jet flights inside the EEA', 'ReFuelEU Aviation data set-up where it applies', 'One process for every scheme, not one per regulator'], 'Added to a readiness pack or support plan'),
   ('training', 'ready', 'Team training', 'Included', 'in the readiness pack, or quoted alone', 'Ops, finance and quality teams who will run compliance in-house.',
    ['Half a day, remote, built around your own data', 'Who does what, and when, through the compliance year', 'Data checks that catch errors before your verifier does', 'Slides and a checklist to keep'], 'Remote, half day'),
   ('support', 'stay', 'Ongoing support', '€150', 'a month, from', 'Operators who run compliance themselves and want an expert on call.',
    ['Reminders before every deadline', 'Help with the annual report and verification', 'Plan updates when your fleet or routes change', 'Notes on rule changes that affect you', 'A yearly threshold re-check'], 'Monthly, cancel any time'),
-  ('reporting', 'stay', 'Annual reporting, done for you', '€3,000', 'a year, from', 'Operators who want the yearly cycle off their desk.',
-   ['We prepare your annual emissions report from your data', 'We line up and manage verification, or use the Small Emitters Tool route', 'Allowance figure and surrender reminder before 30 September', 'You review, sign and submit from your own account'], 'Yearly, fixed fee'),
+  ('reporting', 'stay', 'Annual report check', '€1,200', 'a year, from', 'Operators who prepare their own report and want it checked before it goes in.',
+   ['We check your annual emissions report against your monitoring plan and flight or voyage data', 'Fuel, exclusions and the flights that need allowances reconciled before your verifier or the Small Emitters Tool', 'Your allowance figure confirmed before the 30 September surrender', 'Want filing handled for you? We introduce you to a specialist filing provider and stay on as your adviser'], 'Yearly, fixed fee'),
 ]
 SVC = {s[0]: s for s in SERVICES}
 STAGES = [('find', 'Find out where you stand', 'Start here. Free, and no obligation.'),
@@ -643,9 +643,9 @@ def svc_card(s, pick=False):
 
 SVC_FAQ = [
   ('Why do most prices say &ldquo;from&rdquo;?', 'The work depends on your fleet, the number of aircraft or vessel types, your ops platform and the monitoring route you qualify for. After the free check we send a fixed quote, in writing, before any work starts. It does not change unless you change the scope.'),
-  ('Do you file reports or log in to the registry for us?', 'No. Your company signs and submits every plan and report and keeps its own registry credentials. Even with annual reporting done for you, we prepare everything and you review, sign and submit. That keeps you in control and never dependent on us.'),
+  ('Do you file reports or log in to the registry for us?', 'No. Your company signs and submits every plan and report and keeps its own registry credentials. We prepare, check and train. If you would rather hand the yearly filing over completely, we introduce you to a specialist filing provider and stay on as your adviser.'),
   ('What if the 2029 start date moves?', 'Your plan is built around the year your obligation begins. If the final law changes the date or the threshold, we move the timeline with you and tell you what, if anything, changes in your plan.'),
-  ('We are already in the EU ETS. Can you still help?', 'Yes. Many small operators pay for full monitoring and verification when EUROCONTROL&#39;s Small Emitters Tool would do. The simplified reporting review checks that first. We can also take over the yearly report or support your team.'),
+  ('We are already in the EU ETS. Can you still help?', 'Yes. Many small operators pay for full monitoring and verification when EUROCONTROL&#39;s Small Emitters Tool would do. The simplified reporting review checks that first. We can also check your yearly report before it goes in, or support your team.'),
   ('Do you sell allowances or verification?', 'No. We are independent of verifiers, ops platforms and allowance brokers, and we never verify work we prepared. If you need a verifier, we help you choose one.'),
   ('How does the work happen?', 'Remotely: video calls, shared documents and your own exports. We are based in Malta and work with operators across Europe.'),
 ]
@@ -656,26 +656,26 @@ COMPARE = [
   ('Team trained on your own data', 'y', 'y', 'y'),
   ('Reminders before every deadline', '', 'y', 'y'),
   ('Plan updates when the fleet changes', '', 'y', 'y'),
-  ('Annual emissions report', 'You', 'You, with our help', 'We prepare it'),
-  ('Verification', 'You arrange it', 'We help', 'We manage it'),
+  ('Annual emissions report', 'You', 'You, with our help', 'You, checked by us'),
+  ('Verification', 'You arrange it', 'We help', 'We help you prepare for it'),
   ('Allowance figure before surrender', '', 'y', 'y'),
   ('Who signs and submits', 'You', 'You', 'You'),
 ]
 def compare_html():
-    head = '<tr><th scope="col">What you get</th><th scope="col">Readiness pack</th><th scope="col">Pack and ongoing support</th><th scope="col">Pack and annual reporting</th></tr>'
+    head = '<tr><th scope="col">What you get</th><th scope="col">Readiness pack</th><th scope="col">Pack and ongoing support</th><th scope="col">Pack and annual report check</th></tr>'
     def cell(v, label):
         if v == 'y': return f'<td data-l="{label}"><span class="yes">{TICK}<span class="vh">Included</span></span></td>'
         if v == '': return f'<td data-l="{label}"><span class="no">Not included</span></td>'
         return f'<td data-l="{label}">{v}</td>'
-    rows = ''.join(f'<tr><th scope="row">{r}</th>{cell(a,"Readiness pack")}{cell(b,"With support")}{cell(c,"With reporting")}</tr>' for r, a, b, c in COMPARE)
-    foot = '<tr class="tot"><th scope="row">Price</th><td data-l="Readiness pack">From €2,500 once</td><td data-l="With support">Plus from €150 a month</td><td data-l="With reporting">Plus from €3,000 a year</td></tr>'
+    rows = ''.join(f'<tr><th scope="row">{r}</th>{cell(a,"Readiness pack")}{cell(b,"With support")}{cell(c,"With report check")}</tr>' for r, a, b, c in COMPARE)
+    foot = '<tr class="tot"><th scope="row">Price</th><td data-l="Readiness pack">From €2,500 once</td><td data-l="With support">Plus from €150 a month</td><td data-l="With report check">Plus from €1,200 a year</td></tr>'
     return f'<div class="scroll"><table class="compare stack"><thead>{head}</thead><tbody>{rows}{foot}</tbody></table></div>'
 
 CHOOSER = """<div class="chooser" id="chooser" aria-labelledby="ch-h">
 <h2 id="ch-h">Which service do you need?</h2><p class="sub">Three questions. We suggest where to start.</p>
 <fieldset><legend>What do you operate?</legend><div class="opts"><label><input type="radio" name="q1" value="aviation" checked><span>Aircraft</span></label><label><input type="radio" name="q1" value="marine"><span>Yachts or ships</span></label></div></fieldset>
 <fieldset><legend>Are you in the EU ETS today?</legend><div class="opts"><label><input type="radio" name="q2" value="no"><span>No</span></label><label><input type="radio" name="q2" value="yes"><span>Yes</span></label><label><input type="radio" name="q2" value="unsure" checked><span>Not sure</span></label></div></fieldset>
-<fieldset><legend>How much do you want to do yourselves?</legend><div class="opts"><label><input type="radio" name="q3" value="self" checked><span>Run it ourselves, with help</span></label><label><input type="radio" name="q3" value="hand"><span>Hand most of it to you</span></label></div></fieldset>
+<fieldset><legend>How much do you want to do yourselves?</legend><div class="opts"><label><input type="radio" name="q3" value="self" checked><span>Run it ourselves, with help</span></label><label><input type="radio" name="q3" value="hand"><span>As little as possible</span></label></div></fieldset>
 <div class="rec" aria-live="polite"><p class="small">We suggest</p><ol id="rec"></ol><a class="btn go" id="recgo" href="contact.html">Ask about these</a><p class="small" style="margin-top:12px">Free reply within two working days, with a fixed quote if you need one.</p></div>
 </div>"""
 
@@ -859,7 +859,7 @@ article('flight-log-export.html',
 
 add(file='services.html', prio='0.9',
     title='EU ETS services and prices for aircraft and ship operators | Carbon Heading',
-    desc='Every Carbon Heading service with fixed fees: free threshold check, readiness pack from €2,500, annual reporting, simplified reporting review, CORSIA and marine readiness.',
+    desc='Every Carbon Heading service with fixed fees: free threshold check, readiness pack from €2,500, annual report check, simplified reporting review, CORSIA and marine readiness.',
     og='EU ETS services and prices', scripts=['services.js'], faq=SVC_FAQ,
     crumbs=[('Home', 'index.html'), ('Services', 'services.html')],
     ld=[{"@type": "OfferCatalog", "name": "Carbon Heading services", "url": BASE + "services.html",
@@ -877,7 +877,7 @@ add(file='services.html', prio='0.9',
 </div></div></div>
 <script>window.CH_SERVICES={SVC_JSON};</script>
 {STAGE_HTML}
-<section id="compare"><div class="wrap"><div class="split"><h2>How much do you want to hand over?</h2><p>Every level starts with the readiness pack. The difference is who does the yearly work. You always sign and submit.</p></div>
+<section id="compare"><div class="wrap"><div class="split"><h2>How much help do you want each year?</h2><p>Every level starts with the readiness pack. The difference is how much help you get with the yearly work. You always sign and submit.</p></div>
 {compare_html()}
 <p class="small" style="margin-top:18px">Prices exclude VAT. Marine work and add-ons are quoted after the free check.</p></div></section>
 <section id="how"><div class="wrap"><div class="split"><h2>How an engagement runs</h2><p>What happens after your first message. Nothing is billed until you accept a fixed quote.</p></div>
@@ -885,7 +885,7 @@ add(file='services.html', prio='0.9',
 <div class="wp"><div class="when">Day 1</div><h3>Free check</h3><p>Send a year of flights or voyages, or just your check result.</p></div>
 <div class="wp"><div class="when">Within two working days</div><h3>Result and fixed quote</h3><p>A one-page note on where you stand, and a written quote if you need us.</p></div>
 <div class="wp"><div class="when">Kick-off</div><h3>Set-up</h3><p>Plan, registry account, data process and training, built around your own platform.</p></div>
-<div class="wp"><div class="when">Every year</div><h3>Run it</h3><p>Yourselves, with support, or with the report prepared for you.</p></div>
+<div class="wp"><div class="when">Every year</div><h3>Run it</h3><p>Yourselves, with support, or with your report checked before it goes in.</p></div>
 </div></div></section>
 """ + faq_html(SVC_FAQ, 'Questions about working with us') + BAND)
 
