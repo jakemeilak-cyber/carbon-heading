@@ -81,3 +81,5 @@ td a{color:var(--ink)}
 .pwd summary{cursor:pointer;color:var(--muted);font-size:14px}
 .pwd form{margin-top:14px}
 .who{color:var(--muted);font-size:14px}
+
+.fu{display:inline-block;white-space:nowrap;font-weight:600;color:#021932;border:1px solid #021932;border-radius:4px;padding:5px 10px;text-decoration:none}.fu:hover{background:#021932;color:#fff}.fu-no{color:#8A93A0;font-size:13px;white-space:nowrap}

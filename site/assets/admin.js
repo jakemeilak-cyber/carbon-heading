@@ -106,6 +106,31 @@
     el.innerHTML = `<div class="scroll"><table><thead><tr><th>${head}</th><th class="n">Visits</th><th class="n">Share</th></tr></thead><tbody>${rows.map(([k, n]) => `<tr><td>${fmt(k)}</td><td class="n">${nf.format(n)}</td><td class="n">${total ? Math.round(n / total * 100) : 0}%</td></tr>`).join('')}</tbody></table></div>`;
   }
 
+  // One-click follow-ups: opens the mail app with a draft. Only where the person asked for something or agreed to be contacted.
+  const SIG = '\n\nKind regards,\nJake\nCarbon Heading\nhello@carbonheading.com | carbonheading.com';
+  function followup(l) {
+    const t = l.t == null ? '' : nf.format(l.t);
+    if (l.type === 'alerts') return null;
+    if (l.type === 'result' && !l.follow) return null;
+    let subj, body;
+    if (l.type === 'result') {
+      const over = l.proposed === 'covered';
+      subj = 'Your EU ETS check: next step';
+      body = `Hello,\n\nThank you for running the EU ETS check on our site. Your estimate was about ${t} t of CO2 a year, which would be ${over ? 'over' : 'under'} the proposed 1,000 t line from 2029.\n\n` +
+        (over ? 'Monitoring plans need approval before the first monitoring year, so the work starts well before 2029. ' : 'The margin moves with your fleet and flying, so it is worth confirming once with a full year of data. ') +
+        'We can confirm your number for free from a year of flights, with a one-page note for your accountable manager or owner.\n\nWould a 15-minute call next week be useful?';
+    } else if (l.type === 'plan') {
+      subj = 'Your EU ETS readiness plan';
+      body = `Hello,\n\nThank you for building your EU ETS readiness plan${l.start ? ' for ' + l.start : ''}. The first two steps are confirming your number with a full year of data and naming an owner for compliance.\n\nWe do the first one for free, and we can help with any step after that. Would a short call be useful?`;
+    } else if (l.type === 'checklist') {
+      subj = 'Your EU ETS readiness checklist';
+      body = 'Hello,\n\nThank you for downloading the EU ETS readiness checklist. Most operators start with step 1, the threshold check, and we do that one for free from a year of flights or voyages.\n\nWould it help to go through where you stand in a short call?';
+    } else {
+      subj = 'Re: ' + (l.subject || 'your EU ETS enquiry');
+      body = `Hello ${(l.name || '').split(' ')[0] || ''},\n\nThank you for getting in touch about the EU ETS.\n\n`;
+    }
+    return `mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body + SIG)}`;
+  }
   function leadsTable(all) {
     const every = all.filter(l => !ltype || l.type === ltype), rows = every.slice(0, lmax);
     if (!rows.length) { $('t_leads').innerHTML = '<p class="empty">No leads of this kind in this period yet.</p>'; return; }
@@ -113,7 +138,7 @@
       : l.type === 'result' ? `${esc(CALC[l.kind] || l.kind || 'Check')}: ${l.t == null ? '' : nf.format(l.t) + ' t, '}${esc(l.proposed || '')} from 2029${l.follow ? '<br><b>Happy to be contacted</b>' : ''}${l.alerts ? ' · alerts' : ''}`
       : l.type === 'plan' ? `Plan: ${esc(l.sector || '')}, ${esc(l.stand || '')}, from ${esc(l.start || '')}${l.country ? ', ' + esc(l.country) : ''}${l.t ? ', ' + nf.format(l.t) + ' t' : ''}${l.alerts ? ' · alerts' : ''}`
       : l.type === 'checklist' ? `Readiness checklist, ${esc(l.sector || 'both')}${l.alerts ? ' · alerts' : ''}` : `Alerts: ${esc(l.sector || 'both')}`;
-    $('t_leads').innerHTML = `<div class="scroll"><table class="leads"><thead><tr><th>When</th><th>Type</th><th>Email</th><th>Details</th></tr></thead><tbody>${rows.map(l => `<tr><td style="white-space:nowrap">${new Date(l.at).toLocaleString('en-GB', { timeZone: 'Europe/Malta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td><span class="pill ${esc(l.type)}">${TYPES[l.type] || esc(l.type)}</span></td><td><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></td><td>${what(l)}</td></tr>`).join('')}</tbody></table></div>${every.length > lmax ? `<p style="margin:14px 0 0"><button type="button" class="ghost" id="more">Show ${Math.min(25, every.length - lmax)} more of ${every.length - lmax}</button></p>` : ''}`;
+    $('t_leads').innerHTML = `<div class="scroll"><table class="leads"><thead><tr><th>When</th><th>Type</th><th>Email</th><th>Details</th><th>Follow up</th></tr></thead><tbody>${rows.map(l => `<tr><td style="white-space:nowrap">${new Date(l.at).toLocaleString('en-GB', { timeZone: 'Europe/Malta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td><span class="pill ${esc(l.type)}">${TYPES[l.type] || esc(l.type)}</span></td><td><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></td><td>${what(l)}</td><td>${(u => u ? `<a class="fu" href="${u}">Write follow-up</a>` : `<span class="fu-no" title="Did not agree to be contacted">No follow-up</span>`)(followup(l))}</td></tr>`).join('')}</tbody></table></div>${every.length > lmax ? `<p style="margin:14px 0 0"><button type="button" class="ghost" id="more">Show ${Math.min(25, every.length - lmax)} more of ${every.length - lmax}</button></p>` : ''}`;
     const m = $('more'); if (m) m.addEventListener('click', () => { lmax += 25; leadsTable(all); });
   }
 
