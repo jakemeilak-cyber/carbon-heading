@@ -56,11 +56,30 @@ ol li:last-child{{font-weight:600;color:#fff}}
 <ol>{li}</ol>
 <div class="plat">Export guides for Leon, FL3XX, ForeFlight, Schedaero, myairops and spreadsheets.</div>
 <div class="foot"><div class="cta">carbonheading.com/flight-log-export</div><div class="note">Free. Your file never leaves your browser.</div></div></body></html>'''
+
+def cost():
+    css = BASE.replace('ACC', '#FFFFFF')
+    rows = [('1,000 t', '€86,000'), ('2,500 t', '€215,000'), ('5,000 t', '€430,000')]
+    tr = ''.join(f'<li><span>{a}</span><b>{b}</b></li>' for a, b in rows)
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>{css}
+.big2{{position:absolute;left:92px;top:360px;font:700 250px/1 "Inter Tight";letter-spacing:-.055em}}
+.sub2{{position:absolute;left:100px;top:640px;font:600 60px "Inter Tight";letter-spacing:-.02em}}
+ul{{position:absolute;left:100px;right:100px;top:800px;list-style:none;border-top:3px solid #4D6A8C}}
+ul li{{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:1px solid #143B63}}
+ul li span{{font:500 46px Inter;color:#B9C7D8}} ul li b{{font:700 60px "Inter Tight";letter-spacing:-.02em}}
+</style></head><body>
+<div class="top">{LOGO}Carbon Heading</div>
+<div class="q">1,000 t of CO2 a year could cost</div>
+<div class="big2">€86,000</div>
+<div class="sub2">a year in EU allowances</div>
+<ul>{tr}</ul>
+<div class="foot"><div class="cta">Estimate yours free at carbonheading.com</div><div class="note">At €86 a tonne (S&amp;P Global Platts, 18 Dec 2026). A proposal, not yet law.</div></div></body></html>'''
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
         pg = await b.new_page(viewport={'width': 1200, 'height': 1500})
-        for name, fn in (('linkedin-yachts-24m.png', yacht), ('linkedin-seven-fields.png', fields)):
+        for name, fn in (('linkedin-yachts-24m.png', yacht), ('linkedin-seven-fields.png', fields), ('linkedin-allowance-cost.png', cost)):
             tmp = os.path.join(SITE, 'assets', '_s.html'); open(tmp, 'w').write(fn())
             await pg.goto('file://' + tmp); await pg.wait_for_timeout(400)
             await pg.screenshot(path=os.path.join(OUT, name)); os.remove(tmp)
