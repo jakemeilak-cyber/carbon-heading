@@ -15,15 +15,34 @@ ORG = {"@type": "ProfessionalService", "@id": BASE + "#org", "name": "Carbon Hea
        "areaServed": "Europe", "address": {"@type": "PostalAddress", "addressCountry": "MT"},
        "knowsAbout": ["EU Emissions Trading System", "EU ETS aviation", "EU ETS maritime", "MRV", "CORSIA", "FuelEU Maritime"]}
 
+MENU = [
+  ('Aviation', 'aviation.html', [('Aviation threshold check', 'aviation.html'), ('The 1,000 t threshold', 'eu-ets-1000-tonne-threshold.html'), ('Compliance, step by step', 'eu-ets-business-aviation-compliance.html'), ('The Small Emitters Tool', 'eu-ets-small-emitters-tool.html'), ('Ops platform guides', 'flight-log-export.html')]),
+  ('Marine', 'marine.html', [('Marine ETS check', 'marine.html'), ('EU ETS for yachts', 'eu-ets-superyachts.html'), ('Ships under 5,000 GT', 'eu-ets-ships-under-5000-gt.html'), ('MRV for superyachts', 'superyacht-mrv.html'), ('FuelEU Maritime and yachts', 'fueleu-maritime-yachts.html')]),
+  ('Services', 'services.html', None),
+  ('Resources', 'guides.html', [('Readiness planner', 'readiness-planner.html'), ('2029 readiness checklist', 'readiness-checklist.html'), ('All guides', 'guides.html'), ('Questions and answers', 'questions.html'), ('Law updates', 'updates.html'), ('Who regulates you?', 'competent-authorities.html'), ('How the calculators work', 'methodology.html')]),
+  ('About', 'about.html', None),
+]
+CARET = '<svg class="caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 def nav(active):
-    items = [('aviation.html', 'Aviation', ''), ('marine.html', 'Marine', ''), ('services.html', 'Services', ''), ('guides.html', 'Guides', 'opt'), ('about.html', 'About', 'opt')]
-    links = ''.join(f'<a class="l {c}" href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t, c in items)
+    def cur(h): return ' aria-current="page"' if h == active else ''
+    def is_in(h, sub): return h == active or any(x == active for _, x in (sub or []))
+    items = ''
+    for t, h, sub in MENU:
+        if not sub:
+            items += f'<a class="l" href="{h}"{cur(h)}>{t}</a>'
+        else:
+            on = ' on' if is_in(h, sub) else ''
+            items += (f'<div class="dd{on}"><a class="l" href="{h}" aria-haspopup="true">{t}{CARET}</a><div class="ddm"><div>'
+                      + ''.join(f'<a href="{x}"{cur(x)}>{n}</a>' for n, x in sub) + '</div></div></div>')
+    mob = ''
+    for t, h, sub in MENU:
+        if not sub: mob += f'<a href="{h}"{cur(h)}>{t}</a>'
+        else: mob += f'<p class="mh">{t}</p>' + ''.join(f'<a class="sub" href="{x}"{cur(x)}>{n}</a>' for n, x in sub)
     return (f'<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap">'
-            f'<a class="logo" href="index.html" aria-label="Carbon Heading home">{LOGO}Carbon Heading</a>{links}<a class="btn go" href="contact.html?service=check">Free threshold check</a>'
+            f'<a class="logo" href="index.html" aria-label="Carbon Heading home">{LOGO}Carbon Heading</a><nav class="mainnav" aria-label="Main">{items}</nav>'
+            f'<a class="btn go" href="contact.html?service=check">Free threshold check</a>'
             f'<button class="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div>'
-            f'<nav class="mnav" id="mnav" aria-label="Menu"><div class="wrap">'
-            + ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t, c in items)
-            + '<a href="readiness-planner.html">Readiness planner</a><a href="questions.html">Questions and answers</a>'
+            f'<nav class="mnav" id="mnav" aria-label="Menu"><div class="wrap">{mob}'
             '<a class="btn go" href="contact.html?service=check">Book a free threshold check</a></div></nav></header>')
 
 def nav_i18n(p):
@@ -64,11 +83,12 @@ def mbar(file):
 
 PLIMSOLL = '<svg class="plimsoll" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 10h18" stroke="currentColor" stroke-width="1.6"/></svg>'
 FOOTER = f'''<footer><div class="wrap"><div class="g">
-<div><a class="logo" href="index.html">{LOGO}Carbon Heading</a><p>Independent EU ETS advisers for aircraft operators and ship owners. Based in Malta, working across Europe.</p><p>Our calculators run in your browser. Your logs are never uploaded or stored.</p></div>
-<div><h3>Aviation</h3><ul><li><a href="aviation.html">Aviation threshold check</a></li><li><a href="eu-ets-1000-tonne-threshold.html">The 1,000 t threshold</a></li><li><a href="eu-ets-business-aviation-compliance.html">What compliance involves</a></li><li><a href="leon-eu-ets-export.html">Exporting from Leon</a></li></ul></div>
-<div><h3>Marine <span title="The Plimsoll mark: the sea's original line you must not cross." >{PLIMSOLL}</span></h3><ul><li><a href="marine.html">Marine ETS check</a></li><li><a href="eu-ets-superyachts.html">EU ETS for yachts</a></li><li><a href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></li></ul></div>
-<div><h3>Company</h3><ul><li><a href="services.html">Services and prices</a></li><li><a href="about.html">About</a></li><li><a href="updates.html">Law updates</a></li><li><a href="questions.html">Questions and answers</a></li><li><a href="partners.html">For partners</a></li><li><a href="readiness-planner.html">Readiness planner</a></li><li><a href="readiness-checklist.html">2029 readiness checklist</a></li><li><a href="methodology.html">How the calculators work</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
-</div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading · Screening estimates, not legal advice · <a href="it/index.html" hreflang="it" lang="it">Italiano</a> · <a href="fr/index.html" hreflang="fr" lang="fr">Français</a> · <a href="de/index.html" hreflang="de" lang="de">Deutsch</a></span></div></div></footer>'''
+<div class="fb"><a class="logo" href="index.html">{LOGO}Carbon Heading</a><p>Independent EU ETS advisers for business aviation, yachts and smaller ships. Based in Malta, working across Europe.</p><p>Our calculators run in your browser. Your logs are never uploaded or stored.</p><p><a class="btn go" href="contact.html?service=check">Book a free threshold check</a></p></div>
+<div><h3>Aviation</h3><ul><li><a href="aviation.html">Aviation threshold check</a></li><li><a href="eu-ets-1000-tonne-threshold.html">The 1,000 t threshold</a></li><li><a href="eu-ets-business-aviation-compliance.html">Compliance, step by step</a></li><li><a href="flight-log-export.html">Ops platform guides</a></li></ul></div>
+<div><h3>Marine <span title="The Plimsoll mark: the sea's original line you must not cross." >{PLIMSOLL}</span></h3><ul><li><a href="marine.html">Marine ETS check</a></li><li><a href="eu-ets-superyachts.html">EU ETS for yachts</a></li><li><a href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></li><li><a href="superyacht-mrv.html">MRV for superyachts</a></li></ul></div>
+<div><h3>Resources</h3><ul><li><a href="readiness-planner.html">Readiness planner</a></li><li><a href="readiness-checklist.html">2029 readiness checklist</a></li><li><a href="questions.html">Questions and answers</a></li><li><a href="updates.html">Law updates</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="services.html">Services and prices</a></li><li><a href="about.html">About</a></li><li><a href="partners.html">For partners</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+</div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading. Screening estimates, not legal advice.</span><span class="fl"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="methodology.html">Methodology</a></span><span class="fl"><a href="it/index.html" hreflang="it" lang="it">Italiano</a><a href="fr/index.html" hreflang="fr" lang="fr">Français</a><a href="de/index.html" hreflang="de" lang="de">Deutsch</a></span></div></div></footer>'''
 
 # Link preview image by sector: marine pages get the yacht map, aviation pages the flight map, the rest the general card.
 MARINE = {i18n.SLUG['yachts'][k] for k in i18n.LANGS} | {'marine.html'} | {h for s, h, *_ in G if s == 'Marine'} | {f'{a[0]}.html' for a in ANSWERS if a[1] == 'Marine'}

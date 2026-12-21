@@ -590,14 +590,18 @@ G = [('Aviation', 'eu-ets-1000-tonne-threshold.html', 'The EU ETS 1,000 t thresh
      ('Marine', 'eu-ets-superyachts.html', 'EU ETS for yachts', 'Will yachts over 24 m be covered from 2029, how emissions would be counted and what it could cost.'),
      ('Marine', 'eu-ets-ships-under-5000-gt.html', 'Ships under 5,000 GT', 'The 400 GT proposal, MRV reporting already in force, and how to prepare.'),
      ('Aviation', 'eu-ets-small-emitters-tool.html', 'The Small Emitters Tool', 'Simplified reporting for operators under 25,000 t, and when no verifier is needed.'),
-     ('Aviation', 'flight-log-export.html', 'Exporting from any ops platform', 'FL3XX, Avianis, myairops, Jeppesen, EUROCONTROL data or a spreadsheet: getting a year of flights into the check.'),
+     ('Aviation', 'flight-log-export.html', 'Ops platform guides', 'Leon, FL3XX, ForeFlight, Schedaero, myairops or a spreadsheet: getting a year of flights into the check.'),
      ('Aviation', 'leon-eu-ets-export.html', 'EU ETS data from Leon', 'Set up one report in Leon and run your threshold check from it, quarter by quarter.'),
      ('Both', 'readiness-checklist.html', 'The 2029 readiness checklist', 'Twelve steps from first check to first surrender, in the order they need doing.'),
      ('Both', 'updates.html', 'EU ETS law updates', 'Every vote, position and deadline in the revision, newest first, with sources.'),
      ('Both', 'competent-authorities.html', 'Who regulates you?', 'Find the country and competent authority that administers your aircraft operator or shipping company.'),
      ('Aviation', 'eu-ets-vs-corsia.html', 'EU ETS or CORSIA?', 'Two schemes, two thresholds: which applies to which flights, and why most business aviation sits below CORSIA.'),
      ('Aviation', 'eu-ets-monitoring-plan-aircraft-operators.html', 'Your EU ETS monitoring plan', 'The Commission template, what goes in it, and what triggers an update.'),
-     ('Aviation', 'fl3xx-foreflight-eu-ets-export.html', 'FL3XX and ForeFlight exports', 'Getting a year of fuel and flight data out of FL3XX and ForeFlight for the check.'),
+     ('Aviation', 'fl3xx-eu-ets-export.html', 'EU ETS data from FL3XX', 'Post-flight fuel, one saved report and a CSV for the check.'),
+     ('Aviation', 'foreflight-eu-ets-export.html', 'EU ETS data from ForeFlight', 'Dispatch&#39;s ReFuel dashboard or the logbook export, for the check.'),
+     ('Aviation', 'schedaero-eu-ets-export.html', 'EU ETS data from Schedaero', 'A year of completed legs with fuel, from the Avinode Group ops platform.'),
+     ('Aviation', 'myairops-eu-ets-export.html', 'EU ETS data from myairops', 'The report, the seven fields and the usual gaps.'),
+     ('Aviation', 'spreadsheet-eu-ets-flight-log.html', 'Flight log template', 'No ops platform? A free CSV template for spreadsheets and paper tech logs.'),
      ('Marine', 'superyacht-mrv.html', 'MRV for superyachts', 'What monitoring, reporting and verification would mean for a yacht: methods, THETIS-MRV and the yearly deadlines.'),
      ('Marine', 'fueleu-maritime-yachts.html', 'FuelEU Maritime and yachts', 'Who FuelEU covers today, why most yachts are outside it, and what could change.'),
      ('Both', 'eu-ets-allowance-cost-2029.html', 'What allowances will cost', 'Today&#39;s carbon price, the forecasts, and worked examples for small operators in 2029.'),
@@ -755,7 +759,7 @@ article('leon-eu-ets-export.html',
     title='How to export EU ETS data from Leon for a threshold check | Carbon Heading',
     h1='EU ETS data from Leon: set up one report, check your threshold',
     desc='Leon already records the fuel data the EU ETS needs. How to build a Leon report for your threshold check, work around the 92-day limit and avoid the usual data gaps.',
-    crumb=('Aviation', 'aviation.html'),
+    crumb=('Ops platform guides', 'flight-log-export.html'),
     lede='If you fly with Leon, most of the work is already done. The Journey Log holds the fuel figures, and Leon works out CO2 per flight. What it does not tell you is whether your operation is in the EU ETS. This is how to find out.',
     aside=AV_ASIDE,
     related=[('The 1,000 t threshold explained', 'eu-ets-1000-tonne-threshold.html'), ('What EU ETS compliance involves', 'eu-ets-business-aviation-compliance.html'), ('The 2029 readiness checklist', 'readiness-checklist.html')],
@@ -833,8 +837,8 @@ article('eu-ets-small-emitters-tool.html',
 
 
 article('flight-log-export.html',
-    title='Export your flight log for an EU ETS threshold check: FL3XX, Avianis, myairops and more',
-    h1='Getting a year of flights out of your ops software',
+    title='Export your flight log for an EU ETS threshold check: Leon, FL3XX, ForeFlight, Schedaero, myairops | Carbon Heading',
+    h1='Ops platform guides: getting a year of flights into the check',
     desc='How to export a flight log from FL3XX, Avianis, myairops, Leon, Jeppesen or a spreadsheet for an EU ETS threshold check, and what to do if the columns are named differently.',
     crumb=('Aviation', 'aviation.html'),
     lede='The threshold check needs one thing: a year of flights as a CSV file. Every ops platform can produce one. The column names vary, and the check copes with that by asking you to match them.',
@@ -845,6 +849,8 @@ article('flight-log-export.html',
          ('Does the check need passenger data?', 'No. Dates, registrations, aircraft types, airports and fuel or block time are enough. Leave passenger names out of the export.'),
          ('My platform already sends data to an emissions provider. Do I still need this?', 'The provider handles reporting once you are in the scheme. The check answers the earlier question: are you in, and under which route? It takes the same flight data.')],
     body="""<div class="box"><p><b>In short:</b> export date, registration, aircraft type, departure and arrival airports (ICAO), block time and, ideally, fuel used in kg, for one calendar year. Load the file into the <a href="aviation.html#check">aviation check</a>. If it doesn&#39;t recognise a column, it asks you to match it. Nothing is uploaded.</p></div>
+<h2>Pick your platform</h2>
+<div class="pgrid"><a class="pcard" href="leon-eu-ets-export.html"><b>Leon</b><span>Tested end to end. One saved report, run quarter by quarter.</span></a><a class="pcard" href="fl3xx-eu-ets-export.html"><b>FL3XX</b><span>Post-flight fuel, one report, one CSV.</span></a><a class="pcard" href="foreflight-eu-ets-export.html"><b>ForeFlight</b><span>Dispatch&#39;s ReFuel dashboard or the logbook export.</span></a><a class="pcard" href="schedaero-eu-ets-export.html"><b>Schedaero</b><span>Completed legs with fuel, from the Avinode Group platform.</span></a><a class="pcard" href="myairops-eu-ets-export.html"><b>myairops</b><span>The report, the seven fields and the usual gaps.</span></a><a class="pcard" href="spreadsheet-eu-ets-flight-log.html"><b>Spreadsheet or paper</b><span>A free CSV template, one row per flight.</span></a></div>
 <h2>The fields the check needs</h2>
 <table><thead><tr><th>Field</th><th>Needed?</th><th>Notes</th></tr></thead><tbody>
 <tr><td>Date of flight</td><td>Yes</td><td>YYYY-MM-DD, DD/MM/YYYY or 16 Dec 2026</td></tr>
@@ -853,19 +859,14 @@ article('flight-log-export.html',
 <tr><td>Block time</td><td>If no fuel</td><td>Decimal hours or h:mm; used with an average burn rate</td></tr>
 <tr><td>Registration and ICAO type</td><td>Recommended</td><td>Needed to leave out aircraft under 5,700 kg and to apply burn rates</td></tr>
 <tr><td>ETS exception</td><td>Optional</td><td>Marks medical, state or training flights the scheme leaves out</td></tr></tbody></table>
-<h2>Platform by platform</h2>
-<h3>Leon</h3>
-<p>Tested end to end. Build one flight report and export it quarter by quarter: <a href="leon-eu-ets-export.html">step-by-step Leon guide</a>.</p>
-<h3>FL3XX</h3>
-<p>FL3XX already passes post-flight data to emissions providers such as Azzera CELESTE and 4AIR through its API. For a threshold check you only need a flight list export with the fields above for one year. If the column names differ, match them in the check.</p>
-<h3>Avianis, myairops and other scheduling platforms</h3>
+<h2>Other platforms and sources</h2>
+<h3>Avianis and other scheduling platforms</h3>
 <p>Use the flight or trip log report, filtered to completed flights for one calendar year, with actual times and fuel where the platform records them. Export as CSV or Excel, then save as CSV.</p>
 <h3>Jeppesen and other flight-planning tools</h3>
 <p>Flight plans hold planned fuel, not fuel used. Use them only if your ops platform has nothing better, and prefer the tech log for fuel. Jeppesen also sells its own emissions reporting service for operators already in the scheme.</p>
 <h3>EUROCONTROL data</h3>
 <p>Operators who use EUROCONTROL&#39;s ETS support service receive a CSV with the details of each relevant flight. It is a good cross-check of what your own system holds: load it into the check and compare the totals.</p>
-<h3>Spreadsheets and paper tech logs</h3>
-<p>Copy the <a href="aviation.html#check">template from the check</a> into Excel, one row per flight, and save as CSV. Block hours alone give a fair first estimate.</p>
+
 <h2>Before you trust the result</h2>
 <ul><li>Use actual airports: a diversion changes which scheme a flight falls under.</li>
 <li>Include every flight under your designator, including those flown for others, and leave out flights another operator flew under its own callsign.</li>
@@ -1159,41 +1160,116 @@ article('eu-ets-monitoring-plan-aircraft-operators.html', 'EU ETS monitoring pla
        ('Who approves the plan?', 'The competent authority of your administering Member State. Use our competent authority finder to see which one that is.')],
   related=[('The Small Emitters Tool', 'eu-ets-small-emitters-tool.html'), ('EU ETS compliance, step by step', 'eu-ets-business-aviation-compliance.html'), ('Who regulates you?', 'competent-authorities.html')])
 
-article('fl3xx-foreflight-eu-ets-export.html', 'EU ETS data from FL3XX and ForeFlight | Carbon Heading',
-  'Getting EU ETS data out of FL3XX and ForeFlight',
-  'How to export a year of flights with fuel from FL3XX and ForeFlight for an EU ETS threshold check, and what to check before you trust the numbers.',
-  ('Guides', 'guides.html'),
-  'Both platforms already hold most of what the EU ETS needs. The work is getting one clean calendar year out, with actual fuel rather than planned.',
-  """<div class="box"><p><b>In short:</b> you need one calendar year of flights with date, registration, aircraft type, departure and arrival airports, block time and fuel used. Export it as CSV and load it into the <a href="aviation.html#check">aviation check</a>. Nothing is uploaded.</p></div>
-<h2>FL3XX</h2>
-<h3>1. Make sure fuel is in the post-flights</h3>
-<p>FL3XX records flight fuel in each flight&#39;s Post Flight panel, alongside block times. A threshold check is only as good as those entries, so first make sure post-flights for the year are complete and closed. If you use FL3XX&#39;s ReFuelEU indicators, you will already have turned on the extra post-flight fuel fields.</p>
-<h3>2. Build a report and export it</h3>
-<p>In the Reports module, build a flight report filtered to completed flights for one calendar year. Include date, registration, aircraft type, actual departure and arrival airports, block time and fuel used. FL3XX exports reports as CSV, and you can save the report for next year.</p>
-<h3>3. Load and match</h3>
-<p>Load the CSV into the check. If a column name is not recognised, the check asks you to match it once.</p>
-<p>FL3XX can also pass post-flight data straight to emissions providers such as Azzera CELESTE and 4AIR through its API. That suits operators already in the scheme. For a threshold check, a simple CSV is enough.</p>
-<h2>ForeFlight</h2>
-<h3>ForeFlight Dispatch</h3>
-<p>ForeFlight&#39;s ReFuel Reporting Dashboard lets operators filter flights, review fuel burn and export the records as CSV. That export is the closest thing in ForeFlight to a year of fuel per flight. Check whether it shows fuel burnt or fuel planned: flight plans hold planned fuel, and the EU ETS counts fuel actually used.</p>
-<h3>Logbook export for owner-pilots</h3>
-<p>If you fly your own aircraft and log in ForeFlight, you can export your logbook as CSV from ForeFlight on the web: open Logbook, then the Export tab. It gives dates, routes, aircraft and times. Fuel is often missing, in which case the check estimates it from block time and a typical burn rate for the type.</p>
-<h2>Before you trust the result</h2>
-<ul>
-<li><b>Use actual fuel.</b> Planned or flight-plan fuel overstates or understates real burn. Use the tech log or journey log figure.</li>
+# ---------------------------------------------------------------- ops platform guides (one page per platform)
+PLAT_NOTE = '<p class="small" style="margin-top:28px">Carbon Heading is independent and has no commercial link to any ops platform. Menu and field names change between versions; if yours differ, the check lets you match columns once. Platform names are trademarks of their owners.</p>'
+PLAT_CHECKS = """<h2>Before you trust the result</h2>
+<ul><li><b>Use actual fuel.</b> Planned or flight-plan fuel is not what the EU ETS counts. Use the journey log or tech log figure.</li>
 <li><b>Use actual airports.</b> A diversion can change which scheme a flight falls under.</li>
 <li><b>Cover a full calendar year.</b> The thresholds are tested per calendar year. Shorter logs are scaled up and are less reliable.</li>
-<li><b>Include every flight under your designator,</b> including flights flown for others.</li>
-</ul>
-<p>Using Leon instead? See <a href="leon-eu-ets-export.html">our Leon guide</a>. Another platform? <a href="flight-log-export.html">This guide covers the rest</a>.</p>""",
-  AV_ASIDE,
-  [('FL3XX Post Flight', 'https://www.fl3xx.com/kb/flight-items-post-flight-techlog-and-de-icing'),
-   ('FL3XX Reports module', 'https://fl3xx.com/kb/reports-module'),
-   ('FL3XX ReFuelEU indicators', 'https://www.fl3xx.com/kb/refueleu'),
-   ('FL3XX and Azzera CELESTE', 'https://www.fl3xx.com/kb/azzera-celeste'),
-   ('ForeFlight ReFuel Reporting Dashboard', 'https://ba.foreflight.com/releases/refuel-reporting-dashboard'),
-   ('ForeFlight logbook export', 'https://support.foreflight.com/hc/en-us/articles/215600817-Is-it-possible-to-export-ForeFlight-Logbook-data')],
-  related=[('EU ETS data from Leon', 'leon-eu-ets-export.html'), ('Exporting from any ops platform', 'flight-log-export.html'), ('How our calculators work', 'methodology.html')])
+<li><b>Include every flight under your designator,</b> including flights flown for others, and leave out flights another operator flew under its own callsign.</li></ul>"""
+PLAT_REL = [('All ops platform guides', 'flight-log-export.html'), ('The 1,000 t threshold explained', 'eu-ets-1000-tonne-threshold.html'), ('How our calculators work', 'methodology.html')]
+PLAT_FAQ = lambda name: [(f'Is Carbon Heading part of {name}?', f'No. We are independent. {name} holds the flight data; the check uses it to answer whether, and how, the EU ETS applies to you.'),
+                         ('Is my data uploaded anywhere?', 'No. The check reads the file in your browser. Nothing leaves your computer unless you choose to send us your totals.'),
+                         ('Can you confirm the result for us?', 'Yes. Our free threshold check confirms your number from a full year of flights and gives you a one-page note for your accountable manager or owner.')]
+
+article('fl3xx-eu-ets-export.html',
+  title='How to export EU ETS data from FL3XX for a threshold check | Carbon Heading',
+  h1='EU ETS data from FL3XX: post-flights, one report, one check',
+  desc='FL3XX already records the fuel the EU ETS needs. How to build a FL3XX report for an EU ETS threshold check, export a year as CSV and avoid the usual data gaps.',
+  crumb=('Ops platform guides', 'flight-log-export.html'),
+  lede='If you fly with FL3XX, the fuel figures are already in your post-flights. The work is getting one clean calendar year out, with actual fuel rather than planned.',
+  aside=AV_ASIDE, related=PLAT_REL, faq=PLAT_FAQ('FL3XX'),
+  sources=[('FL3XX Post Flight', 'https://www.fl3xx.com/kb/flight-items-post-flight-techlog-and-de-icing'), ('FL3XX Reports module', 'https://fl3xx.com/kb/reports-module'), ('FL3XX ReFuelEU indicators', 'https://www.fl3xx.com/kb/refueleu'), ('FL3XX and Azzera CELESTE', 'https://www.fl3xx.com/kb/azzera-celeste')],
+  body="""<div class="box"><p><b>In short:</b> close the year&#39;s post-flights, build one flight report with seven fields, export it as CSV and load it into the <a href="aviation.html#check">aviation check</a>. Nothing is uploaded.</p></div>
+<h2>1. Make sure fuel is in the post-flights</h2>
+<p>FL3XX records flight fuel in each flight&#39;s Post Flight panel, alongside block times. A threshold check is only as good as those entries, so first make sure post-flights for the year are complete and closed. If you use FL3XX&#39;s ReFuelEU indicators, the extra post-flight fuel fields are already switched on.</p>
+<h2>2. Build the report</h2>
+<p>In the Reports module, build a flight report filtered to completed flights for one calendar year, with these fields:</p>
+<ol><li>Date of flight (UTC)</li><li>Registration</li><li>ICAO aircraft type</li><li>Actual departure airport (ICAO)</li><li>Actual arrival airport (ICAO)</li><li>Block time</li><li>Fuel used, in kg</li></ol>
+<p>Save it, so next year takes a minute.</p>
+<h2>3. Export and load</h2>
+<p>Export the report as CSV and load it into the check. If a column name is not recognised, the check asks you to match it once.</p>
+<h2>Already sending data to an emissions provider?</h2>
+<p>FL3XX can pass post-flight data straight to providers such as Azzera CELESTE and 4AIR through its API. That suits operators already in the scheme. For the threshold question, a simple CSV is enough.</p>
+""" + PLAT_CHECKS + PLAT_NOTE)
+
+article('foreflight-eu-ets-export.html',
+  title='How to export EU ETS data from ForeFlight for a threshold check | Carbon Heading',
+  h1='EU ETS data from ForeFlight: Dispatch and the logbook',
+  desc='Getting a year of flights and fuel out of ForeFlight Dispatch or the ForeFlight logbook for an EU ETS threshold check, and what to check before you trust the numbers.',
+  crumb=('Ops platform guides', 'flight-log-export.html'),
+  lede='ForeFlight holds flights in two places: Dispatch for operators, and the logbook for owner-pilots. Either can give you a year of flights for the check.',
+  aside=AV_ASIDE, related=PLAT_REL, faq=PLAT_FAQ('ForeFlight'),
+  sources=[('ForeFlight ReFuel Reporting Dashboard', 'https://ba.foreflight.com/releases/refuel-reporting-dashboard'), ('ForeFlight logbook export', 'https://support.foreflight.com/hc/en-us/articles/215600817-Is-it-possible-to-export-ForeFlight-Logbook-data')],
+  body="""<div class="box"><p><b>In short:</b> operators export flights with fuel from the ReFuel Reporting Dashboard in ForeFlight Dispatch; owner-pilots export the logbook. Both give a CSV for the <a href="aviation.html#check">aviation check</a>.</p></div>
+<h2>ForeFlight Dispatch</h2>
+<p>The ReFuel Reporting Dashboard lets you filter flights, review fuel burn and export the records as CSV. Filter to one calendar year of completed flights and export.</p>
+<p>Check whether the figures are fuel burnt or fuel planned. Flight plans hold planned fuel, and the EU ETS counts fuel actually used. If the dashboard only has planned fuel, use the tech log figure or let the check estimate from block time.</p>
+<h2>Logbook export for owner-pilots</h2>
+<p>If you fly your own aircraft and log in ForeFlight, export your logbook as CSV from ForeFlight on the web: open Logbook, then the Export tab. It gives dates, routes, aircraft and times. Fuel is often missing, in which case the check estimates it from block time and a typical burn rate for the type.</p>
+<h2>Load it into the check</h2>
+<p>Load the CSV. If a column name is not recognised, the check asks you to match it once. Several files, such as one per aircraft, are combined.</p>
+""" + PLAT_CHECKS + PLAT_NOTE)
+
+article('schedaero-eu-ets-export.html',
+  title='How to export EU ETS data from Schedaero (Avinode Group) | Carbon Heading',
+  h1='EU ETS data from Schedaero: one report for the threshold check',
+  desc='How to get a year of completed legs with fuel out of Schedaero, the Avinode Group ops platform, for an EU ETS threshold check.',
+  crumb=('Ops platform guides', 'flight-log-export.html'),
+  lede='Schedaero, the flight operations system from Avinode Group, can export its reporting data as CSV or Excel. That is all the check needs.',
+  aside=AV_ASIDE, related=PLAT_REL, faq=PLAT_FAQ('Schedaero'),
+  sources=[('Avinode Group developer docs: Schedaero reporting', 'https://developer.avinodegroup.com/docs/schedaero-use-cases-overview')],
+  body="""<div class="box"><p><b>In short:</b> report on completed legs for one calendar year, with actual airports, block time and fuel, export to CSV or Excel, and load it into the <a href="aviation.html#check">aviation check</a>.</p></div>
+<h2>1. Close out the year&#39;s legs</h2>
+<p>The check is only as good as the post-flight data. Make sure each completed leg has actual block times and fuel used recorded, not just the planned trip.</p>
+<h2>2. Run a leg or trip report</h2>
+<p>Use a report of completed legs for one calendar year with these fields: date (UTC), registration, aircraft type, actual departure and arrival airports (ICAO), block time and fuel used in kg. Schedaero can export reporting data as CSV or Excel. If you have an Excel file, save it as CSV.</p>
+<h2>3. Load it into the check</h2>
+<p>Load the file. If a column name is not recognised, the check asks you to match it once. If you are not sure which report holds post-flight fuel in your set-up, Schedaero support can point you to it.</p>
+""" + PLAT_CHECKS + PLAT_NOTE)
+
+article('myairops-eu-ets-export.html',
+  title='How to export EU ETS data from myairops | Carbon Heading',
+  h1='EU ETS data from myairops: getting a year of flights out',
+  desc='How to get a year of flights with fuel out of myairops flight for an EU ETS threshold check: the report, the fields and the usual gaps.',
+  crumb=('Ops platform guides', 'flight-log-export.html'),
+  lede='myairops flight holds schedules, crew and fuel in one system, and its reports and data feed can give you a year of flights for the check.',
+  aside=AV_ASIDE, related=PLAT_REL, faq=PLAT_FAQ('myairops'),
+  sources=[('myairops flight', 'https://myairops.com/?p=859'), ('4AIR integrations with ops platforms', 'https://bbga.aero/?p=33703')],
+  body="""<div class="box"><p><b>In short:</b> pull completed flights for one calendar year with actual airports, block time and fuel used, save as CSV, and load it into the <a href="aviation.html#check">aviation check</a>.</p></div>
+<h2>1. Pick the report</h2>
+<p>Use a flight or sector report filtered to completed flights for one calendar year. You need: date (UTC), registration, aircraft type, actual departure and arrival airports (ICAO), block time and fuel used in kg.</p>
+<h2>2. If the field you need is missing</h2>
+<p>myairops can extend reports through its reporting team, and offers an OData API for operators who already pull data into BI tools. Either route can give you the same seven fields.</p>
+<h2>3. Load it into the check</h2>
+<p>Save the export as CSV and load it. If a column name is not recognised, the check asks you to match it once.</p>
+""" + PLAT_CHECKS + PLAT_NOTE)
+
+article('spreadsheet-eu-ets-flight-log.html',
+  title='EU ETS flight log template for spreadsheets | Carbon Heading',
+  h1='No ops platform? Use our flight log template',
+  desc='A free CSV template for owner-pilots and small flight departments who keep flights in Excel or a paper tech log: fill it in and run an EU ETS threshold check.',
+  crumb=('Ops platform guides', 'flight-log-export.html'),
+  lede='Plenty of owner-operated aircraft and small flight departments keep flights in a spreadsheet or a paper tech log. One row per flight is all the check needs.',
+  aside=AV_ASIDE, related=PLAT_REL,
+  faq=[('Can I leave fuel blank?', 'Yes. Give block time instead and the check estimates fuel from a typical burn rate for the type. Fuel used gives the real answer.'),
+       ('Excel or Numbers?', 'Either. Save the sheet as CSV before loading it. Comma, semicolon and tab separated files all work.'),
+       ('Is my data uploaded anywhere?', 'No. The check reads the file in your browser.')],
+  sources=[('Directive 2003/87/EC, Annex I', 'https://eur-lex.europa.eu/eli/dir/2003/87/oj')],
+  body="""<div class="box"><p><b>In short:</b> download the template, add one row per flight for a calendar year, save as CSV and load it into the <a href="aviation.html#check">aviation check</a>.</p><p style="margin-top:14px"><a class="btn go" href="downloads/eu-ets-flight-log-template.csv" download>Download the template (CSV)</a></p></div>
+<h2>The columns</h2>
+<table><thead><tr><th>Column</th><th>Example</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Date</td><td>2026-03-14</td><td>Date of departure, UTC</td></tr>
+<tr><td>Registration</td><td>9H-XAB</td><td>Needed to leave out aircraft under 5,700 kg</td></tr>
+<tr><td>Aircraft type</td><td>CL35</td><td>ICAO type designator</td></tr>
+<tr><td>Departure</td><td>LMML</td><td>Actual departure airport, ICAO</td></tr>
+<tr><td>Arrival</td><td>LFPB</td><td>Actual arrival airport, ICAO</td></tr>
+<tr><td>Block hours</td><td>2.6</td><td>Decimal hours or h:mm</td></tr>
+<tr><td>Fuel used kg</td><td>2,850</td><td>From the tech log; leave blank if unknown</td></tr>
+<tr><td>ETS exception</td><td>training</td><td>Optional: medical, state, training or similar</td></tr></tbody></table>
+<h2>From a paper tech log</h2>
+<p>Copy a quarter at a time. Block hours alone give a fair first estimate; add fuel when you have it, because fuel used is what the EU ETS counts.</p>
+""" + PLAT_CHECKS + PLAT_NOTE)
 
 article('superyacht-mrv.html', 'MRV for superyachts: monitoring, reporting and verification | Carbon Heading',
   'MRV for superyachts: what it would involve',
@@ -1547,8 +1623,11 @@ add(file='partners.html', prio='0.5', title='For ops platforms, consultants and 
 <section><div class="wrap"><h2>Guides you can link to</h2><p class="muted" style="margin:12px 0 24px;max-width:720px">Step-by-step guides your users can follow to get a year of flights out of their ops platform for the check. Free to link to, quote briefly or include in your help centre with a link back.</p>
 <div class="sectors">
 <a class="sector" href="leon-eu-ets-export.html"><span class="kicker" style="margin:0">Leon</span><h3>EU ETS data from Leon</h3><p>One saved report, run quarter by quarter.</p><span class="go">Open the guide</span></a>
-<a class="sector" href="fl3xx-foreflight-eu-ets-export.html"><span class="kicker" style="margin:0">FL3XX and ForeFlight</span><h3>Getting EU ETS data out of FL3XX and ForeFlight</h3><p>Post-flight fuel, reports and CSV exports.</p><span class="go">Open the guide</span></a>
-<a class="sector" href="flight-log-export.html"><span class="kicker" style="margin:0">Any platform</span><h3>Exporting from any ops platform</h3><p>Avianis, myairops, Jeppesen, EUROCONTROL data or a spreadsheet.</p><span class="go">Open the guide</span></a>
+<a class="sector" href="fl3xx-eu-ets-export.html"><span class="kicker" style="margin:0">FL3XX</span><h3>EU ETS data from FL3XX</h3><p>Post-flight fuel, one report, one CSV.</p><span class="go">Open the guide</span></a>
+<a class="sector" href="foreflight-eu-ets-export.html"><span class="kicker" style="margin:0">ForeFlight</span><h3>EU ETS data from ForeFlight</h3><p>Dispatch or the logbook export.</p><span class="go">Open the guide</span></a>
+<a class="sector" href="schedaero-eu-ets-export.html"><span class="kicker" style="margin:0">Schedaero</span><h3>EU ETS data from Schedaero</h3><p>Completed legs with fuel, as CSV.</p><span class="go">Open the guide</span></a>
+<a class="sector" href="myairops-eu-ets-export.html"><span class="kicker" style="margin:0">myairops</span><h3>EU ETS data from myairops</h3><p>The report and the seven fields.</p><span class="go">Open the guide</span></a>
+<a class="sector" href="flight-log-export.html"><span class="kicker" style="margin:0">Any platform</span><h3>Exporting from any ops platform</h3><p>Avianis, Jeppesen, EUROCONTROL data or a spreadsheet.</p><span class="go">Open the guide</span></a>
 <a class="sector" href="methodology.html"><span class="kicker" style="margin:0">Methodology</span><h3>How the calculators work</h3><p>Factors, rules and sources, for anyone checking our numbers.</p><span class="go">Open the page</span></a>
 </div></div></section>
 <section><div class="wrap duo"><div><h2>Refer an operator</h2><p class="muted" style="margin-top:12px">If an operator you work with is coming into the EU ETS and needs a monitoring plan, data set-up or training, introduce us. We are advisers only: the operator stays your client for everything else, and we never file or hold registry logins.</p></div>

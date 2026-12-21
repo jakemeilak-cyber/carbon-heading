@@ -101,5 +101,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/fl3xx-foreflight-eu-ets-export",
+      "destination": "/fl3xx-eu-ets-export",
+      "permanent": true
+    }
   ]
 }

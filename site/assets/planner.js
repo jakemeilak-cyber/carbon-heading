@@ -74,8 +74,8 @@ function plan(a) {
     { link: ['Competent authority finder', '/competent-authorities'] });
 
   const pf = { leon: ['EU ETS data from Leon', '/leon-eu-ets-export', 'Set up one saved report in Leon with Journey Log fuel, actual airports and exemption remarks.'],
-    fl3xx: ['FL3XX and ForeFlight exports', '/fl3xx-foreflight-eu-ets-export', 'Make post-flight fuel mandatory in FL3XX and build one saved flight report.'],
-    foreflight: ['FL3XX and ForeFlight exports', '/fl3xx-foreflight-eu-ets-export', 'Use actual fuel, not planned fuel: check what your ForeFlight export holds.'],
+    fl3xx: ['FL3XX and ForeFlight exports', 'fl3xx-foreflight-eu-ets-export.html', 'Make post-flight fuel mandatory in FL3XX and build one saved flight report.'],
+    foreflight: ['FL3XX and ForeFlight exports', 'fl3xx-foreflight-eu-ets-export.html', 'Use actual fuel, not planned fuel: check what your ForeFlight export holds.'],
     other: ['Exporting from any ops platform', '/flight-log-export', 'Make sure your platform records fuel used, actual airports and exemptions on every leg, and can export a year as CSV.'],
     sheet: ['Exporting from any ops platform', '/flight-log-export', 'A spreadsheet works if every leg has date, registration, type, actual airports, block time and fuel used. Lock the columns.'] }[a.p];
   add('data', 'Fix the data at source', later(addM(start, -18)),
