@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Carbon Heading static site into ../site"""
 import json, os, html, datetime
-from pages import PAGES, BASE, UPDATED
+from pages import PAGES, BASE, UPDATED, G, ANSWERS
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'site')
 LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 0H35L48 13V38A10 10 0 0 1 38 48H10A10 10 0 0 1 0 38V10A10 10 0 0 1 10 0Z" fill="currentColor"/>'
@@ -37,6 +37,12 @@ FOOTER = f'''<footer><div class="wrap"><div class="g">
 <div><h3>Company</h3><ul><li><a href="services.html">Services and prices</a></li><li><a href="about.html">About</a></li><li><a href="updates.html">Law updates</a></li><li><a href="questions.html">Questions and answers</a></li><li><a href="readiness-checklist.html">2029 readiness checklist</a></li><li><a href="methodology.html">How the calculators work</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
 </div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading · Screening estimates, not legal advice</span><span class="metar" id="metar"></span></div></div></footer>'''
 
+# Link preview image by sector: marine pages get the yacht map, aviation pages the flight map, the rest the general card.
+MARINE = {'marine.html'} | {h for s, h, *_ in G if s == 'Marine'} | {f'{a[0]}.html' for a in ANSWERS if a[1] == 'Marine'}
+AVIATION = {'aviation.html'} | {h for s, h, *_ in G if s == 'Aviation'} | {f'{a[0]}.html' for a in ANSWERS if a[1] == 'Aviation'}
+def og_image(f):
+    return 'og-marine.png' if f in MARINE else 'og-aviation.png' if f in AVIATION else 'og.png'
+
 def page(p):
     url = BASE + ('' if p['file'] == 'index.html' else p['file'])
     graph = [ORG] + json.loads(html.unescape(json.dumps(p.get('ld', []))))
@@ -65,7 +71,7 @@ def page(p):
 <meta property="og:title" content="{html.escape(html.unescape(p.get('og', p['title'])))}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}assets/og.png?v=2">
+<meta property="og:image" content="{BASE}assets/{og_image(p['file'])}?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
