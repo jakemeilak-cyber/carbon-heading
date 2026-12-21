@@ -2,6 +2,7 @@
 """Builds the Carbon Heading static site into ../site"""
 import json, os, html, datetime
 from pages import PAGES, BASE, UPDATED, G, ANSWERS
+import i18n
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'site')
 LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 0H35L48 13V38A10 10 0 0 1 38 48H10A10 10 0 0 1 0 38V10A10 10 0 0 1 10 0Z" fill="currentColor"/>'
@@ -19,6 +20,32 @@ def nav(active):
     return (f'<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap">'
             f'<a class="logo" href="index.html" aria-label="Carbon Heading home">{LOGO}Carbon Heading</a>{links}<a class="btn go" href="contact.html?service=check">Free threshold check</a></div></header>')
 
+def nav_i18n(p):
+    L, t, pre = p['lang'], i18n.T[p['lang']], '../'
+    S = i18n.SLUG
+    en = next((g['en'] for g in i18n.ALTS if g.get(L) == p['file']), 'index.html')
+    links = (f'<a class="l" href="{pre}{S["threshold"][L]}">{t["nav_threshold"]}</a><a class="l" href="{pre}{S["yachts"][L]}">{t["nav_yachts"]}</a>'
+             f'<a class="l opt" href="{pre}{en}" hreflang="en" lang="en">{t["english"]}</a>')
+    return (f'<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap">'
+            f'<a class="logo" href="{pre}{S["home"][L]}" aria-label="Carbon Heading">{LOGO}Carbon Heading</a>{links}<a class="btn go" href="{pre}contact.html?service=check">{t["cta"]}</a></div></header>')
+
+def footer_i18n(p):
+    L, t, pre, S = p['lang'], i18n.T[p['lang']], '../', i18n.SLUG
+    langs = ''.join(f'<li><a href="{pre}{S["home"][k]}" hreflang="{k}" lang="{k}"{" aria-current=\"page\"" if k == L else ""}>{n}</a></li>' for k, n in i18n.NAMES.items())
+    return f'''<footer><div class="wrap"><div class="g">
+<div><a class="logo" href="{pre}{S["home"][L]}">{LOGO}Carbon Heading</a><p>{t["foot_blurb"]}</p></div>
+<div><h3>{t["foot_guides"]}</h3><ul><li><a href="{pre}{S["threshold"][L]}">{t["nav_threshold"]}</a></li><li><a href="{pre}{S["yachts"][L]}">{t["nav_yachts"]}</a></li></ul></div>
+<div><h3>{t["foot_site"]}</h3><ul><li><a href="{pre}aviation.html">{t["foot_calc_air"]}</a></li><li><a href="{pre}marine.html">{t["foot_calc_sea"]}</a></li><li><a href="{pre}services.html">{t["foot_services"]}</a></li><li><a href="{pre}contact.html">{t["foot_contact"]}</a></li><li><a href="{pre}privacy.html">{t["foot_privacy"]}</a></li></ul></div>
+<div><h3>{t["lang_h"]}</h3><ul>{langs}</ul></div>
+</div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading · {t["foot_legal"]}</span><span class="metar" id="metar"></span></div></div></footer>'''
+
+def alternates(file):
+    for g in i18n.ALTS:
+        if file in g.values():
+            tags = ''.join(f'<link rel="alternate" hreflang="{k}" href="{BASE}{"" if f == "index.html" else f}">' for k, f in g.items())
+            return tags + f'<link rel="alternate" hreflang="x-default" href="{BASE}{"" if g["en"] == "index.html" else g["en"]}">'
+    return ''
+
 def mbar(file):
     if file == 'contact.html': return ''
     check = 'aviation.html#check' if file not in ('marine.html',) else 'marine.html#check'
@@ -35,16 +62,17 @@ FOOTER = f'''<footer><div class="wrap"><div class="g">
 <div><h3>Aviation</h3><ul><li><a href="aviation.html">Aviation threshold check</a></li><li><a href="eu-ets-1000-tonne-threshold.html">The 1,000 t threshold</a></li><li><a href="eu-ets-business-aviation-compliance.html">What compliance involves</a></li><li><a href="leon-eu-ets-export.html">Exporting from Leon</a></li></ul></div>
 <div><h3>Marine <span title="The Plimsoll mark: the sea's original line you must not cross." >{PLIMSOLL}</span></h3><ul><li><a href="marine.html">Marine ETS check</a></li><li><a href="eu-ets-superyachts.html">EU ETS for yachts</a></li><li><a href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="services.html">Services and prices</a></li><li><a href="about.html">About</a></li><li><a href="updates.html">Law updates</a></li><li><a href="questions.html">Questions and answers</a></li><li><a href="readiness-checklist.html">2029 readiness checklist</a></li><li><a href="methodology.html">How the calculators work</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
-</div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading · Screening estimates, not legal advice</span><span class="metar" id="metar"></span></div></div></footer>'''
+</div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading · Screening estimates, not legal advice · <a href="it/index.html" hreflang="it" lang="it">Italiano</a> · <a href="fr/index.html" hreflang="fr" lang="fr">Français</a> · <a href="de/index.html" hreflang="de" lang="de">Deutsch</a></span><span class="metar" id="metar"></span></div></div></footer>'''
 
 # Link preview image by sector: marine pages get the yacht map, aviation pages the flight map, the rest the general card.
-MARINE = {'marine.html'} | {h for s, h, *_ in G if s == 'Marine'} | {f'{a[0]}.html' for a in ANSWERS if a[1] == 'Marine'}
-AVIATION = {'aviation.html'} | {h for s, h, *_ in G if s == 'Aviation'} | {f'{a[0]}.html' for a in ANSWERS if a[1] == 'Aviation'}
+MARINE = {i18n.SLUG['yachts'][k] for k in i18n.LANGS} | {'marine.html'} | {h for s, h, *_ in G if s == 'Marine'} | {f'{a[0]}.html' for a in ANSWERS if a[1] == 'Marine'}
+AVIATION = {i18n.SLUG['threshold'][k] for k in i18n.LANGS} | {'aviation.html'} | {h for s, h, *_ in G if s == 'Aviation'} | {f'{a[0]}.html' for a in ANSWERS if a[1] == 'Aviation'}
 def og_image(f):
     return 'og-marine.png' if f in MARINE else 'og-aviation.png' if f in AVIATION else 'og.png'
 
 def page(p):
     url = BASE + ('' if p['file'] == 'index.html' else p['file'])
+    L = p.get('lang', 'en'); pre = '../' if '/' in p['file'] else ''
     graph = [ORG] + json.loads(html.unescape(json.dumps(p.get('ld', []))))
     if p.get('crumbs'):
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -56,7 +84,7 @@ def page(p):
     scripts = ''.join(f'<script src="assets/{s}" defer></script>' for s in p.get('scripts', []))
     t = html.escape(html.unescape(p['title'])); d = html.escape(html.unescape(p['desc']))
     return f'''<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="{L if L != 'en' else 'en-GB'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,30 +101,32 @@ def page(p):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}assets/{og_image(p['file'])}?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_GB">
+<meta property="og:locale" content="{i18n.T[L]["locale"] if L != 'en' else 'en_GB'}">
+{alternates(p['file'])}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/logo.png">
-<link rel="preload" href="assets/fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js"></script>
+<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{pre}assets/logo.png">
+<link rel="preload" href="{pre}assets/fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{pre}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{pre}assets/site.css">
+<script src="{pre}assets/site.js"></script>
 {scripts}
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-{nav(p['file'])}
+{nav_i18n(p) if L != 'en' else nav(p['file'])}
 <main id="main">
 {p['body']}
 </main>
-{FOOTER}
-{mbar(p['file'])}
+{footer_i18n(p) if L != 'en' else FOOTER}
+{'' if L != 'en' else mbar(p['file'])}
 </body>
 </html>
 '''
 
 def main():
     for p in PAGES:
+        os.makedirs(os.path.dirname(os.path.join(ROOT, p['file'])), exist_ok=True)
         with open(os.path.join(ROOT, p['file']), 'w') as f:
             f.write(page(p))
     urls = [p for p in PAGES if not p.get('noindex')]
