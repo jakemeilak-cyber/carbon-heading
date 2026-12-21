@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Builds the Carbon Heading static site into ../site"""
 import json, os, html, datetime
@@ -128,11 +129,25 @@ def page(p):
 </html>
 '''
 
+import hashlib
+_H = {}
+def _ver(name):
+    if name not in _H:
+        fp = os.path.join(ROOT, 'assets', name)
+        _H[name] = hashlib.sha1(open(fp, 'rb').read()).hexdigest()[:8] if os.path.exists(fp) else None
+    return _H[name]
+def bust(html):
+    # Adds ?v=<content hash> to our CSS and JS so browsers never mix a new page with an old stylesheet
+    def r(m):
+        v = _ver(m.group(2))
+        return m.group(0) if not v else f'{m.group(1)}{m.group(2)}?v={v}"'
+    return re.sub(r'((?:src|href)="[^"]*assets/)([\w.-]+\.(?:css|js))"', r, html)
+
 def main():
     for p in PAGES:
         os.makedirs(os.path.dirname(os.path.join(ROOT, p['file'])), exist_ok=True)
         with open(os.path.join(ROOT, p['file']), 'w') as f:
-            f.write(page(p))
+            f.write(bust(page(p)))
     urls = [p for p in PAGES if not p.get('noindex')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{BASE}{"" if p["file"] == "index.html" else p["file"]}</loc><lastmod>{UPDATED}</lastmod><priority>{p.get("prio","0.7")}</priority></url>\n' for p in urls) + '</urlset>\n'
