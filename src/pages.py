@@ -35,9 +35,9 @@ def quick(mode='air', today=True):
 <p class="egg" aria-live="polite"></p>
 </div>"""
 
-def emailres(dark=False):
+def emailres(dark=False, inres=False):
     """'Email me this result' form. The server writes the email from the numbers the calculator passes, never from page text."""
-    return f"""<form class="emailres{' dark' if dark else ''}" novalidate><p class="erh">Email me this result</p>
+    return f"""<form class="emailres{' dark' if dark else ''}{' inres' if inres else ''}" novalidate><p class="erh">Email me this result</p>
 <div class="erow"><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Your email address" required><button type="submit">Send</button></div>
 <label class="chk"><input type="checkbox" name="alerts"><span>Also email me when the rules change</span></label>
 <label class="chk"><input type="checkbox" name="follow"><span>Carbon Heading may follow up about this result</span></label>
@@ -239,6 +239,7 @@ AV_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
       <div class="v" id="vprop"><span>Proposed 1,000 t threshold</span><b>–</b></div>
     </div>
     <div class="small" id="sampleflag" hidden>Example data for a fictional operator with three aircraft.</div>
+    ''' + emailres(True) + '''
   </div>
   <div class="strips">
     <div class="strip"><div><h3>Against the thresholds</h3><div class="small">t CO2 a year, log scale</div></div><div class="scale" id="scale"></div></div>
@@ -250,7 +251,6 @@ AV_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
   </div>
 </div>
 <div class="cta"><p id="ctatext"></p><a class="btn" id="ctabtn" href="contact.html?topic=aviation&amp;service=check">Talk to us about 2029</a></div>
-''' + emailres() + '''
 </div>
 <div class="two">
   <div class="panel"><h3>Your result in words</h3><div class="note" id="note"></div>
@@ -354,6 +354,7 @@ MA_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
       <div class="v" id="q_comm"><span>Commission · 400 GT+, from 2031</span><b>–</b></div>
       <div class="v" id="q_parl"><span>Parliament committee · yachts over 24 m, from 2029</span><b>–</b></div>
     </div>
+    ''' + emailres(True) + '''
   </div>
   <div class="strips">
     <div class="strip"><div><h3>Reported under MRV</h3><div class="small">all voyages touching an EU/EEA port</div></div><div><div class="val" id="q_mrv">–</div><div class="small">The reporting base. Allowances apply to the share above.</div></div></div>
@@ -363,7 +364,6 @@ MA_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
   </div>
 </div>
 <div class="cta"><p id="q_cta"></p><a class="btn" id="q_ctabtn" href="contact.html?topic=marine&amp;service=check">Talk to us</a></div>
-''' + emailres() + '''
 </div>
 
 <div id="pane-log" role="tabpanel" aria-labelledby="tab-log" hidden>
@@ -391,7 +391,7 @@ MA_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
 <div class="scroll" style="padding:0 20px 8px"><table class="stack" id="l_ships"><thead><tr><th>Vessel</th><th>Type</th><th class="n">GT</th><th class="n">Length m</th><th class="n">Voyages</th><th class="n">t CO2e in scope</th><th>Today</th><th>Commission</th><th>Parliament</th></tr></thead><tbody></tbody></table></div>
 <div id="l_rateswrap" style="padding:0 20px 16px" hidden><h3 style="font-size:16px;margin:16px 0 4px">Fuel per sea hour</h3><p class="small" style="margin-top:0">Some voyages have hours but no fuel. Enter each vessel&#39;s average tonnes per sea hour.</p><table id="l_rates"><thead><tr><th>Vessel</th><th class="n">t per hour</th></tr></thead><tbody></tbody></table></div>
 <div class="cta"><p id="l_cta"></p><a class="btn" id="l_ctabtn" href="contact.html?topic=marine&amp;service=check">Talk to us</a></div>
-''' + emailres() + '''
+''' + emailres(inres=True) + '''
 <div style="padding:0 20px">
 <details><summary>Every voyage and how it was counted</summary>
   <div class="scroll"><table id="l_voyages" class="tbl-small"><thead><tr><th>Date</th><th>Vessel</th><th>From</th><th>To</th><th>Scope</th><th>Fuel</th><th class="n">Sea t</th><th class="n">Berth t</th><th class="n">t CO2e in scope</th><th>Note</th></tr></thead><tbody></tbody></table></div>

@@ -594,3 +594,14 @@ table.compare tr.tot th,table.compare tr.tot td{font-weight:600;border-top:1px s
 .principles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 12px}
 @media (max-width:800px){.i18n-duo,.principles.two{grid-template-columns:1fr;gap:28px}}
+/* email-result form inside result cards, and consistent checkboxes */
+.emailres.inres{margin:0;padding:24px 52px 30px;max-width:none;border-top:1px solid var(--line)}
+.emailres.inres>*{max-width:620px}
+@media (max-width:700px){.emailres.inres{padding:20px}}
+.emailres .chk,.alerts .chk{align-items:flex-start;line-height:1.45}
+.emailres .chk input,.alerts .chk input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:1.5px 0 0;flex:none;border:1.5px solid #9AA3AF;border-radius:4px;background:var(--card) center/12px no-repeat;cursor:pointer}
+.emailres .chk input:checked,.alerts .chk input:checked{background-color:var(--ink);border-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.emailres .chk input:focus-visible,.alerts .chk input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.emailres.dark .chk input{border-color:var(--dksub);background-color:transparent}
+.emailres.dark .chk input:checked{background-color:#fff;border-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23021932' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.emailres.dark .chk input:focus-visible{outline-color:#fff}

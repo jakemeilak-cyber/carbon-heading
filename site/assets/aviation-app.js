@@ -44,7 +44,7 @@ function render() {
   $('corsia').textContent = t.corsia ? 'Applies' : 'Does not apply';
   $('corsiasub').textContent = `${fmt(y.intlAnnual)} t on international flights.`;
   const cta = !t.currentExempt
-    ? [t.simplified28a4 ? 'Covered today and under 25,000 t: you may not need a paid verifier. A simplified reporting review checks, and we can take the yearly report off your desk.' : 'Covered today? We can review your monitoring plan, or prepare the annual report for you each year.', 'simplify,reporting', 'Review my reporting']
+    ? [t.simplified28a4 ? 'Covered today and under 25,000 t: you may not need a paid verifier. A simplified reporting review checks that, and we can check your annual report before it goes in.' : 'Covered today? We can review your monitoring plan and check your annual report before it goes in.', 'simplify,reporting', 'Review my reporting']
     : !t.proposedExempt ? ['Exempt today, but covered under the proposal. A readiness pack gets your monitoring plan, registry account and reporting in place before the first monitoring year.', 'check,readiness', 'Get a fixed quote']
     : ['Exempt both today and under the proposal. Growth or a new aircraft can change that: a free yearly re-check keeps you ahead.', 'check', 'Book my free re-check'];
   $('ctatext').textContent = cta[0];
