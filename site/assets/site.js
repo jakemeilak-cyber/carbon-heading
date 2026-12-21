@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   document.addEventListener('submit', async e => {
     const f = e.target;
-    if (!f.matches('form.emailres, form.alerts')) return;
+    if (!f.matches('form.emailres, form.alerts, form.checklist')) return;
     e.preventDefault();
     const st = f.querySelector('.erst'), btn = f.querySelector('button[type=submit]'), email = f.email.value.trim();
     if (!okEmail(email)) { st.textContent = 'Please check your email address.'; f.email.focus(); return; }
@@ -121,6 +121,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!window.CH.result) { st.textContent = 'Run the check first, then send the result.'; return; }
       url = '/api/result';
       body = { email, alerts: f.alerts.checked, follow: f.follow.checked, r: window.CH.result, botcheck: f.ch_botcheck.value };
+    } else if (f.matches('.checklist')) {
+      url = '/api/checklist';
+      body = { email, sector: f.sector.value, alerts: f.alerts.checked, botcheck: f.ch_botcheck.value };
     } else {
       if (!f.consent.checked) { st.textContent = 'Please tick the box so we can email you.'; return; }
       url = '/api/subscribe';
@@ -130,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ok = await post(url, body);
     btn.disabled = false;
     if (ok) {
-      st.textContent = f.matches('.emailres') ? 'Sent. Check your inbox in a minute.' : 'You are on the list. We have sent you a confirmation.';
+      st.textContent = f.matches('.emailres') ? 'Sent. Check your inbox in a minute.' : f.matches('.checklist') ? 'Sent. The checklist is on its way to your inbox.' : 'You are on the list. We have sent you a confirmation.';
       f.email.value = '';
     } else {
       st.innerHTML = 'That did not go through. Please try again, or email <a href="mailto:hello@carbonheading.com">hello@carbonheading.com</a>.';

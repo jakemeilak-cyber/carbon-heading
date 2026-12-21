@@ -15,7 +15,7 @@ GRAT = '<svg class="hero-art" viewBox="0 0 1400 700" preserveAspectRatio="xMidYM
 
 PROOF = f'<div class="proof"><span>{TICK}Free and instant</span><span>{TICK}Your data never leaves your browser</span><span>{TICK}Fixed fees, no obligation</span></div>'
 
-def quick(mode='air', today=True):
+def quick(mode='air', today=True, lead=True):
     return f"""<div class="inst{'' if today else ' no-today'}" id="quick" data-mode="{mode}">
 <h2>Quick check</h2><p class="sub"></p>
 <div class="seg2" role="group" aria-label="Sector"><button type="button" data-m="air" aria-pressed="true">Aircraft</button><button type="button" data-m="sea" aria-pressed="false">Yacht or ship</button></div>
@@ -31,7 +31,7 @@ def quick(mode='air', today=True):
 <dl class="stand" aria-live="polite"><div><dt class="r1">Today</dt><dd class="s1"></dd></div><div><dt class="r2">From 2029, as proposed</dt><dd class="s2"></dd></div></dl>
 <p class="fine"></p>
 <a class="btn go full" href="aviation.html#check">Check with your flight log</a>
-{emailres(True)}
+{emailres(True) if lead else ''}
 <p class="egg" aria-live="polite"></p>
 </div>"""
 
@@ -53,9 +53,21 @@ def alerts(sector='both', compact=False):
 <p class="erst" role="status"></p></form>"""
     if compact:
         return f'<div class="panel alertsbox"><h3>Get an email when the rules change</h3><p>A vote, a deal or a new deadline. Nothing else.</p>{form}</div>'
-    return f"""<section id="alerts" class="alertsband"><div class="wrap duo">
-<div><h2>Get an email when the rules change</h2><p class="muted" style="margin-top:14px">Parliament votes early in 2027 and EU ministers are still negotiating. We email you when something changes for your sector: a vote, a deal or a new deadline. Nothing else.</p></div>
-<div>{form}</div></div></section>
+    return checklist_offer(sector)
+
+def checklist_form(sector='both'):
+    opts = ''.join(f'<option value="{v}"{" selected" if v == sector else ""}>{t}</option>' for v, t in (('aviation', 'Aviation'), ('marine', 'Marine'), ('both', 'Both')))
+    return f"""<form class="checklist" novalidate>
+<div class="arow"><input type="email" name="email" autocomplete="email" placeholder="you@company.com" aria-label="Your email address" required><select name="sector" aria-label="Sector">{opts}</select><button type="submit">Email me the checklist</button></div>
+<label class="chk"><input type="checkbox" name="alerts"><span>Also email me when the EU ETS rules change for my sector. Unsubscribe any time.</span></label>
+<input class="hpf" name="ch_botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" data-lpignore="true" data-1p-ignore>
+<p class="erst" role="status"></p></form>"""
+
+def checklist_offer(sector='both'):
+    return f"""<section id="alerts" class="alertsband"><div class="wrap offer">
+<img class="thumb" src="assets/checklist-thumb.png" width="440" height="622" alt="First page of the EU ETS 2029 readiness checklist" loading="lazy">
+<div><p class="kicker" style="margin:0 0 10px">Free PDF, two pages</p><h2>The EU ETS 2029 readiness checklist</h2><p class="muted" style="margin:14px 0 22px">Twelve steps from your first threshold check to your first surrender of allowances, with when to do each one, the yearly deadlines and how to budget for allowances. We email it to you.</p>
+{checklist_form(sector)}</div></div></section>
 """
 
 def why_now(sector='air'):
@@ -164,7 +176,7 @@ add(file='index.html', prio='1.0',
 <section id="services"><div class="wrap">
 <div class="split"><h2>Set up once. Run it yourselves.</h2><p>Fixed fees, delivered remotely. Your company signs and submits every plan and report: we prepare, check and train.</p></div>
 <div class="fares">
-<div class="fare"><span class="tag">Start here</span><h3>Threshold check</h3><div class="price">Free</div><ul><li>Your full year run through the check and confirmed by us</li><li>A one-page note for your accountable manager or owner</li><li>A yearly re-check and alerts as the law changes</li></ul><div class="meta">Remote, within two working days</div><a class="btn" href="contact.html?service=check">Book your free check</a></div>
+<div class="fare"><span class="tag">Start here</span><h3>Threshold check</h3><div class="price">Free</div><ul><li>Your full year run through the check and confirmed by us</li><li>A one-page note for your accountable manager or owner (<a href="downloads/sample-threshold-note.pdf">see a sample</a>)</li><li>A yearly re-check and alerts as the law changes</li></ul><div class="meta">Remote, within two working days</div><a class="btn" href="contact.html?service=check">Book your free check</a></div>
 <div class="fare pick"><span class="tag">Most operators start here once in scope</span><h3>Readiness pack</h3><div class="price">€2,500 <small>from, one-off</small></div><ul><li>Monitoring plan using the simplest route you qualify for</li><li>Help opening your Union Registry account</li><li>Emissions procedure, data checks and half-day training</li><li>Yearly allowance budget</li></ul><div class="meta">Remote, fixed fee</div><a class="btn go" href="contact.html?service=readiness">Ask for a quote</a></div>
 <div class="fare"><span class="tag">Every year</span><h3>Ongoing support</h3><div class="price">€150 <small>a month, from</small></div><ul><li>Reminders before every deadline</li><li>Help with the annual report and verification</li><li>Plan updates when your fleet changes</li><li>Notes on rule changes that affect you</li></ul><div class="meta">Monthly, cancel any time</div><a class="btn line" href="contact.html?service=support">Ask about support</a></div>
 </div>
@@ -608,7 +620,7 @@ add(file='about.html', prio='0.5', title='About Carbon Heading | EU ETS advisers
 SERVICES = [
   # id, stage, name, price, price note, who it is for, includes, format
   ('check', 'find', 'Threshold check', 'Free', '', 'Any operator who is not sure whether the EU ETS applies now or from 2029.',
-   ['A year of flights or voyages run through the check and confirmed by us', 'A one-page note for your accountable manager or owner', 'A yearly re-check and alerts as the law changes'], 'Remote, within two working days'),
+   ['A year of flights or voyages run through the check and confirmed by us', 'A one-page note for your accountable manager or owner (<a href="downloads/sample-threshold-note.pdf">see a sample</a>)', 'A yearly re-check and alerts as the law changes'], 'Remote, within two working days'),
   ('readiness', 'ready', 'Readiness pack', '€2,500', 'from, one-off', 'Aircraft operators coming into scope under the 1,000 t threshold.',
    ['Monitoring plan using the simplest route you qualify for', 'Help opening your Union Registry account', 'Emissions procedure and data checks', 'Half-day team training', 'Yearly allowance budget'], 'Remote, fixed fee'),
   ('marine', 'ready', 'Marine readiness', 'Quoted', 'per fleet', 'Yacht and ship owners and managers coming into the EU ETS or MRV.',
@@ -693,7 +705,7 @@ add(file='contact.html', prio='0.6', title='Contact Carbon Heading | EU ETS thre
     body='''<section style="padding-top:64px"><div class="wrap contact">
 <div><p class="kicker">Free threshold check</p><h1 style="font-size:clamp(40px,5vw,64px)">Tell us about your operation</h1>
 <p class="lede" style="margin-top:20px">We reply within two working days. The check is free, there is no obligation, and any quote is fixed and in writing.</p>
-<ol class="next"><li>You send a few details, or your check result.</li><li>We ask for a year of flights or voyages and confirm where you stand.</li><li>You get a one-page note, and a fixed quote if you are coming into scope.</li></ol>
+<ol class="next"><li>You send a few details, or your check result.</li><li>We ask for a year of flights or voyages and confirm where you stand.</li><li>You get a one-page note, and a fixed quote if you are coming into scope (<a href="downloads/sample-threshold-note.pdf">see a sample</a>).</li></ol>
 <div class="assure"><p><b>You stay in control.</b> Your company signs and submits everything and keeps its own registry credentials.</p><p><b>Independent.</b> No link to verifiers, ops platforms or allowance brokers.</p></div>
 <p class="small after" style="margin-top:22px">Prefer email? <a href="mailto:''' + EMAIL + '''">''' + EMAIL + '''</a>. Not sure what you need? <a href="services.html#chooser">Answer three questions</a>.</p></div>
 <div><form class="cf panel" id="cform" novalidate>
@@ -727,7 +739,7 @@ add(file='privacy.html', prio='0.3', title='Privacy notice and disclaimer | Carb
     body=f'''<div class="wrap"><div class="article"><article class="prose"><h1>Privacy notice and disclaimer</h1><p class="meta">Updated {UPDATED_TEXT}</p>
 <h2>Your flight and voyage data</h2><p>The aviation and marine checks run entirely in your browser. Your logs are not uploaded, stored or sent to Carbon Heading or anyone else, and are gone when you close the page. We count how often each calculator is used, with a rough result band such as &ldquo;1,000 to 2,500 t&rdquo; and whether the 2029 proposal would cover it. That count carries no figures from your log, no aircraft or vessel details and nothing that identifies you. If you use the contact form after running a check, your browser remembers a one-line summary of the result for that tab only, so you can choose to include it in your message.</p>
 <h2>Result emails and rule-change alerts</h2><p>If you ask us to email you a check result, we send it to the address you give, with only the totals and positions, never your log. If you sign up for alerts, we keep your email address with our email provider, Resend, and use it only to tell you when the rules change. Every alert explains how to stop them, and you can unsubscribe at any time.</p>
-<h2>If you contact us</h2><p>We receive only what you send: your name, company, contact details, message and, if you choose, your check&#39;s totals. We use them only to reply and to discuss our services, keep them no longer than 24 months without further contact, and never sell or share them. Messages sent through the contact form are delivered to us by Resend, an email service. A copy of each enquiry, result request and sign-up is kept in our private database with Upstash, a data storage provider, so we can follow up. You can ask to see, correct or delete them at <a href="mailto:{EMAIL}">{EMAIL}</a>. Carbon Heading is based in Malta.</p>
+<h2>If you contact us</h2><p>We receive only what you send: your name, company, contact details, message and, if you choose, your check&#39;s totals. We use them only to reply and to discuss our services, keep them no longer than 24 months without further contact, and never sell or share them. Messages sent through the contact form are delivered to us by Resend, an email service. A copy of each enquiry, result request and sign-up is kept in our private database with Upstash, a data storage provider, so we can follow up. You can ask to see, correct or delete them at <a href="mailto:{EMAIL}">{EMAIL}</a>. Carbon Heading is a trading name of Innovaxin International Ltd, a company registered in Malta, which is the controller of your personal data.</p>
 <h2>Cookies and visitor statistics</h2><p>This site sets no cookies for visitors and loads nothing from other websites. The only cookie is a sign-in cookie for our own private dashboard. Fonts are served from this site. We count page visits with Vercel Web Analytics, our hosting provider&#39;s built-in statistics. It uses no cookies, does not identify you and does not follow you to other sites. We also keep our own daily totals of page visits and the website that sent each visit, such as a search engine, without IP addresses, cookies or any ID. We see totals only, such as which pages are read most.</p>
 <h2>Disclaimer</h2><p>The checks give screening estimates from block times, fuel figures and average factors. They are not verified emissions figures and not legal advice. Official reporting uses an approved monitoring plan or EUROCONTROL&#39;s Small Emitters Tool. The 1,000 t aviation threshold and the maritime extensions are proposals and may change before they become law.</p>
 </article><aside class="aside"></aside></div></div>''')
@@ -785,7 +797,7 @@ add(file='readiness-checklist.html', prio='0.6',
     desc='A printable 12-step checklist for aircraft operators and ship owners coming into the EU ETS: from the first threshold check to the first surrender of allowances.',
     crumbs=[('Home', 'index.html'), ('Readiness checklist', 'readiness-checklist.html')],
     ld=[{"@type": "HowTo", "name": "Get ready for the EU ETS", "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d} for i, (t, d) in enumerate(CHECK)]}],
-    body=f"""<div class="hero"><div class="wrap"><p class="kicker">Readiness checklist</p><h1>Twelve steps to your first EU ETS year</h1><p class="lede">In the order they need doing. Tick them off here, or print the page for your next management meeting.</p><div class="row noprint"><button type="button" class="btn go" onclick="window.print()">Print or save as PDF</button><a class="btn line" href="contact.html">Get help with any step</a></div></div></div>
+    body=f"""<div class="hero"><div class="wrap"><p class="kicker">Readiness checklist</p><h1>Twelve steps to your first EU ETS year</h1><p class="lede">In the order they need doing. Tick them off here, or print the page for your next management meeting.</p><div class="noprint" style="max-width:640px;margin-top:26px"><p style="margin:0 0 10px;font-weight:600">Get the designed two-page PDF, with timings, deadlines and an allowance budget, by email:</p>{checklist_form()}<p class="small" style="margin-top:10px"><button type="button" class="linkish" onclick="window.print()">Or print this page</button> · <a href="contact.html">Get help with any step</a></p></div></div></div>
 <section><div class="wrap" style="max-width:860px"><ol class="check">{''.join(f'<li><input type="checkbox" aria-label="{t}"><div><b>{i + 1}. {t}</b><span>{d}</span></div></li>' for i, (t, d) in enumerate(CHECK))}</ol>
 <p class="small" style="margin-top:24px">Your ticks stay on this page only. Carbon Heading, carbonheading.com. General information, not legal advice. Updated {UPDATED_TEXT}.</p></div></section>""" + BAND)
 
@@ -883,7 +895,7 @@ add(file='services.html', prio='0.9',
 <section id="how"><div class="wrap"><div class="split"><h2>How an engagement runs</h2><p>What happens after your first message. Nothing is billed until you accept a fixed quote.</p></div>
 <div class="route">
 <div class="wp"><div class="when">Day 1</div><h3>Free check</h3><p>Send a year of flights or voyages, or just your check result.</p></div>
-<div class="wp"><div class="when">Within two working days</div><h3>Result and fixed quote</h3><p>A one-page note on where you stand, and a written quote if you need us.</p></div>
+<div class="wp"><div class="when">Within two working days</div><h3>Result and fixed quote</h3><p>A one-page note on where you stand, and a written quote if you need us (<a href="downloads/sample-threshold-note.pdf">see a sample</a>).</p></div>
 <div class="wp"><div class="when">Kick-off</div><h3>Set-up</h3><p>Plan, registry account, data process and training, built around your own platform.</p></div>
 <div class="wp"><div class="when">Every year</div><h3>Run it</h3><p>Yourselves, with support, or with your report checked before it goes in.</p></div>
 </div></div></section>
@@ -963,6 +975,8 @@ add(file='terms.html', prio='0.2', title='Terms of use and disclaimer | Carbon H
     body=f"""<div class="wrap"><article class="prose" style="padding:64px 0 96px">
 <h1>Terms of use and disclaimer</h1>
 <p class="meta">Updated {UPDATED_TEXT}.</p>
+<h2>Who we are</h2>
+<p>Carbon Heading is a trading name of Innovaxin International Ltd, a company registered in Malta. &ldquo;We&rdquo; and &ldquo;us&rdquo; on this site mean Innovaxin International Ltd.</p>
 <h2>Information, not advice</h2>
 <p>The guides, calculators and updates on this site are general information about the EU Emissions Trading System and related schemes. They are not legal, tax or financial advice, and they do not replace advice on your own situation. The rules described here are partly proposals that may change before they become law.</p>
 <h2>Calculator results</h2>
@@ -1507,3 +1521,34 @@ add(file='questions.html', prio='0.7', title='EU ETS questions and answers for a
     body=f'''<div class="hero"><div class="wrap"><p class="kicker">Questions</p><h1>EU ETS questions, answered</h1><p class="lede">Short answers with sources, for accountable managers, owners and captains. Updated {UPDATED_TEXT}.</p></div></div>
 <section><div class="wrap qhub">{''.join(f'<div class="qgroup"><h2>{g}</h2><ul>' + ''.join(f'<li><a href="{QFILE(s)}">{q}</a></li>' for s, gg, q, *_ in ANSWERS if gg == g) + '</ul></div>' for g in _groups)}
 <p class="muted">Not here? <a href="contact.html">Ask us</a>, and we will answer it on this page.</p></div></section>''' + BAND)
+
+
+# ---------------------------------------------------------------- embeddable calculator and partner resources
+add(file='embed.html', bare=True, noindex=True, title='EU ETS quick check | Carbon Heading',
+    desc='Free EU ETS threshold check for aircraft operators and yacht or ship owners, by Carbon Heading.',
+    scripts=['aviation-calc.js', 'marine-calc.js', 'quick.js'],
+    body=f"""<div class="embedwrap">{quick(today=True, lead=False)}
+<p class="poweredby">Free EU ETS check by <a href="https://carbonheading.com/?utm_source=embed" target="_blank" rel="noopener">Carbon Heading</a>. Runs in your browser; nothing is uploaded.</p></div>""")
+
+EMBED_CODE = '&lt;iframe src="https://carbonheading.com/embed" title="EU ETS quick check by Carbon Heading" width="100%" height="900" style="border:0;max-width:560px" loading="lazy"&gt;&lt;/iframe&gt;\n&lt;p style="font-size:13px"&gt;EU ETS threshold check by &lt;a href="https://carbonheading.com"&gt;Carbon Heading&lt;/a&gt;&lt;/p&gt;'
+add(file='partners.html', prio='0.5', title='For ops platforms, consultants and publishers: embed the EU ETS check | Carbon Heading',
+    desc='Embed our free EU ETS quick check on your site, link to our ops platform export guides, or refer operators to us. Free, no tracking, no sign-up.',
+    crumbs=[('Home', 'index.html'), ('Partners', 'partners.html')],
+    body=f"""<div class="hero"><div class="wrap"><p class="kicker">Partners and publishers</p><h1>Help your operators get ready for 2029</h1><p class="lede">For ops platforms, flight schools, consultants, management companies and aviation or maritime publications. Use our check and guides for free, with a link back.</p></div></div>
+<section><div class="wrap duo partners">
+<div><h2>Embed the quick check</h2><p class="muted" style="margin-top:12px">The same quick check as on our home page, for aircraft and for yachts or ships. Copy the code into any page. It runs in your visitor&#39;s browser: nothing they enter is uploaded, and it sets no cookies.</p>
+<pre class="code" id="embedcode">{EMBED_CODE}</pre>
+<p><button type="button" class="btn go" id="copyembed">Copy the code</button> <span class="small" id="copiedembed" role="status"></span></p>
+<ul class="small muted"><li>Keep the credit line below the frame.</li><li>Change the height if your column is narrow; 900 px fits most layouts.</li><li>Want it in your colours or with your logo? <a href="contact.html?service=check">Ask us</a>.</li></ul></div>
+<div><iframe src="embed.html" title="EU ETS quick check by Carbon Heading, preview" class="embedprev" loading="lazy"></iframe></div>
+</div></section>
+<section><div class="wrap"><h2>Guides you can link to</h2><p class="muted" style="margin:12px 0 24px;max-width:720px">Step-by-step guides your users can follow to get a year of flights out of their ops platform for the check. Free to link to, quote briefly or include in your help centre with a link back.</p>
+<div class="sectors">
+<a class="sector" href="leon-eu-ets-export.html"><span class="kicker" style="margin:0">Leon</span><h3>EU ETS data from Leon</h3><p>One saved report, run quarter by quarter.</p><span class="go">Open the guide</span></a>
+<a class="sector" href="fl3xx-foreflight-eu-ets-export.html"><span class="kicker" style="margin:0">FL3XX and ForeFlight</span><h3>Getting EU ETS data out of FL3XX and ForeFlight</h3><p>Post-flight fuel, reports and CSV exports.</p><span class="go">Open the guide</span></a>
+<a class="sector" href="flight-log-export.html"><span class="kicker" style="margin:0">Any platform</span><h3>Exporting from any ops platform</h3><p>Avianis, myairops, Jeppesen, EUROCONTROL data or a spreadsheet.</p><span class="go">Open the guide</span></a>
+<a class="sector" href="methodology.html"><span class="kicker" style="margin:0">Methodology</span><h3>How the calculators work</h3><p>Factors, rules and sources, for anyone checking our numbers.</p><span class="go">Open the page</span></a>
+</div></div></section>
+<section><div class="wrap duo"><div><h2>Refer an operator</h2><p class="muted" style="margin-top:12px">If an operator you work with is coming into the EU ETS and needs a monitoring plan, data set-up or training, introduce us. We are advisers only: the operator stays your client for everything else, and we never file or hold registry logins.</p></div>
+<div style="align-self:center"><a class="btn go" href="contact.html?service=check">Introduce an operator</a> <a class="btn line" href="mailto:{EMAIL}">Email us</a></div></div></section>
+<script>document.getElementById('copyembed').addEventListener('click',()=>window.CH.copy(document.getElementById('embedcode').textContent,'copiedembed'))</script>""" + BAND)

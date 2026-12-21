@@ -140,7 +140,7 @@ t('partial year is annualised and flagged', () => {
   assert.equal(y.observedPeriods, 1);
 });
 t('CSV parsing with semicolons, quotes and hh:mm', () => {
-  const rows = C.parseCSV('Date;Registration;Type;From;To;Block time;Fuel kg\n01/03/2026;9H-JMB;CL35;LMML;"LIRF";2:15;\n');
+  const rows = C.parseCSV('Date;Registration;Type;From;To;Block time;Fuel kg\n01/03/2026;9H-XAB;CL35;LMML;"LIRF";2:15;\n');
   assert.equal(rows.length, 1);
   assert.equal(rows[0].to, 'LIRF');
   const r = C.calculate(rows, {});

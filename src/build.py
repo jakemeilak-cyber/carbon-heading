@@ -11,7 +11,7 @@ LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 0H35L48 13V38A
 ORG = {"@type": "ProfessionalService", "@id": BASE + "#org", "name": "Carbon Heading", "url": BASE,
        "logo": BASE + "assets/logo.png", "email": "hello@carbonheading.com",
        "description": "EU ETS compliance advisers for aircraft operators and ship owners: threshold checks, monitoring plans and readiness for the 2029 changes.",
-       "areaServed": "Europe", "address": {"@type": "PostalAddress", "addressCountry": "MT"},
+       "legalName": "Innovaxin International Ltd", "areaServed": "Europe", "address": {"@type": "PostalAddress", "addressCountry": "MT"},
        "knowsAbout": ["EU Emissions Trading System", "EU ETS aviation", "EU ETS maritime", "MRV", "CORSIA", "FuelEU Maritime"]}
 
 def nav(active):
@@ -37,7 +37,7 @@ def footer_i18n(p):
 <div><h3>{t["foot_guides"]}</h3><ul><li><a href="{pre}{S["threshold"][L]}">{t["nav_threshold"]}</a></li><li><a href="{pre}{S["yachts"][L]}">{t["nav_yachts"]}</a></li></ul></div>
 <div><h3>{t["foot_site"]}</h3><ul><li><a href="{pre}aviation.html">{t["foot_calc_air"]}</a></li><li><a href="{pre}marine.html">{t["foot_calc_sea"]}</a></li><li><a href="{pre}services.html">{t["foot_services"]}</a></li><li><a href="{pre}contact.html">{t["foot_contact"]}</a></li><li><a href="{pre}privacy.html">{t["foot_privacy"]}</a></li></ul></div>
 <div><h3>{t["lang_h"]}</h3><ul>{langs}</ul></div>
-</div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading · {t["foot_legal"]}</span><span class="metar" id="metar"></span></div></div></footer>'''
+</div><div class="bottom"><span>© {datetime.date.today().year} Innovaxin International Ltd, trading as Carbon Heading · {t["foot_legal"]}</span><span class="metar" id="metar"></span></div></div></footer>'''
 
 def alternates(file):
     for g in i18n.ALTS:
@@ -61,8 +61,8 @@ FOOTER = f'''<footer><div class="wrap"><div class="g">
 <div><a class="logo" href="index.html">{LOGO}Carbon Heading</a><p>Independent EU ETS advisers for aircraft operators and ship owners. Based in Malta, working across Europe.</p><p>Our calculators run in your browser. Your logs are never uploaded or stored.</p></div>
 <div><h3>Aviation</h3><ul><li><a href="aviation.html">Aviation threshold check</a></li><li><a href="eu-ets-1000-tonne-threshold.html">The 1,000 t threshold</a></li><li><a href="eu-ets-business-aviation-compliance.html">What compliance involves</a></li><li><a href="leon-eu-ets-export.html">Exporting from Leon</a></li></ul></div>
 <div><h3>Marine <span title="The Plimsoll mark: the sea's original line you must not cross." >{PLIMSOLL}</span></h3><ul><li><a href="marine.html">Marine ETS check</a></li><li><a href="eu-ets-superyachts.html">EU ETS for yachts</a></li><li><a href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></li></ul></div>
-<div><h3>Company</h3><ul><li><a href="services.html">Services and prices</a></li><li><a href="about.html">About</a></li><li><a href="updates.html">Law updates</a></li><li><a href="questions.html">Questions and answers</a></li><li><a href="readiness-checklist.html">2029 readiness checklist</a></li><li><a href="methodology.html">How the calculators work</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
-</div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading · Screening estimates, not legal advice · <a href="it/index.html" hreflang="it" lang="it">Italiano</a> · <a href="fr/index.html" hreflang="fr" lang="fr">Français</a> · <a href="de/index.html" hreflang="de" lang="de">Deutsch</a></span><span class="metar" id="metar"></span></div></div></footer>'''
+<div><h3>Company</h3><ul><li><a href="services.html">Services and prices</a></li><li><a href="about.html">About</a></li><li><a href="updates.html">Law updates</a></li><li><a href="questions.html">Questions and answers</a></li><li><a href="partners.html">For partners</a></li><li><a href="readiness-checklist.html">2029 readiness checklist</a></li><li><a href="methodology.html">How the calculators work</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
+</div><div class="bottom"><span>© {datetime.date.today().year} Innovaxin International Ltd, trading as Carbon Heading · Screening estimates, not legal advice · <a href="it/index.html" hreflang="it" lang="it">Italiano</a> · <a href="fr/index.html" hreflang="fr" lang="fr">Français</a> · <a href="de/index.html" hreflang="de" lang="de">Deutsch</a></span><span class="metar" id="metar"></span></div></div></footer>'''
 
 # Link preview image by sector: marine pages get the yacht map, aviation pages the flight map, the rest the general card.
 MARINE = {i18n.SLUG['yachts'][k] for k in i18n.LANGS} | {'marine.html'} | {h for s, h, *_ in G if s == 'Marine'} | {f'{a[0]}.html' for a in ANSWERS if a[1] == 'Marine'}
@@ -112,14 +112,15 @@ def page(p):
 <script src="{pre}assets/site.js"></script>
 {scripts}
 <script type="application/ld+json">{ld}</script>
+{'<base target="_blank">' if p.get('bare') else ''}
 </head>
-<body>
-{nav_i18n(p) if L != 'en' else nav(p['file'])}
+<body{' class="bare"' if p.get('bare') else ''}>
+{'' if p.get('bare') else nav_i18n(p) if L != 'en' else nav(p['file'])}
 <main id="main">
 {p['body']}
 </main>
-{footer_i18n(p) if L != 'en' else FOOTER}
-{'' if L != 'en' else mbar(p['file'])}
+{'' if p.get('bare') else footer_i18n(p) if L != 'en' else FOOTER}
+{'' if L != 'en' or p.get('bare') else mbar(p['file'])}
 </body>
 </html>
 '''
