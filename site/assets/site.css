@@ -728,3 +728,6 @@ body.bare{background:transparent}
 /* quick check: route to a confirmed check */
 .confirm{margin:14px 0 0;font-size:14px;color:#B9C7D8;text-align:center}
 .confirm a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+.top .btn{white-space:nowrap}
+@media(max-width:1000px){.top .wrap{gap:22px}}
