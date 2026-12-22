@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const logo = () => document.querySelector('.top .logo svg');
   // 1. For the curious who open the console
   try {
-    console.log('%c  ✈  Carbon Heading  ⚓', 'font:700 20px sans-serif;color:#021932');
+    console.log('%c  ✈  Carbon Heading  ⚓', 'font:700 20px sans-serif;color:#0B2B26');
     console.log('Looking under the cowling? The calculators are plain JavaScript and run entirely in your browser: no uploads, no trackers, no cookies.\nIf you build ops software and want to integrate, say hello: hello@carbonheading.com');
   } catch (e) {}
   // 2. Konami code: cleared for take-off

@@ -73,11 +73,11 @@
     const max = Math.max(4, ...pts.map(p => p[1])), step = niceStep(max), top = Math.ceil(max / step) * step;
     const x = i => L + (pts.length < 2 ? 0 : i * (W - L - R) / (pts.length - 1)), y = v => T + (H - T - B) * (1 - v / top);
     let g = '';
-    for (let v = 0; v <= top; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#ECEEF0' : '#DFE2E6'}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${nf.format(v)}</text>`;
+    for (let v = 0; v <= top; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#E7EAE2' : '#D9DED4'}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${nf.format(v)}</text>`;
     const every = Math.ceil(pts.length / Math.max(2, Math.min(6, Math.floor((W - L) / 80))));
     pts.forEach((p, i) => { if (i % every === 0 && (pts.length - 1 - i >= every / 2 || i === 0) || i === pts.length - 1) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}">${short(p[0])}</text>`; });
     const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${unit} per day"><g>${g}</g><path d="${d}" fill="none" stroke="#021932" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><line class="xh" y1="${T}" y2="${H - B}" stroke="#8A93A0" stroke-dasharray="3 3" visibility="hidden"/><circle class="dot" r="4.5" fill="#021932" stroke="#fff" stroke-width="2" visibility="hidden"/><rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/></svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${unit} per day"><g>${g}</g><path d="${d}" fill="none" stroke="#0B2B26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><line class="xh" y1="${T}" y2="${H - B}" stroke="#84948C" stroke-dasharray="3 3" visibility="hidden"/><circle class="dot" r="4.5" fill="#0B2B26" stroke="#fff" stroke-width="2" visibility="hidden"/><rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/></svg>`;
     const svg = el.firstChild, xh = svg.querySelector('.xh'), dot = svg.querySelector('.dot');
     const move = e => {
       const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * W / b.width;
@@ -134,7 +134,7 @@
   function leadsTable(all) {
     const every = all.filter(l => !ltype || l.type === ltype), rows = every.slice(0, lmax);
     if (!rows.length) { $('t_leads').innerHTML = '<p class="empty">No leads of this kind in this period yet.</p>'; return; }
-    const what = l => l.type === 'contact' ? esc(l.subject || '') + (l.company ? `<br><span style="color:#5B6676">${esc(l.name || '')}, ${esc(l.company)}</span>` : '')
+    const what = l => l.type === 'contact' ? esc(l.subject || '') + (l.company ? `<br><span style="color:#55675F">${esc(l.name || '')}, ${esc(l.company)}</span>` : '')
       : l.type === 'result' ? `${esc(CALC[l.kind] || l.kind || 'Check')}: ${l.t == null ? '' : nf.format(l.t) + ' t, '}${esc(l.proposed || '')} from 2029${l.follow ? '<br><b>Happy to be contacted</b>' : ''}${l.alerts ? ' · alerts' : ''}`
       : l.type === 'plan' ? `Plan: ${esc(l.sector || '')}, ${esc(l.stand || '')}, from ${esc(l.start || '')}${l.country ? ', ' + esc(l.country) : ''}${l.t ? ', ' + nf.format(l.t) + ' t' : ''}${l.alerts ? ' · alerts' : ''}`
       : l.type === 'checklist' ? `Readiness checklist, ${esc(l.sector || 'both')}${l.alerts ? ' · alerts' : ''}` : `Alerts: ${esc(l.sector || 'both')}`;
