@@ -39,7 +39,7 @@ def nav(active):
         else: mob += f'<p class="mh">{t}</p>' + ''.join(f'<a class="sub" href="{x}"{cur(x)}>{n}</a>' for n, x in sub)
     return (f'<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap">'
             f'<a class="logo" href="index.html" aria-label="Carbon Heading home">{LOGO}carbon heading</a><nav class="mainnav" aria-label="Main">{items}</nav>'
-            f'<a class="btn go" href="contact.html?service=check">Free threshold check</a>'
+            f'<a class="btn go" href="contact.html?service=check">Book a free check</a>'
             f'<button class="menu" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div>'
             f'<nav class="mnav" id="mnav" aria-label="Menu"><div class="wrap">{mob}'
             '<a class="btn go" href="contact.html?service=check">Book a free threshold check</a></div></nav></header>')
