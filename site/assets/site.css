@@ -1145,3 +1145,5 @@ footer .logo:hover{color:var(--paper)}
 .band .tline-top{margin-bottom:64px}
 .band .split{margin-bottom:0}
 .hhome+.facts .wrap::before{display:none}
+.hhome .inst{background:var(--paper)!important;border:0}
+.hhome .inst::before{background:linear-gradient(225deg,#0B2B26 50%,var(--lime) 50%)!important}
