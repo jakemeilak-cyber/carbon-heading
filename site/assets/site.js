@@ -31,6 +31,18 @@ window.CH = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Header: blends into the hero at the top, turns solid with a hairline once you scroll
+  const top = () => document.documentElement.classList.toggle('at-top', window.scrollY < 12);
+  top(); window.addEventListener('scroll', top, { passive: true });
+  // Sector maps: the highlighted route draws once, the first time each map comes into view
+  const maps = document.querySelectorAll('.sector');
+  if (maps.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    maps.forEach(m => m.querySelectorAll('.art .hi:not(.dash)').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 1); } catch (e) {} }));
+    document.documentElement.classList.add('js-draw');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), { threshold: 0.45 });
+    maps.forEach(m => io.observe(m));
+  }
+
   // Countdown to the expected first monitoring year
   const cd = document.getElementById('countdown');
   if (cd) {

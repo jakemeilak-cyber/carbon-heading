@@ -178,6 +178,26 @@ HOME_FAQ = [
     ('We use Leon. Does that help?', 'Yes. Leon already records the fuel and Journey Log data the EU ETS needs. Our aviation check reads a Leon report export directly, and we have a <a href="leon-eu-ets-export.html">step-by-step guide</a> to setting it up.'),
     ('Is my data safe in the calculators?', 'Yes. Both calculators run entirely in your browser. Your flight or voyage log is never uploaded, stored or sent to us, and it is gone when you close the page.'),
 ]
+
+DELIVER_HTML = f"""<section id="deliver"><div class="wrap dgrid">
+<a class="notemock" href="downloads/sample-threshold-note.pdf?v=2" aria-label="Open a sample threshold note (PDF)"><span class="nm-doc">
+<span class="nm-hd"><span class="nm-brand">carbon heading</span><span>EU ETS threshold note</span></span>
+<span class="nm-for">Prepared for the accountable manager of Example Aviation Ltd <i>Sample</i></span>
+<span class="nm-t">Exempt today. Covered from 2029 if the 1,000&nbsp;t threshold is adopted.</span>
+<span class="nm-kpis"><span><em>Estimated CO2 a year</em><b>1,848&nbsp;t</b></span><span><em>Today</em><b class="nm-ok">Exempt</b></span><span><em>From 2029</em><b class="nm-bad">Covered</b></span></span>
+<span class="nm-rows"><span><em>Allowance cost a year, at &euro;85</em><b>about &euro;100,000</b></span><span><em>Small Emitters Tool</em><b>Eligible</b></span><span><em>Monitoring plan needed by</em><b>1 January 2029</b></span></span>
+<span class="nm-next"><em>What this means for you</em><span>Plan to submit a monitoring plan during 2028. Use the Small Emitters Tool, so no paid verifier.</span></span>
+</span></a>
+<div class="dcopy"><p class="kicker">What the free check gives you</p><h2>One page your accountable manager can act on</h2>
+<ul class="dlist"><li><b>Where you stand</b><span>Today, and under every proposal on the table, from a full year of your own flights or voyages.</span></li>
+<li><b>What it would cost</b><span>Tonnes with a surrender duty, priced at today&#39;s allowance price, with a range.</span></li>
+<li><b>What to do next</b><span>The simplest route you qualify for, and the dates to work back from.</span></li></ul>
+<p class="dmeta">Free &middot; Within two working days &middot; No obligation</p>
+<div class="row"><a class="btn go" href="contact.html?service=check">Book a free threshold check</a><a class="btn line" href="downloads/sample-threshold-note.pdf?v=2">See a sample (PDF)</a></div></div>
+</div></section>"""
+PHOTO_HTML = """<section class="photoband" aria-label="Flight operations"><picture><source media="(max-width:900px)" srcset="assets/photo-apron-900.jpg"><img src="assets/photo-apron.jpg" width="1717" height="960" alt="A business jet taxiing on a wet apron at dusk" loading="lazy" decoding="async"></picture>
+<div class="wrap pb-copy"><p class="kicker">Built around operations</p><p class="pb-q">Compliance should fit the way your operation already runs. Not the other way round.</p><p class="pb-s">We start from the data your ops platform already records: block times, fuel and the journey log.</p></div></section>"""
+
 add(file='index.html', prio='1.0',
     title='Carbon Heading: EU ETS advisers for aircraft and ship operators',
     desc='Free EU ETS threshold checks for business aviation, yachts and small ships, and fixed-fee readiness for the 2029 changes. Calculators run in your browser.',
@@ -198,7 +218,7 @@ add(file='index.html', prio='1.0',
 <div><b>2028&ndash;29</b><span>When business flights could come into scope</span></div>
 <div><b>&euro;80&ndash;85</b><span>Price of one allowance (1&nbsp;t CO2), December 2026</span></div>
 <div><b>Q1 2027</b><span>Parliament vote expected, then talks on the final text</span></div>
-</div></div>
+</div><div class="wrap srcrow"><span>Built on official sources</span><a href="https://climate.ec.europa.eu/eu-action/transport-decarbonisation/reducing-emissions-aviation_en" rel="noopener">European Commission proposal</a><a href="https://www.eurocontrol.int/tool/small-emitters-tool" rel="noopener">EUROCONTROL Small Emitters Tool</a><a href="https://www.emsa.europa.eu/reducing-emissions/extension-ets/faq-extension-ets.html" rel="noopener">EMSA maritime ETS guidance</a><em>Independent. No affiliation.</em></div></div>
 
 <section id="sectors"><div class="wrap">
 <div class="split"><h2>Two checks, one rulebook</h2><p>Each full check reads your own data in the browser and shows your position under today&#39;s rules and under every proposal on the table.</p></div>
@@ -209,13 +229,10 @@ add(file='index.html', prio='1.0',
 <p class="opsrow">Step-by-step export guides for <a href="leon-eu-ets-export.html">Leon</a><a href="fl3xx-eu-ets-export.html">FL3XX</a><a href="foreflight-eu-ets-export.html">ForeFlight</a><a href="schedaero-eu-ets-export.html">Schedaero</a><a href="myairops-eu-ets-export.html">myairops</a><a href="spreadsheet-eu-ets-flight-log.html">spreadsheets</a><small>Independent guides. No affiliation with these platforms.</small></p>
 </div></section>
 
-<section id="timeline"><div class="wrap">
-<div class="split"><h2>Where the law is now</h2><p>Monitoring plans need approval before the first monitoring year starts. Operators who wait for the final text will have months, not years, to set up.</p></div>
-{ROUTE}
-<p class="src">As reported on {UPDATED_TEXT}. Sources are listed in the <a href="eu-ets-1000-tonne-threshold.html">aviation guide</a> and the <a href="eu-ets-superyachts.html">yacht guide</a>.</p>
-</div></section>
+{DELIVER_HTML}
 
-{alerts()}
+{PHOTO_HTML}
+
 
 <section id="services"><div class="wrap">
 <div class="split"><h2>Set up once. Run it yourselves.</h2><p>Fixed fees, delivered remotely. Your company signs and submits every plan and report: we prepare, check and train.</p></div>
@@ -225,6 +242,7 @@ add(file='index.html', prio='1.0',
 <div class="fare"><span class="tag">Every year</span><h3>Ongoing support</h3><div class="price">€150 <small>a month, from</small></div><ul><li>Reminders before every deadline</li><li>Help with the annual report and verification</li><li>Plan updates when your fleet changes</li><li>Notes on rule changes that affect you</li></ul><div class="meta">Monthly, cancel any time</div><a class="btn line" href="contact.html?service=support">Ask about support</a></div>
 </div>
 <div class="more"><div><h3>Also available</h3><p>An annual report check, a simplified reporting review for operators already in the ETS, ops platform set-up, CORSIA and non-CO2, marine readiness and team training.</p></div><a class="btn line" href="services.html">See every service and price</a></div>
+<a class="planrow" href="readiness-planner.html"><span class="pr-k">Free readiness planner</span><b>Your EU ETS plan, with dates</b><span class="pr-t">Five questions, every step dated to your first surrender, added to your calendar.</span><span class="pr-go">Build my plan</span></a>
 <p class="small" style="margin-top:20px">Prices exclude VAT. Marine readiness is quoted per fleet.</p>
 </div></section>
 

@@ -13,6 +13,13 @@ const opts = sel => GROUPS.map(([g, f]) => {
 }).join('');
 let mode = root.dataset.mode || 'air';
 const showToday = !root.classList.contains('no-today');
+let firstShow = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showNum(el, t) {
+  if (!firstShow) { el.textContent = fmt(t); return; }
+  firstShow = false; const t0 = performance.now(), dur = 1100;
+  const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(t * e); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = '0'; requestAnimationFrame(step);
+}
 
 function row(type, hrs) {
   const d = document.createElement('div'); d.className = 'fleetrow';
@@ -24,6 +31,9 @@ function tape(t) {
   const pos = v => Math.min(100, Math.max(0, (Math.log10(Math.max(v, 100)) - 2) / 3 * 100));
   $('.ptr').style.left = pos(t) + '%';
   const bar = $('.bar'); if (bar) bar.style.setProperty('--p', pos(t) + '%');
+  // The heading line in the hero art turns to the result: 100 t points north-west, 100,000 t north-east
+  const hdg = document.querySelector('.hhome .hero-art .hdg');
+  if (hdg) hdg.style.transform = `rotate(${(pos(t) / 100) * 90 - 90}deg)`;
 }
 function cost(t, covered) {
   const el = root.querySelector('.costline'); if (!el) return;
@@ -44,7 +54,7 @@ function calc() {
       if (info.mtow < 5700) { light += h; return; }
       t += h * info.kgh * 3.16 / 1000;
     });
-    $('.num').textContent = fmt(t);
+    showNum($('.num'), t);
     tape(t);
     cost(t, t >= 1000);
     { const pvt0 = (root.querySelector('input[name=qop]:checked') || {}).value === 'pvt';
@@ -58,7 +68,7 @@ function calc() {
     $('.fine').textContent = 'How we estimate: typical fuel burn for each type, times block hours, times 3.16 t of CO2 per tonne of fuel. Assumes every flight starts or ends in the EEA.' + (light ? ' Aircraft under 5,700 kg are outside the scheme and not counted.' : '');
   } else {
     const e = M.estimate({ type: $('.mt').value, gt: $('.mg').value, length: $('.ml').value, fuelL: $('.mf').value, fuelType: 'MGO', intraPct: 60, extraPct: 20, berthPct: 15 });
-    $('.num').textContent = fmt(e.ets);
+    showNum($('.num'), e.ets);
     tape(e.ets);
     const T = e.tests;
     cost(e.ets, T.today || T.parl || T.comm);
