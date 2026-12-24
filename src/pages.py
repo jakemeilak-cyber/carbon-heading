@@ -67,7 +67,7 @@ def checklist_form(sector='both'):
 
 def checklist_offer(sector='both'):
     return f"""<section id="alerts" class="alertsband"><div class="wrap offer">
-<a href="readiness-planner.html" class="thumbl" aria-hidden="true" tabindex="-1"><img class="thumb" src="assets/planner-thumb.png" width="857" height="900" alt="" loading="lazy"></a>
+<a href="readiness-planner.html" class="thumbl" aria-hidden="true" tabindex="-1"><img class="thumb" src="assets/planner-thumb.png?v=2" width="857" height="900" alt="" loading="lazy"></a>
 <div><p class="kicker" style="margin:0 0 10px">Free readiness planner</p><h2>Your EU ETS plan, with dates</h2><p class="muted" style="margin:14px 0 22px">Answer five questions and get every step from today to your first surrender of allowances, dated for your start year, with your competent authority and the guide for each step. Tick steps off, add the dates to your calendar, print it for the board.</p>
 <p><a class="btn go" href="readiness-planner.html{'#s=ship' if sector == 'marine' else ''}">Build my plan</a></p>
 <details class="pdfalt"><summary>Prefer a PDF? Get the two-page checklist by email</summary>{checklist_form(sector)}</details></div></div></section>
@@ -166,7 +166,7 @@ add(file='index.html', prio='1.0',
     og='EU ETS advisers for aircraft and ship operators',
     scripts=['aviation-calc.js', 'marine-calc.js', 'quick.js'], faq=HOME_FAQ,
     ld=[{"@type": "WebSite", "@id": BASE + "#site", "name": "Carbon Heading", "alternateName": ["CarbonHeading", "carbonheading.com", "Carbon Heading EU ETS"], "url": BASE, "publisher": {"@id": BASE + "#org"}, "inLanguage": "en-GB"}],
-    body=f"""<div class="hero">{GRAT}<div class="wrap"><div class="g">
+    body=f"""<div class="hero hlight">{GRAT}<div class="wrap"><div class="g">
 <div><p class="kicker">EU ETS readiness for aviation and shipping</p>
 <h1>Will the EU ETS cover you from 2029? <span class="thin">Find out in twenty seconds.</span></h1>
 <p class="lede">From 2029 the EU plans one 1,000&nbsp;t threshold for every aircraft operator, and large yachts and smaller ships could follow. We check where you stand for free, then set you up to run compliance yourselves.</p>
@@ -202,7 +202,7 @@ add(file='index.html', prio='1.0',
 <section id="services"><div class="wrap">
 <div class="split"><h2>Set up once. Run it yourselves.</h2><p>Fixed fees, delivered remotely. Your company signs and submits every plan and report: we prepare, check and train.</p></div>
 <div class="fares">
-<div class="fare"><span class="tag">Start here</span><h3>Threshold check</h3><div class="price">Free</div><ul><li>Your full year run through the check and confirmed by us</li><li>A one-page note for your accountable manager or owner (<a href="downloads/sample-threshold-note.pdf">see a sample</a>)</li><li>A yearly re-check and alerts as the law changes</li></ul><div class="meta">Remote, within two working days</div><a class="btn" href="contact.html?service=check">Book your free check</a></div>
+<div class="fare"><span class="tag">Start here</span><h3>Threshold check</h3><div class="price">Free</div><ul><li>Your full year run through the check and confirmed by us</li><li>A one-page note for your accountable manager or owner (<a href="downloads/sample-threshold-note.pdf?v=2">see a sample</a>)</li><li>A yearly re-check and alerts as the law changes</li></ul><div class="meta">Remote, within two working days</div><a class="btn" href="contact.html?service=check">Book your free check</a></div>
 <div class="fare pick"><span class="tag">Most operators start here once in scope</span><h3>Readiness pack</h3><div class="price">€2,500 <small>from, one-off</small></div><ul><li>Monitoring plan using the simplest route you qualify for</li><li>Help opening your Union Registry account</li><li>Emissions procedure, data checks and half-day training</li><li>Yearly allowance budget</li></ul><div class="meta">Remote, fixed fee</div><a class="btn go" href="contact.html?service=readiness">Ask for a quote</a></div>
 <div class="fare"><span class="tag">Every year</span><h3>Ongoing support</h3><div class="price">€150 <small>a month, from</small></div><ul><li>Reminders before every deadline</li><li>Help with the annual report and verification</li><li>Plan updates when your fleet changes</li><li>Notes on rule changes that affect you</li></ul><div class="meta">Monthly, cancel any time</div><a class="btn line" href="contact.html?service=support">Ask about support</a></div>
 </div>
@@ -655,7 +655,7 @@ add(file='about.html', prio='0.5', title='About Carbon Heading | EU ETS advisers
 SERVICES = [
   # id, stage, name, price, price note, who it is for, includes, format
   ('check', 'find', 'Threshold check', 'Free', '', 'Any operator who is not sure whether the EU ETS applies now or from 2029.',
-   ['A year of flights or voyages run through the check and confirmed by us', 'A one-page note for your accountable manager or owner (<a href="downloads/sample-threshold-note.pdf">see a sample</a>)', 'A yearly re-check and alerts as the law changes'], 'Remote, within two working days'),
+   ['A year of flights or voyages run through the check and confirmed by us', 'A one-page note for your accountable manager or owner (<a href="downloads/sample-threshold-note.pdf?v=2">see a sample</a>)', 'A yearly re-check and alerts as the law changes'], 'Remote, within two working days'),
   ('readiness', 'ready', 'Readiness pack', '€2,500', 'from, one-off', 'Aircraft operators coming into scope under the 1,000 t threshold.',
    ['Monitoring plan using the simplest route you qualify for', 'Help opening your Union Registry account', 'Emissions procedure and data checks', 'Half-day team training', 'Yearly allowance budget'], 'Remote, fixed fee'),
   ('marine', 'ready', 'Marine readiness', 'Quoted', 'per fleet', 'Yacht and ship owners and managers coming into the EU ETS or MRV.',
@@ -740,7 +740,7 @@ add(file='contact.html', prio='0.6', title='Contact Carbon Heading | EU ETS thre
     body='''<section style="padding-top:64px"><div class="wrap contact">
 <div><p class="kicker">Free threshold check</p><h1 style="font-size:clamp(40px,5vw,64px)">Tell us about your operation</h1>
 <p class="lede" style="margin-top:20px">We reply within two working days. The check is free, there is no obligation, and any quote is fixed and in writing.</p>
-<ol class="next"><li>You send a few details, or your check result.</li><li>We ask for a year of flights or voyages and confirm where you stand.</li><li>You get a one-page note, and a fixed quote if you are coming into scope (<a href="downloads/sample-threshold-note.pdf">see a sample</a>).</li></ol>
+<ol class="next"><li>You send a few details, or your check result.</li><li>We ask for a year of flights or voyages and confirm where you stand.</li><li>You get a one-page note, and a fixed quote if you are coming into scope (<a href="downloads/sample-threshold-note.pdf?v=2">see a sample</a>).</li></ol>
 <div class="assure"><p><b>You stay in control.</b> Your company signs and submits everything and keeps its own registry credentials.</p><p><b>Independent.</b> No link to verifiers, ops platforms or allowance brokers.</p></div>
 <p class="small after" style="margin-top:22px">Prefer email? <a href="mailto:''' + EMAIL + '''">''' + EMAIL + '''</a>. Not sure what you need? <a href="services.html#chooser">Answer three questions</a>.</p></div>
 <div><form class="cf panel" id="cform" novalidate>
@@ -926,7 +926,7 @@ add(file='services.html', prio='0.9',
 <section id="how"><div class="wrap"><div class="split"><h2>How an engagement runs</h2><p>What happens after your first message. Nothing is billed until you accept a fixed quote.</p></div>
 <div class="route">
 <div class="wp"><div class="when">Day 1</div><h3>Free check</h3><p>Send a year of flights or voyages, or just your check result.</p></div>
-<div class="wp"><div class="when">Within two working days</div><h3>Result and fixed quote</h3><p>A one-page note on where you stand, and a written quote if you need us (<a href="downloads/sample-threshold-note.pdf">see a sample</a>).</p></div>
+<div class="wp"><div class="when">Within two working days</div><h3>Result and fixed quote</h3><p>A one-page note on where you stand, and a written quote if you need us (<a href="downloads/sample-threshold-note.pdf?v=2">see a sample</a>).</p></div>
 <div class="wp"><div class="when">Kick-off</div><h3>Set-up</h3><p>Plan, registry account, data process and training, built around your own platform.</p></div>
 <div class="wp"><div class="when">Every year</div><h3>Run it</h3><p>Yourselves, with support, or with your report checked before it goes in.</p></div>
 </div></div></section>
