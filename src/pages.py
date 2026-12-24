@@ -120,19 +120,23 @@ def faq_html(items, heading='Questions operators ask', eyebrow=None):
 
 def _timeline():
     import datetime as _d
-    start, end = _d.date(2026, 1, 1), _d.date(2030, 7, 1)
+    start, end = _d.date(2026, 7, 1), _d.date(2030, 7, 1)
     pos = lambda d: round((d - start).days / (end - start).days * 100, 1)
     now = pos(min(max(_d.date.today(), start), end))
     ms = [(_d.date(2027, 3, 1), 'Q1 2027', 'Parliament vote expected'), (_d.date(2028, 1, 1), '2028', 'Trial year with real data'),
-          (_d.date(2029, 1, 1), '1 Jan 2029', 'First monitoring year', ), (_d.date(2030, 4, 30), '2030', 'First report and surrender')]
-    yrs = ''.join(f'<span class="tl-y" style="left:{pos(_d.date(y,1,1))}%">{y}</span>' for y in range(2026, 2031))
-    m = ''.join(f'<div class="tl-m{" key" if i == 2 else ""}" style="left:{pos(d)}%"><i></i><b>{a}</b><span>{b}</span></div>' for i, (d, a, b) in enumerate(ms))
-    return (f'<div class="wrap"><div class="tline" aria-label="Timeline: Parliament vote expected Q1 2027, trial year 2028, first monitoring year from 1 January 2029, first report and surrender in 2030">'
+          (_d.date(2029, 1, 1), '1 Jan 2029', 'First monitoring year'), (_d.date(2030, 4, 30), '30 Apr 2030', 'First report and surrender')]
+    yrs = ''.join(f'<span class="tl-y" style="left:{pos(_d.date(y,1,1))}%"></span>' for y in range(2027, 2031))
+    m = ''.join(f'<div class="tl-m{" key" if i == 2 else ""}{" last" if i == 3 else ""}" style="left:{pos(d)}%"><i></i><b>{a}</b><span>{b}</span></div>' for i, (d, a, b) in enumerate(ms))
+    return (f'<div class="tline" role="img" aria-label="Timeline: Parliament vote expected in the first quarter of 2027, trial year 2028, first monitoring year from 1 January 2029, first report and surrender by 30 April 2030">'
             f'<div class="tl-track"><div class="tl-done" style="width:{now}%"></div></div>{yrs}'
-            f'<div class="tl-now" style="left:{now}%"><span>Today</span></div>{m}</div></div>')
+            f'<div class="tl-now" style="left:{now}%"><span>Today</span></div>{m}</div>')
 TIMELINE = _timeline()
 
-BAND = f"""<section class="band" id="countdown"><div class="tline-top">{TIMELINE}</div><div class="wrap split" style="align-items:center"><div><div class="count"><div><span data-d>–</span><small>days to the expected 2029 monitoring year</small></div><div><span data-w>–</span><small>weeks</small></div></div><h2>Near the line or over it? We&#39;ll confirm it, free.</h2></div><div><p style="margin-bottom:22px">Send us a year of flights or voyages. You get a confirmed result, a one-page note for your accountable manager or owner, and a plan if you are coming into scope.</p><div class="row"><a class="btn go" href="contact.html?service=check">Book a free threshold check</a><a class="btn line" href="readiness-checklist.html">Get the readiness checklist</a></div><span class="bnote">No obligation. Reply within two working days.</span></div></div></section>"""
+
+BAND = f"""<section class="band" id="countdown"><div class="wrap">
+<div class="bhead"><div><p class="kicker">Free threshold check</p><h2>Near the line or over it? We&#39;ll confirm it, free.</h2></div><div><p>Send us a year of flights or voyages. You get a confirmed result, a one-page note for your accountable manager or owner, and a plan if you are coming into scope.</p><div class="row"><a class="btn go" href="contact.html?service=check">Book a free threshold check</a><a class="btn line" href="readiness-checklist.html">Get the readiness checklist</a></div><span class="bnote">No obligation. Reply within two working days.</span></div></div>
+<div class="clock"><div class="count"><div class="cd-d"><span data-d>–</span><small>days to the expected first monitoring year</small></div><div class="cd-w"><span data-w>–</span><small>weeks</small></div></div>{TIMELINE}</div>
+</div></section>"""
 
 def article(file, title, h1, desc, crumb, lede, body, aside, sources, faq=None, related=None, og=None):
     rel = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in (related or []))
