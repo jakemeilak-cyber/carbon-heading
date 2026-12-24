@@ -13,46 +13,47 @@ DATE = '21 December 2026'
 LEGAL = 'Carbon Heading · carbonheading.com · hello@carbonheading.com'
 
 CSS = f'''
-@font-face{{font-family:"Inter Tight";font-weight:700;src:url({FONTS}/inter-tight-latin-700-normal.woff2)}}
-@font-face{{font-family:"Inter Tight";font-weight:600;src:url({FONTS}/inter-tight-latin-600-normal.woff2)}}
+@font-face{{font-family:Sora;font-weight:300;src:url({FONTS}/sora-latin-300-normal.woff2)}}
+@font-face{{font-family:Sora;font-weight:400;src:url({FONTS}/sora-latin-400-normal.woff2)}}
 @font-face{{font-family:Inter;font-weight:400;src:url({FONTS}/inter-latin-400-normal.woff2)}}
 @font-face{{font-family:Inter;font-weight:500;src:url({FONTS}/inter-latin-500-normal.woff2)}}
 @font-face{{font-family:Inter;font-weight:600;src:url({FONTS}/inter-latin-600-normal.woff2)}}
 @page{{size:A4;margin:0}}
 *{{box-sizing:border-box;margin:0}}
-body{{font:400 10.5pt/1.5 Inter,sans-serif;color:#021932;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.pg{{width:210mm;height:297mm;padding:16mm 17mm 14mm;position:relative;page-break-after:always;overflow:hidden}}
+body{{font:400 10pt/1.5 Inter,sans-serif;color:#26413A;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.pg{{width:210mm;height:297mm;padding:0 17mm 14mm;position:relative;page-break-after:always;overflow:hidden}}
 .pg:last-child{{page-break-after:auto}}
-.hd{{display:flex;justify-content:space-between;align-items:center;margin-bottom:10mm}}
-.brand{{display:flex;align-items:center;gap:8px;font:700 13pt "Inter Tight"}} .brand svg{{width:26px;height:26px;color:#021932}} .brand svg .lt{{fill:#fff}}
-.tag{{font:500 8.5pt Inter;color:#5B6676}}
-h1{{font:700 25pt/1.08 "Inter Tight";letter-spacing:-.02em;margin-bottom:4mm}}
-h2{{font:600 13pt/1.25 "Inter Tight";margin:7mm 0 3mm}}
-.lede{{font-size:11.5pt;color:#22344B;max-width:150mm}}
-.muted{{color:#5B6676}} .small{{font-size:8.5pt}}
-.box{{background:#E9EDF1;border-radius:6px;padding:4.5mm 5mm;margin:6mm 0}}
-.box h3{{font:600 10.5pt Inter;margin-bottom:2mm}}
+.hd{{display:flex;justify-content:space-between;align-items:center;margin:0 -17mm 11mm;padding:7mm 17mm;background:#0B2B26;color:#C9D6CF}}
+.brand{{display:flex;align-items:center;gap:9px;font:400 12pt/1 Sora;color:#F2F3EC;letter-spacing:-.01em}} .brand svg{{width:24px;height:24px;color:#F2F3EC}} .brand svg .lt{{fill:#0B2B26}} .brand svg .cn{{fill:#DBE64C}}
+.tag{{font:400 8.5pt Inter;color:#9DB5AC}}
+.kick{{display:flex;align-items:center;gap:3mm;font:500 8.5pt Inter;color:#1F6B55;margin-bottom:3mm}} .kick::before{{content:"";width:8mm;height:1px;background:#1F6B55}}
+h1{{font:300 28pt/1.08 Sora;letter-spacing:-.02em;color:#0B2B26;margin-bottom:4mm}}
+h2{{font:400 13pt/1.25 Sora;color:#0B2B26;margin:7mm 0 3mm;letter-spacing:-.01em}}
+.lede{{font-size:11pt;color:#26413A;max-width:150mm}}
+.muted{{color:#55675F}} .small{{font-size:8.5pt}}
+.box{{background:#F2F3EC;border-left:2px solid #1F6B55;padding:4.5mm 5mm;margin:6mm 0}}
+.box h3{{font:600 10pt Inter;color:#0B2B26;margin-bottom:2mm}}
 .box ul{{padding-left:4.5mm}} .box li{{margin:1mm 0}}
-.steps{{list-style:none;padding:0;border-top:1.2px solid #021932}}
-.steps li{{display:grid;grid-template-columns:7mm 1fr 34mm;gap:3mm;padding:3.4mm 0;border-bottom:1px solid #DFE2E6;align-items:start}}
-.cb{{width:4.6mm;height:4.6mm;border:1.4px solid #021932;border-radius:1mm;margin-top:.6mm}}
-.steps b{{font:600 10.5pt Inter;display:block}} .steps span{{color:#5B6676}}
-.when{{font:600 8.5pt Inter;color:#021932;background:#E9EDF1;border-radius:99px;padding:1mm 2.6mm;justify-self:end;white-space:nowrap}}
-table{{width:100%;border-collapse:collapse;font-size:9.5pt}} th{{text-align:left;font:500 8.5pt Inter;color:#5B6676;border-bottom:1.2px solid #021932;padding:1.6mm 2mm 1.6mm 0}}
-td{{border-bottom:1px solid #DFE2E6;padding:2.2mm 2mm 2.2mm 0;vertical-align:top}} td.n,th.n{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
-.cta{{position:absolute;left:17mm;right:17mm;bottom:22mm;background:#021932;color:#fff;border-radius:6px;padding:6mm 7mm;display:flex;justify-content:space-between;align-items:center;gap:8mm}}
-.cta b{{font:700 14pt/1.2 "Inter Tight";display:block;margin-bottom:1.5mm}} .cta p{{color:#B7C3D1;font-size:9.5pt}}
-.cta .btn{{background:#fff;color:#021932;font:600 10pt Inter;padding:3mm 5mm;border-radius:4px;white-space:nowrap;text-decoration:none}}
-.ft{{position:absolute;left:17mm;right:17mm;bottom:9mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#8A93A0;border-top:1px solid #DFE2E6;padding-top:2.5mm}}
-.kpis{{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:5mm 0}}
-.kpi{{border:1px solid #DFE2E6;border-radius:6px;padding:4mm}} .kpi .l{{font:500 8.5pt Inter;color:#5B6676}} .kpi b{{display:block;font:700 19pt/1.1 "Inter Tight";margin:1.5mm 0 1mm}}
-.pill{{display:inline-block;font:600 8.5pt Inter;padding:.6mm 2.6mm;border-radius:99px;color:#fff}} .ok{{background:#157347}} .bad{{background:#B42318}}
-.sample{{font:600 8pt Inter;color:#B42318;border:1.2px solid #B42318;border-radius:99px;padding:1mm 3mm}}
+.steps{{list-style:none;padding:0;border-top:1px solid #0B2B26}}
+.steps li{{display:grid;grid-template-columns:7mm 1fr 34mm;gap:3mm;padding:3.3mm 0;border-bottom:1px solid #DDE2DA;align-items:start}}
+.cb{{width:4.4mm;height:4.4mm;border:1.2px solid #0B2B26;border-radius:.6mm;margin-top:.6mm}}
+.steps b{{font:600 10pt Inter;color:#0B2B26;display:block}} .steps span{{color:#55675F}}
+.when{{font:500 8pt Inter;color:#1F6B55;border:1px solid #9DB5AC;border-radius:3px;padding:.8mm 2.4mm;justify-self:end;white-space:nowrap}}
+table{{width:100%;border-collapse:collapse;font-size:9.5pt}} th{{text-align:left;font:500 8.5pt Inter;color:#55675F;border-bottom:1px solid #0B2B26;padding:1.6mm 2mm 1.6mm 0}}
+td{{border-bottom:1px solid #DDE2DA;padding:2.2mm 2mm 2.2mm 0;vertical-align:top}} td.n,th.n{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
+.cta{{position:absolute;left:17mm;right:17mm;bottom:22mm;background:#0B2B26;color:#F2F3EC;border-radius:3px;padding:6mm 7mm;display:flex;justify-content:space-between;align-items:center;gap:8mm;overflow:hidden}}
+.cta b{{font:300 15pt/1.2 Sora;display:block;margin-bottom:1.5mm;letter-spacing:-.01em}} .cta p{{color:#C9D6CF;font-size:9.5pt}}
+.cta .btn{{background:#DBE64C;color:#0B2B26;font:600 10pt Inter;padding:3mm 5mm;border-radius:3px;white-space:nowrap;text-decoration:none}}
+.ft{{position:absolute;left:17mm;right:17mm;bottom:9mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#55675F;border-top:1px solid #DDE2DA;padding-top:2.5mm}}
+.kpis{{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:5mm 0;border-top:1px solid #0B2B26;border-bottom:1px solid #DDE2DA}}
+.kpi{{padding:4mm 4mm 4mm 0}} .kpi+.kpi{{border-left:1px solid #DDE2DA;padding-left:4mm}} .kpi .l{{font:500 8.5pt Inter;color:#55675F}} .kpi b{{display:block;font:300 22pt/1.1 Sora;color:#0B2B26;margin:1.5mm 0 1mm;letter-spacing:-.01em}}
+.pill{{display:inline-block;font:600 8.5pt Inter;padding:.6mm 2.6mm;border-radius:3px;color:#fff;letter-spacing:0}} .ok{{background:#1F6B55}} .bad{{background:#A3302A}}
+.sample{{font:600 8pt Inter;color:#A3302A;border:1px solid #A3302A;border-radius:3px;padding:1mm 3mm}}
 .two{{display:grid;grid-template-columns:1fr 1fr;gap:7mm}}
 '''
 
 def head(tag):
-    return f'<div class="hd"><div class="brand">{LOGO}Carbon Heading</div><div class="tag">{tag}</div></div>'
+    return f'<div class="hd"><div class="brand">{LOGO}carbon heading</div><div class="tag">{tag}</div></div>'
 def foot(n, of):
     return f'<div class="ft"><span>{LEGAL}</span><span>{n} / {of}</span></div>'
 
@@ -61,7 +62,7 @@ WHEN = ['Now', 'Now', 'Early 2027', 'Early 2027', 'During 2027', 'During 2027', 
 def checklist():
     rows = [f'<li><div class="cb"></div><div><b>{i + 1}. {t}</b><span>{d}</span></div><div class="when">{WHEN[i]}</div></li>' for i, (t, d) in enumerate(pages.CHECK)]
     p1 = f'''<div class="pg">{head("Readiness checklist · " + DATE)}
-<h1>The EU ETS 2029<br>readiness checklist</h1>
+<p class="kick">Free readiness checklist</p><h1>The EU ETS 2029<br>readiness checklist</h1>
 <p class="lede">Twelve steps from your first threshold check to your first surrender of allowances, in the order they need doing. For aircraft operators and ship owners coming into the scheme.</p>
 <div class="box"><h3>Where things stand, {DATE}</h3><ul>
 <li><b>Aviation:</b> the Commission proposes one 1,000 t CO2 threshold for every aircraft operator, expected from the 2029 monitoring year. Today most small commercial operators are exempt under the 243-flight test.</li>
