@@ -1252,3 +1252,20 @@ footer .logo:hover{color:var(--paper)}
 .inst .resbox .tape .tk:nth-of-type(4) span{left:6px!important;width:auto!important;text-align:left!important;white-space:nowrap}
 .inst .resbox+.fine+.btn.full,.inst .resbox~.btn.full{margin-top:16px!important}
 @media(max-width:640px){.inst .resbox .stand>div,.inst .resbox .costline{grid-template-columns:1fr!important;gap:6px!important}}
+/* Result panel on paper (24 Dec, v2): no green box, hairlines and ink */
+.hhome .inst .resbox{background:transparent;border-top:1px solid #C9D1C6;border-radius:0;padding:18px 0 0;margin-top:18px}
+.hhome .inst .resbox .rlabel{color:var(--muted)}
+.hhome .inst .resbox .readline .num{color:var(--ink)!important}
+.hhome .inst .resbox .readline .u{color:var(--ink2)!important}
+.hhome .inst .resbox .tape .bar{background:#DCE1D7!important}
+.hhome .inst .resbox .tape .bar::before{background:var(--fern)}
+.hhome .inst .resbox .tape .tk{border-left-color:var(--ink)!important}
+.hhome .inst .resbox .tape .tk span{color:var(--muted)!important}
+.hhome .inst .resbox .tape .ptr{border-top-color:var(--ink)!important}
+.hhome .inst .resbox .stand{border-top-color:#D3DACF!important}
+.hhome .inst .resbox .stand>div{border-bottom-color:#D3DACF!important}
+.hhome .inst .resbox .stand dt,.hhome .inst .resbox .cl-k,.hhome .inst .resbox .cl-r{color:var(--muted)!important}
+.hhome .inst .resbox .stand dd,.hhome .inst .resbox .costline,.hhome .inst .resbox .cl-v b{color:var(--ink)!important}
+.hhome .inst .resbox .stand b.cov{background:var(--ink)!important;color:var(--paper)!important}
+.hhome .inst .resbox .stand b.ex{color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink2)}
+.hhome .inst .resbox .costline{border-top-color:#D3DACF;border-bottom:1px solid #D3DACF}
