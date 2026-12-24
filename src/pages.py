@@ -26,10 +26,10 @@ def quick(mode='air', today=True, lead=True):
 <div class="fleet"></div><button type="button" class="add">Add another aircraft</button></div>
 <div class="sea" hidden><div class="grid2" style="margin-bottom:12px"><label>Vessel type<select class="mt"><option value="yacht_private">Private yacht</option><option value="yacht_commercial">Charter yacht</option><option value="general">General cargo</option><option value="offshore">Offshore / supply</option><option value="tanker">Tanker</option><option value="ropax">Ferry / ro-pax</option></select></label><label>Length, m<input class="ml" type="number" min="0" value="45" inputmode="decimal"></label></div>
 <div class="grid2"><label>Fuel a year, litres<input class="mf" type="number" min="0" step="1000" value="300000" inputmode="numeric"></label><label>Gross tonnage<input class="mg" type="number" min="0" value="499" inputmode="numeric"></label></div></div>
-<div class="readline"><span class="num">0</span><span class="u">t CO2 a year, estimated</span></div>
-<p class="costline" aria-live="polite"></p>
+<div class="resbox"><p class="rlabel">Estimated emissions</p><div class="readline"><span class="num">0</span><span class="u">t CO2 a year, estimated</span></div>
 <div class="tape" aria-hidden="true"><div class="bar"></div><div class="tk tk1" style="left:33.3%"><span>1,000 t</span></div><div class="tk" style="left:66.6%"><span>10,000 t</span></div><div class="tk" style="left:79.9%"><span>25,000 t</span></div><div class="ptr" style="left:0"></div></div>
 <dl class="stand" aria-live="polite"><div><dt class="r1">Today</dt><dd class="s1"></dd></div><div><dt class="r2">From 2029, as proposed</dt><dd class="s2"></dd></div></dl>
+<p class="costline" aria-live="polite"></p></div>
 <p class="fine"></p>
 <a class="btn go full" href="aviation.html#check">Check with your flight log</a>
 {'<p class="confirm">Near the line or over it? <a href="contact.html?service=check">Have us confirm it, free</a></p>' if lead else ''}

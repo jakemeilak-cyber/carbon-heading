@@ -1,15 +1,24 @@
 // Readiness checklist: emails the PDF link to the visitor, optionally signs them up for rule-change alerts, and tells Carbon Heading.
-const { TO, EMAIL, SITE, clean, guard, layout, btn, p, small, link, send, addContact } = require('./_lib');
+const { TO, EMAIL, SITE, C, FONT, HEAD, clean, guard, layout, btn, p, small, link, callout, send, addContact } = require('./_lib');
 const { lead } = require('./_store');
 const SECTORS = { aviation: 'aviation', marine: 'marine', both: 'aviation and marine' };
 const PDF = 'https://carbonheading.com/downloads/eu-ets-2029-readiness-checklist.pdf';
 
 function html(alerts) {
-  return layout({ preheader: 'Twelve steps from your first threshold check to your first surrender of allowances.', title: 'Your 2029 readiness checklist',
-    body: p('Twelve steps from your first threshold check to your first surrender of allowances, in the order they need doing. Two pages, ready to print for the board.')
-      + `<div style="margin:18px 0 10px">${btn(PDF, 'Download the checklist (PDF)')}</div>`
-      + p(`Prefer it dated for your own start year? The ${link(`${SITE}/readiness-planner`, 'readiness planner')} builds the same steps with your dates and your competent authority, and adds them to your calendar.`, 'margin-top:14px')
-      + p(`Not sure whether you are over 1,000 t? Our ${link(`${SITE}/contact?service=check`, 'free threshold check')} confirms it from a year of flights or voyages.`)
+  const doc = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 8px"><tr>
+<td width="150" valign="top" style="width:150px;padding:0 24px 0 0"><a href="${PDF}"><img src="${SITE}/assets/checklist-thumb.png?v=2" width="150" height="212" alt="First page of the checklist" style="display:block;border:1px solid ${C.line};width:150px;height:212px"></a></td>
+<td valign="top">
+ <div style="font:500 12.5px ${FONT};color:${C.fern}">PDF · 2 pages · A4</div>
+ <div style="margin:6px 0 10px;font:400 20px/1.3 ${HEAD};color:${C.ink};letter-spacing:-0.2px">Twelve steps, in the order they need doing</div>
+ <div style="margin:0 0 18px;font:14px/1.6 ${FONT};color:${C.ink2}">From your first threshold check to your first surrender of allowances. Ready to print for the board.</div>
+ ${btn(PDF, 'Download the checklist')}
+</td></tr></table>`;
+  return layout({ preheader: 'Twelve steps from your first threshold check to your first surrender of allowances.',
+    kicker: 'Readiness checklist', title: 'Your 2029 readiness checklist',
+    body: doc
+      + `<div style="height:1px;background:${C.line};margin:22px 0 22px;font-size:0;line-height:0">&nbsp;</div>`
+      + p(`<strong style="color:${C.ink}">Prefer it dated for your own start year?</strong> The ${link(`${SITE}/readiness-planner`, 'readiness planner')} builds the same steps with your dates and your competent authority, and adds them to your calendar.`)
+      + callout('Not sure whether you are over 1,000 t?', 'Our free threshold check confirms it from a year of flights or voyages, with a one-page note for your accountable manager or owner.', `${SITE}/contact?service=check`, 'Book a free threshold check')
       + (alerts ? small('We will also email you when the EU ETS rules change. Reply &ldquo;unsubscribe&rdquo; to stop at any time.') : '')
       + small('General information, not legal advice. Reply to this email with any question.') });
 }

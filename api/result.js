@@ -1,6 +1,6 @@
 // "Email me this result": the email is written here from numbers and fixed choices only.
 // Free text from the page never reaches the recipient, so the form cannot be used to send anyone else a message.
-const { TO, EMAIL, SITE, clean, num, fmt, k, guard, layout, btn, pill, rows, p, small, link, send, addContact } = require('./_lib');
+const { TO, EMAIL, SITE, C, FONT, HEAD, clean, num, fmt, k, guard, layout, btn, pill, rows, p, h2, small, link, callout, send, addContact } = require('./_lib');
 const { lead } = require('./_store');
 const STATUS = new Set(['covered', 'exempt', 'not covered']);
 const st = v => (STATUS.has(v) ? v : null);
@@ -29,22 +29,22 @@ function html(c) {
   if (c.today) list.push(['Today', pill(c.today)]);
   if (c.prop) list.push([c.air ? 'From 2029, as proposed' : 'Under the proposals', pill(c.prop)]);
   if (c.cost) list.push(['Allowance cost', c.cost.replace(/^about /, 'About ')]);
+  const title = c.covered ? 'You look to be in scope.' : 'You look to be under the line, for now.';
+  const hero = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:22px;border-top:1px solid ${C.hair}"><tr><td style="padding-top:22px">
+<div class="fig" style="font:300 64px/1 ${HEAD};color:${C.lime};letter-spacing:-2px">${fmt(c.t)}</div>
+<div style="margin-top:10px;font:14px/1.4 ${FONT};color:${C.sage}">${c.unit}, estimated</div></td></tr></table>`;
   const next = c.covered
-    ? p('<strong>You look to be in scope.</strong> Monitoring plans need approval before the first monitoring year, so the work starts well before 2029. We can confirm your number for free and show you the steps.')
-    : p('<strong>You look to be under the line for now.</strong> The margin moves with your fleet and flying, so it is worth confirming once with a full year of data. We do that for free.');
+    ? callout('Have us confirm it, free', 'Monitoring plans need approval before the first monitoring year, so the work starts well before 2029. Send us a year of flights or voyages and we confirm your number, with a one-page note for your accountable manager or owner.', `${SITE}/contact?service=check`, 'Book a free threshold check')
+    : callout('Confirm the margin once, free', 'Your position moves with your fleet and flying. Send us a full year of data and we confirm where you stand, with a one-page note for your records.', `${SITE}/contact?service=check`, 'Book a free threshold check');
   return layout({
     preheader: `About ${fmt(c.t)} ${c.unit}${c.prop ? `: ${c.prop} under the proposal` : ''}.`,
-    title: 'Your EU ETS check',
-    body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E9EDF1;border-radius:4px;margin:0 0 18px"><tr><td style="padding:20px 22px">
-<div style="font:700 40px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#021932;letter-spacing:-1px">${fmt(c.t)}</div>
-<div style="font:15px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#5B6676;margin-top:6px">${c.unit}, estimated</div></td></tr></table>
-${rows(list)}
-<div style="height:18px"></div>
+    kicker: 'Your EU ETS check', title, hero,
+    body: `${h2('Your result')}${rows(list)}
 ${next}
-<div style="margin:6px 0 4px">${btn(`${SITE}/contact?service=check`, 'Book a free threshold check')}${btn(`${SITE}/readiness-planner`, 'Build your readiness plan', true)}</div>
+<div style="margin:22px 0 0">${btn(`${SITE}/readiness-planner`, 'Build your readiness plan', true)}</div>
 ${c.quick ? small(`This is an estimate from aircraft types and block hours. ${link(`${SITE}/aviation`, 'Load a year of flights')} for the real figure.`) : ''}
 ${small('An estimate based on what you entered, not legal advice. The rules are proposals and can still change. Reply to this email with any question.')}`
-  });
+  }).replace(h2('Your result'), h2('Your result').replace('margin:28px', 'margin:0'));
 }
 
 module.exports = async (req, res) => {

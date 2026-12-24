@@ -26,9 +26,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="assets/fonts/sora-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=ff632112">
+<link rel="stylesheet" href="assets/site.css?v=ddc63a7d">
 <script src="assets/site.js?v=c1782ba9"></script>
-<script src="assets/aviation-calc.js?v=1e63411d" defer></script><script src="assets/marine-calc.js?v=c62ab03c" defer></script><script src="assets/quick.js?v=504726d5" defer></script>
+<script src="assets/aviation-calc.js?v=1e63411d" defer></script><script src="assets/marine-calc.js?v=c62ab03c" defer></script><script src="assets/quick.js?v=6cc7cab9" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://carbonheading.com/#org", "name": "Carbon Heading", "url": "https://carbonheading.com/", "logo": "https://carbonheading.com/assets/icon-512.png", "email": "hello@carbonheading.com", "description": "EU ETS compliance advisers for aircraft operators and ship owners: threshold checks, monitoring plans and readiness for the 2029 changes.", "sameAs": ["https://www.linkedin.com/company/carbon-heading"], "areaServed": "Europe", "address": {"@type": "PostalAddress", "addressCountry": "MT"}, "knowsAbout": ["EU Emissions Trading System", "EU ETS aviation", "EU ETS maritime", "MRV", "CORSIA", "FuelEU Maritime"]}]}</script>
 <base target="_blank">
 </head>
@@ -44,10 +44,10 @@
 <div class="fleet"></div><button type="button" class="add">Add another aircraft</button></div>
 <div class="sea" hidden><div class="grid2" style="margin-bottom:12px"><label>Vessel type<select class="mt"><option value="yacht_private">Private yacht</option><option value="yacht_commercial">Charter yacht</option><option value="general">General cargo</option><option value="offshore">Offshore / supply</option><option value="tanker">Tanker</option><option value="ropax">Ferry / ro-pax</option></select></label><label>Length, m<input class="ml" type="number" min="0" value="45" inputmode="decimal"></label></div>
 <div class="grid2"><label>Fuel a year, litres<input class="mf" type="number" min="0" step="1000" value="300000" inputmode="numeric"></label><label>Gross tonnage<input class="mg" type="number" min="0" value="499" inputmode="numeric"></label></div></div>
-<div class="readline"><span class="num">0</span><span class="u">t CO2 a year, estimated</span></div>
-<p class="costline" aria-live="polite"></p>
+<div class="resbox"><p class="rlabel">Estimated emissions</p><div class="readline"><span class="num">0</span><span class="u">t CO2 a year, estimated</span></div>
 <div class="tape" aria-hidden="true"><div class="bar"></div><div class="tk tk1" style="left:33.3%"><span>1,000 t</span></div><div class="tk" style="left:66.6%"><span>10,000 t</span></div><div class="tk" style="left:79.9%"><span>25,000 t</span></div><div class="ptr" style="left:0"></div></div>
 <dl class="stand" aria-live="polite"><div><dt class="r1">Today</dt><dd class="s1"></dd></div><div><dt class="r2">From 2029, as proposed</dt><dd class="s2"></dd></div></dl>
+<p class="costline" aria-live="polite"></p></div>
 <p class="fine"></p>
 <a class="btn go full" href="/aviation#check">Check with your flight log</a>
 

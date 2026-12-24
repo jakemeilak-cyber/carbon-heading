@@ -23,11 +23,12 @@ function row(type, hrs) {
 function tape(t) {
   const pos = v => Math.min(100, Math.max(0, (Math.log10(Math.max(v, 100)) - 2) / 3 * 100));
   $('.ptr').style.left = pos(t) + '%';
+  const bar = $('.bar'); if (bar) bar.style.setProperty('--p', pos(t) + '%');
 }
 function cost(t, covered) {
   const el = root.querySelector('.costline'); if (!el) return;
   const k = n => fmt(Math.round(n / 1000) * 1000);
-  el.textContent = !covered || t <= 0 ? '' : `Allowances would cost about €${k(t * 85)} a year at around €85 a tonne, today's price (€${k(t * 70)} to €${k(t * 100)} at €70 to €100).`;
+  el.innerHTML = !covered || t <= 0 ? '' : `<span class="cl-k">Allowance cost</span><span class="cl-v"><b>About €${k(t * 85)} a year</b><span class="cl-r">at €85 a tonne, today's price. €${k(t * 70)} to €${k(t * 100)} at €70 to €100.</span></span>`;
 }
 function stand(a, b) {
   const pill = ([k, label, txt]) => `<b class="${k}">${label}</b><span>${txt}</span>`;
