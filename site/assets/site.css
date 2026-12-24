@@ -1356,3 +1356,11 @@ html:not(.at-top) .top{background:rgba(11,43,38,.9)!important;backdrop-filter:sa
 #services .fares{background:transparent!important;border:0!important;border-top:1px solid var(--ink)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;overflow:visible}
 .photoband .pb-copy{width:100%}
 .nm-for i{display:inline-block}
+@media(min-width:821px){.photoband picture,.photoband img{left:auto;right:-6%;width:122%;object-position:100% 58%}.pb-q{max-width:520px}}
+@media(min-width:821px){
+.photoband{min-height:0;height:min(56vw,820px);align-items:flex-start}
+.photoband picture,.photoband img{left:0;right:auto;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.photoband::before{background:linear-gradient(180deg,rgba(6,32,27,.78) 0%,rgba(6,32,27,.35) 38%,rgba(6,32,27,0) 60%),linear-gradient(90deg,rgba(6,32,27,.55) 0%,rgba(6,32,27,0) 55%)}
+.pb-copy{padding-top:88px}
+.pb-q{max-width:640px}
+}
