@@ -67,7 +67,21 @@ def checklist_form(sector='both'):
 
 def checklist_offer(sector='both'):
     return f"""<section id="alerts" class="alertsband"><div class="wrap offer">
-<a href="readiness-planner.html" class="thumbl" aria-hidden="true" tabindex="-1"><img class="thumb" src="assets/planner-thumb.png?v=2" width="857" height="900" alt="" loading="lazy"></a>
+<a href="readiness-planner.html" class="planmock" aria-hidden="true" tabindex="-1"><span class="pm-sheet"><span class="pm-sk">Checklist PDF</span><span class="pm-st">The EU ETS 2029 readiness checklist</span></span><span class="pm-doc">
+<span class="pm-hd"><span>Readiness plan</span><span>Aircraft operator</span></span>
+<span class="pm-t">First monitoring year 2029</span>
+<span class="pm-bar"><i></i></span><span class="pm-p">3 of 12 steps done</span>
+<span class="pm-y">2027</span>
+<span class="pm-r done"><i></i><b>Run the threshold check</b><em>Done</em></span>
+<span class="pm-r done"><i></i><b>Name an owner for compliance</b><em>Done</em></span>
+<span class="pm-r done"><i></i><b>Find your administering authority</b><em>Done</em></span>
+<span class="pm-r next"><i></i><b>Choose your monitoring route</b><em>Oct 2027</em></span>
+<span class="pm-y">2028</span>
+<span class="pm-r"><i></i><b>Submit the plan for approval</b><em>Mid-2028</em></span>
+<span class="pm-r"><i></i><b>Open the Union Registry account</b><em>After approval</em></span>
+<span class="pm-y">2029</span>
+<span class="pm-r key"><i></i><b>First monitoring year starts</b><em>1 Jan 2029</em></span>
+</span></a>
 <div><p class="kicker" style="margin:0 0 10px">Free readiness planner</p><h2>Your EU ETS plan, with dates</h2><p class="muted" style="margin:14px 0 22px">Answer five questions and get every step from today to your first surrender of allowances, dated for your start year, with your competent authority and the guide for each step. Tick steps off, add the dates to your calendar, print it for the board.</p>
 <p><a class="btn go" href="readiness-planner.html{'#s=ship' if sector == 'marine' else ''}">Build my plan</a></p>
 <details class="pdfalt"><summary>Prefer a PDF? Get the two-page checklist by email</summary>{checklist_form(sector)}</details></div></div></section>
@@ -166,7 +180,7 @@ add(file='index.html', prio='1.0',
     og='EU ETS advisers for aircraft and ship operators',
     scripts=['aviation-calc.js', 'marine-calc.js', 'quick.js'], faq=HOME_FAQ,
     ld=[{"@type": "WebSite", "@id": BASE + "#site", "name": "Carbon Heading", "alternateName": ["CarbonHeading", "carbonheading.com", "Carbon Heading EU ETS"], "url": BASE, "publisher": {"@id": BASE + "#org"}, "inLanguage": "en-GB"}],
-    body=f"""<div class="hero hlight">{GRAT}<div class="wrap"><div class="g">
+    body=f"""<div class="hero hhome">{GRAT}<div class="wrap"><div class="g">
 <div><p class="kicker">EU ETS readiness for aviation and shipping</p>
 <h1>Will the EU ETS cover you from 2029? <span class="thin">Find out in twenty seconds.</span></h1>
 <p class="lede">From 2029 the EU plans one 1,000&nbsp;t threshold for every aircraft operator, and large yachts and smaller ships could follow. We check where you stand for free, then set you up to run compliance yourselves.</p>
@@ -210,19 +224,19 @@ add(file='index.html', prio='1.0',
 <p class="small" style="margin-top:20px">Prices exclude VAT. Marine readiness is quoted per fleet.</p>
 </div></section>
 
-<section class="dkband" id="trust"><div class="wrap">
+<section class="dkband lawband" id="trust"><div class="wrap">
+<div class="lawhead"><div><p class="kicker">Guides, kept current</p><h2>Where the law stands</h2></div><p>Plain-English guides to the proposals, checked against the official texts and updated when anything moves. Last update {UPDATED_TEXT}.</p></div>
+<div class="lawcards">
+<a href="eu-ets-1000-tonne-threshold.html"><span class="lc-k">Aviation</span><b>The 1,000&nbsp;t threshold: who it would catch, and when</b><span class="lc-f">Read the guide</span></a>
+<a href="eu-ets-superyachts.html"><span class="lc-k">Marine</span><b>Yachts and the EU ETS: what the review does and doesn&#39;t say</b><span class="lc-f">Read the guide</span></a>
+<a href="leon-eu-ets-export.html"><span class="lc-k">Ops platforms</span><b>Exporting an EU ETS flight log from Leon, step by step</b><span class="lc-f">Read the guide</span></a>
+</div>
+<p class="lawmore"><a href="guides.html">All guides</a><a href="eu-ets-deadlines.html">EU ETS deadlines</a><a href="readiness-planner.html">Readiness planner</a></p>
 <div class="principles">
 <div><h3>Advisory only</h3><p>We never file on your behalf or hold your registry credentials.</p></div>
 <div><h3>Independent</h3><p>No link to verifiers, ops platforms or allowance brokers, and we never verify work we prepared.</p></div>
 <div><h3>Built around operations</h3><p>We start from the data your ops platform already records, not from a blank template.</p></div>
 </div>
-<div class="tsplit"><h2>Where the law stands</h2><a href="guides.html">All guides</a></div>
-<div class="teasers">
-<a href="eu-ets-1000-tonne-threshold.html"><span>Aviation &middot; Updated {UPDATED_TEXT}</span><b>The 1,000&nbsp;t threshold: who it would catch, and when</b></a>
-<a href="eu-ets-superyachts.html"><span>Marine &middot; Updated {UPDATED_TEXT}</span><b>Yachts and the EU ETS: what the review does and doesn&#39;t say</b></a>
-<a href="leon-eu-ets-export.html"><span>Ops platforms</span><b>Exporting an EU ETS flight log from Leon, step by step</b></a>
-</div>
-<p class="small" style="margin:40px 0 0;color:var(--muted)">Why start now, and the dates to work back from: <a href="eu-ets-deadlines.html">EU ETS deadlines</a> and the <a href="readiness-planner.html">readiness planner</a>.</p>
 </div></section>
 """ + faq_html(HOME_FAQ) + BAND)
 
