@@ -15,28 +15,45 @@ ORG = {"@type": "ProfessionalService", "@id": BASE + "#org", "name": "Carbon Hea
        "knowsAbout": ["EU Emissions Trading System", "EU ETS aviation", "EU ETS maritime", "MRV", "CORSIA", "FuelEU Maritime"]}
 
 MENU = [
-  ('Aviation', 'aviation.html', [('Aviation threshold check', 'aviation.html'), ('The 1,000 t threshold', 'eu-ets-1000-tonne-threshold.html'), ('Compliance, step by step', 'eu-ets-business-aviation-compliance.html'), ('The Small Emitters Tool', 'eu-ets-small-emitters-tool.html'), ('Ops platform guides', 'flight-log-export.html')]),
-  ('Marine', 'marine.html', [('Marine ETS check', 'marine.html'), ('EU ETS for yachts', 'eu-ets-superyachts.html'), ('Ships under 5,000 GT', 'eu-ets-ships-under-5000-gt.html'), ('MRV for superyachts', 'superyacht-mrv.html'), ('FuelEU Maritime and yachts', 'fueleu-maritime-yachts.html')]),
+  ('Aviation', 'aviation.html', [('Aviation check', 'aviation.html'), ('The 1,000 t threshold', 'eu-ets-1000-tonne-threshold.html'), ('What it will cost from 2029', 'eu-ets-allowance-cost-2029.html'), ('Compliance, step by step', 'eu-ets-business-aviation-compliance.html'), ('The Small Emitters Tool', 'eu-ets-small-emitters-tool.html'), ('Ops platform guides', 'flight-log-export.html')]),
+  ('Marine', 'marine.html', [('Marine check', 'marine.html'), ('EU ETS for yachts', 'eu-ets-superyachts.html'), ('Ships under 5,000 GT', 'eu-ets-ships-under-5000-gt.html'), ('Who pays: owner or manager', 'who-pays-eu-ets-for-a-yacht.html'), ('MRV for superyachts', 'superyacht-mrv.html'), ('FuelEU Maritime', 'fueleu-maritime-yachts.html')]),
   ('Services', 'services.html', None),
-  ('Resources', 'guides.html', [('Readiness planner', 'readiness-planner.html'), ('2029 readiness checklist', 'readiness-checklist.html'), ('All guides', 'guides.html'), ('Questions and answers', 'questions.html'), ('Law updates', 'updates.html'), ('Who regulates you?', 'competent-authorities.html'), ('How the calculators work', 'methodology.html')]),
+  ('Resources', 'guides.html', [('Plan', None), ('Readiness planner', 'readiness-planner.html'), ('Readiness checklist (PDF)', 'readiness-checklist.html'), ('Deadlines each year', 'eu-ets-deadlines.html'), ('Learn', None), ('All guides', 'guides.html'), ('Questions and answers', 'questions.html'), ('Law updates', 'updates.html'), ('Who regulates you?', 'competent-authorities.html')]),
   ('About', 'about.html', None),
 ]
 CARET = '<svg class="caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 def nav(active):
     def cur(h): return ' aria-current="page"' if h == active else ''
     def is_in(h, sub): return h == active or any(x == active for _, x in (sub or []))
+    def cols(sub):
+        # split a submenu into labelled groups: a (label, None) item starts a new group
+        gs, g = [], None
+        for n, x in sub:
+            if x is None: g = [n, []]; gs.append(g)
+            else:
+                if g is None: g = ['', []]; gs.append(g)
+                g[1].append((n, x))
+        return gs
     items = ''
     for t, h, sub in MENU:
         if not sub:
             items += f'<a class="l" href="{h}"{cur(h)}>{t}</a>'
         else:
             on = ' on' if is_in(h, sub) else ''
-            items += (f'<div class="dd{on}"><a class="l" href="{h}" aria-haspopup="true">{t}{CARET}</a><div class="ddm"><div>'
-                      + ''.join(f'<a href="{x}"{cur(x)}>{n}</a>' for n, x in sub) + '</div></div></div>')
+            gs = cols(sub)
+            links = lambda gi: ''.join(f'<a href="{x}"{cur(x)}>{n}</a>' for n, x in gi)
+            inner = ('<div class="ddc">' + ''.join(f'<div class="ddg"><p class="ddh">{gl}</p>{links(gi)}</div>' for gl, gi in gs) + '</div>') if len(gs) > 1 else f'<div>{links(gs[0][1])}</div>'
+            items += (f'<div class="dd{on}"><a class="l" href="{h}" aria-haspopup="true">{t}{CARET}</a><div class="ddm{" cols" if len(gs) > 1 else ""}">{inner}</div></div>')
     mob = ''
     for t, h, sub in MENU:
-        if not sub: mob += f'<a href="{h}"{cur(h)}>{t}</a>'
-        else: mob += f'<p class="mh">{t}</p>' + ''.join(f'<a class="sub" href="{x}"{cur(x)}>{n}</a>' for n, x in sub)
+        if not sub: mob += f'<a class="mtop" href="{h}"{cur(h)}>{t}</a>'
+        else:
+            opn = ' open' if is_in(h, sub) else ''
+            body = ''
+            for gl, gi in cols(sub):
+                if gl: body += f'<p class="mgh">{gl}</p>'
+                body += ''.join(f'<a class="sub" href="{x}"{cur(x)}>{n}</a>' for n, x in gi)
+            mob += f'<details class="mg"{opn}><summary>{t}</summary><div class="mgb">{body}</div></details>'
     return (f'<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap">'
             f'<a class="logo" href="index.html" aria-label="Carbon Heading home">{LOGO}carbon heading</a><nav class="mainnav" aria-label="Main">{items}</nav>'
             f'<a class="btn go" href="contact.html?service=check">Book a free check</a>'
@@ -83,10 +100,10 @@ def mbar(file):
 PLIMSOLL = '<svg class="plimsoll" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 10h18" stroke="currentColor" stroke-width="1.6"/></svg>'
 FOOTER = f'''<footer><div class="wrap"><div class="g">
 <div class="fb"><a class="logo" href="index.html">{LOGO}carbon heading</a><p>Independent EU ETS advisers for business aviation, yachts and smaller ships. Based in Malta, working across Europe.</p><p>Our calculators run in your browser. Your logs are never uploaded or stored.</p></div>
-<div><h3>Aviation</h3><ul><li><a href="aviation.html">Aviation threshold check</a></li><li><a href="eu-ets-1000-tonne-threshold.html">The 1,000 t threshold</a></li><li><a href="eu-ets-business-aviation-compliance.html">Compliance, step by step</a></li><li><a href="flight-log-export.html">Ops platform guides</a></li></ul></div>
-<div><h3>Marine <span title="The Plimsoll mark: the sea's original line you must not cross." >{PLIMSOLL}</span></h3><ul><li><a href="marine.html">Marine ETS check</a></li><li><a href="eu-ets-superyachts.html">EU ETS for yachts</a></li><li><a href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></li><li><a href="superyacht-mrv.html">MRV for superyachts</a></li></ul></div>
-<div><h3>Resources</h3><ul><li><a href="readiness-planner.html">Readiness planner</a></li><li><a href="readiness-checklist.html">2029 readiness checklist</a></li><li><a href="questions.html">Questions and answers</a></li><li><a href="updates.html">Law updates</a></li></ul></div>
-<div><h3>Company</h3><ul><li><a href="services.html">Services and prices</a></li><li><a href="about.html">About</a></li><li><a href="partners.html">For partners</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h3>Aviation</h3><ul><li><a href="aviation.html">Aviation check</a></li><li><a href="eu-ets-1000-tonne-threshold.html">The 1,000 t threshold</a></li><li><a href="eu-ets-business-aviation-compliance.html">Compliance, step by step</a></li><li><a href="flight-log-export.html">Ops platform guides</a></li></ul></div>
+<div><h3>Marine <span title="The Plimsoll mark: the sea's original line you must not cross." >{PLIMSOLL}</span></h3><ul><li><a href="marine.html">Marine check</a></li><li><a href="eu-ets-superyachts.html">EU ETS for yachts</a></li><li><a href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></li><li><a href="superyacht-mrv.html">MRV for superyachts</a></li></ul></div>
+<div><h3>Resources</h3><ul><li><a href="readiness-planner.html">Readiness planner</a></li><li><a href="readiness-checklist.html">Readiness checklist (PDF)</a></li><li><a href="eu-ets-deadlines.html">Deadlines each year</a></li><li><a href="questions.html">Questions and answers</a></li><li><a href="updates.html">Law updates</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="services.html">Services and prices</a></li><li><a href="about.html">About</a></li><li><a href="partners.html">For partners</a></li><li><a href="contact.html">Contact</a></li><li><a href="methodology.html">How the calculators work</a></li></ul></div>
 </div><div class="bottom"><span>© {datetime.date.today().year} Carbon Heading. Screening estimates, not legal advice.</span><span class="fl"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="methodology.html">Methodology</a></span><span class="fl"><a class="li" href="https://www.linkedin.com/company/carbon-heading" rel="noopener" target="_blank" aria-label="Carbon Heading on LinkedIn" title="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="it/index.html" hreflang="it" lang="it">Italiano</a><a href="fr/index.html" hreflang="fr" lang="fr">Français</a><a href="de/index.html" hreflang="de" lang="de">Deutsch</a></span></div></div></footer>'''
 
 # Link preview image by sector: marine pages get the yacht map, aviation pages the flight map, the rest the general card.

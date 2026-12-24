@@ -1202,3 +1202,22 @@ footer .logo:hover{color:var(--paper)}
 .hhome .inst select,.hhome .inst input[type=number],.hhome .inst .emailres.dark input[type=email]{background-color:var(--paper)!important;border-color:#B9C3B6!important}
 .hhome .inst select:hover,.hhome .inst input[type=number]:hover{border-color:var(--ink2)!important}
 .hhome .inst select:focus,.hhome .inst input[type=number]:focus{border-color:var(--ink)!important;outline:none;box-shadow:0 0 0 3px rgba(31,107,85,.18)}
+/* Menu v2: grouped Resources dropdown, accordion phone menu */
+.ddm .ddc{display:grid!important;grid-template-columns:repeat(2,minmax(0,auto));gap:0;padding:10px 8px}
+.ddm .ddg{display:grid;align-content:start;padding:0 6px}
+.ddm .ddg+.ddg{border-left:1px solid var(--line);padding-left:12px}
+.ddm .ddh{margin:4px 12px 6px;font:500 12.5px var(--ui);color:var(--fern)}
+.mnav details.mg{border-bottom:1px solid var(--hair)}
+.mnav details.mg summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font:500 18px var(--ui);color:var(--paper);padding:14px 0;min-height:48px}
+.mnav details.mg summary::-webkit-details-marker{display:none}
+.mnav details.mg summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--sage);border-bottom:1.5px solid var(--sage);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.mnav details.mg[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.mnav .mgb{display:flex;flex-direction:column;padding:0 0 10px 14px;border-left:1px solid var(--hair);margin:0 0 12px 2px}
+.mnav .mgb a.sub{border-bottom:0!important;padding:9px 0!important;color:#C9D6CF!important}
+.mnav .mgb a.sub[aria-current]{color:var(--lime)!important}
+.mnav .mgh{margin:10px 0 2px;font:500 12.5px var(--ui);color:var(--lime)}
+.mnav .mgh:first-child{margin-top:4px}
+.mnav a.mtop{border-bottom:1px solid var(--hair)!important;min-height:48px;display:flex;align-items:center}
+.ddm .ddc{min-width:500px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.ddm .ddc a{white-space:nowrap}
+.top .mnav .btn.go{--bf:var(--lime)!important;background:var(--lime);color:var(--ink)!important;border-color:var(--lime)!important;justify-content:center}

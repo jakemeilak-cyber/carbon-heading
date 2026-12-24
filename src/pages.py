@@ -235,7 +235,7 @@ add(file='index.html', prio='1.0',
 <a href="eu-ets-superyachts.html"><span class="lc-k">Marine</span><b>Yachts and the EU ETS: what the review does and doesn&#39;t say</b><span class="lc-f">Read the guide</span></a>
 <a href="leon-eu-ets-export.html"><span class="lc-k">Ops platforms</span><b>Exporting an EU ETS flight log from Leon, step by step</b><span class="lc-f">Read the guide</span></a>
 </div>
-<p class="lawmore"><a href="guides.html">All guides</a><a href="eu-ets-deadlines.html">EU ETS deadlines</a><a href="readiness-planner.html">Readiness planner</a></p>
+<p class="lawmore"><a href="updates.html">Law updates</a><a href="is-the-eu-ets-extension-law-yet.html">Is it law yet?</a><a href="guides.html">All guides</a><a href="eu-ets-deadlines.html">EU ETS deadlines</a><a href="readiness-planner.html">Readiness planner</a></p>
 <div class="principles">
 <div><h3>Advisory only</h3><p>We never file on your behalf or hold your registry credentials.</p></div>
 <div><h3>Independent</h3><p>No link to verifiers, ops platforms or allowance brokers, and we never verify work we prepared.</p></div>
@@ -1061,7 +1061,7 @@ add(file='updates.html', prio='0.8',
     desc='Dated updates on the EU ETS revision for small aircraft operators, yachts and ships: votes, positions and deadlines, with sources.',
     crumbs=[('Home', 'index.html'), ('Law updates', 'updates.html')],
     body=f"""<div class="hero"><div class="wrap"><p class="kicker">Law updates</p><h1>Where the EU ETS revision stands</h1>
-<p class="lede">Every step that matters for small aircraft operators, yachts and smaller ships, newest first. Last updated {UPDATED_TEXT}.</p></div></div>
+<p class="lede">Every step that matters for small aircraft operators, yachts and smaller ships, newest first. Last updated {UPDATED_TEXT}.</p><p class="small" style="margin-top:14px">In short: <a href="is-the-eu-ets-extension-law-yet.html">is it law yet?</a> · Dates to plan around: <a href="eu-ets-deadlines.html">deadlines each year</a> and the <a href="readiness-planner.html">readiness planner</a>.</p></div></div>
 <section style="padding-top:24px"><div class="wrap"><div class="article"><ol class="updates">{_upd}</ol>
 <aside class="aside">{alerts(compact=True)}{AV_ASIDE}</aside></div></div></section>
 """ + BAND)
@@ -1634,7 +1634,18 @@ def answer(slug, group, q, short, body, sources, related, extra):
       re.sub('<[^>]+>', '', short)[:155].rsplit(' ', 1)[0].rstrip(',.:;') + '.',
       ('Questions', 'questions.html'),
       '', f'<div class="box answer"><p>{short}</p></div>\n' + body, aside, sources,
-      faq=[(q, short)] + extra, related=related + [('All questions', 'questions.html')])
+      faq=[(q, short)] + extra, related=related + _more(slug, group) + [('All questions', 'questions.html')])
+def _more(slug, group, n=3):
+    # three neighbouring questions from the same group, so no answer is a dead end
+    same = [a for a in ANSWERS if a[1] == group]
+    i = next(k for k, a in enumerate(same) if a[0] == slug)
+    rel = {h for _, h in next(a for a in ANSWERS if a[0] == slug)[6]}
+    out = []
+    for k in range(1, len(same)):
+        a = same[(i + k) % len(same)]
+        if QFILE(a[0]) not in rel: out.append((a[2], QFILE(a[0])))
+        if len(out) == n: break
+    return out
 import re
 for a in ANSWERS: answer(*a)
 
