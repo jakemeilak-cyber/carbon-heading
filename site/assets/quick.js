@@ -5,9 +5,12 @@ const root = document.getElementById('quick'); if (!root) return;
 const A = window.ETSCalc, M = window.MarineCalc;
 const $ = s => root.querySelector(s);
 const fmt = n => Math.round(n).toLocaleString('en-GB');
-const COMMON = ['PC12', 'B350', 'C25A', 'C25B', 'C25C', 'E55P', 'C56X', 'C68A', 'C700', 'LJ75', 'CL35', 'F2TH', 'FA7X', 'FA8X', 'GLF5', 'GLF6', 'GLEX', 'GL7T', 'E135', 'A319'];
-const types = COMMON.filter(k => A.TYPES[k]);
-const opts = sel => types.map(k => `<option value="${k}"${k === sel ? ' selected' : ''}>${A.TYPES[k].name}</option>`).join('');
+// Every type the full check knows, grouped by class and sorted by size
+const GROUPS = [['Turboprops', t => !t.jet], ['Light jets', t => t.jet && t.mtow < 10000], ['Midsize and super-midsize', t => t.jet && t.mtow >= 10000 && t.mtow < 25000], ['Large and long-range', t => t.jet && t.mtow >= 25000 && t.mtow < 60000], ['Bizliners and airliners', t => t.jet && t.mtow >= 60000]];
+const opts = sel => GROUPS.map(([g, f]) => {
+  const ks = Object.keys(A.TYPES).filter(k => f(A.TYPES[k])).sort((x, y) => A.TYPES[x].mtow - A.TYPES[y].mtow || A.TYPES[x].name.localeCompare(A.TYPES[y].name));
+  return ks.length ? `<optgroup label="${g}">${ks.map(k => `<option value="${k}"${k === sel ? ' selected' : ''}>${A.TYPES[k].name}</option>`).join('')}</optgroup>` : '';
+}).join('');
 let mode = root.dataset.mode || 'air';
 const showToday = !root.classList.contains('no-today');
 

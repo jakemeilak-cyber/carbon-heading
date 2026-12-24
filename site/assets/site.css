@@ -1197,3 +1197,8 @@ footer .logo:hover{color:var(--paper)}
 @media(max-width:820px){.clock .tl-m:first-of-type{border-top:0}.clock .count{padding-bottom:22px}}
 .bhead{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 @media(max-width:1000px){.clock .count{border-bottom:0!important;padding-bottom:0!important}}
+/* quick check fields in paper, outlined */
+.hhome .inst{--dk2:var(--paper)}
+.hhome .inst select,.hhome .inst input[type=number],.hhome .inst .emailres.dark input[type=email]{background-color:var(--paper)!important;border-color:#B9C3B6!important}
+.hhome .inst select:hover,.hhome .inst input[type=number]:hover{border-color:var(--ink2)!important}
+.hhome .inst select:focus,.hhome .inst input[type=number]:focus{border-color:var(--ink)!important;outline:none;box-shadow:0 0 0 3px rgba(31,107,85,.18)}
