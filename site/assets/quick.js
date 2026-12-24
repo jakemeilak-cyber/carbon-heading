@@ -13,7 +13,7 @@ const showToday = !root.classList.contains('no-today');
 
 function row(type, hrs) {
   const d = document.createElement('div'); d.className = 'fleetrow';
-  d.innerHTML = `<select class="qt" aria-label="Aircraft type">${opts(type)}</select><span class="hrs"><input class="qh" type="number" min="0" step="10" value="${hrs}" inputmode="numeric" aria-label="Block hours a year"><span aria-hidden="true">h a year</span></span><button type="button" class="x" aria-label="Remove this aircraft">✕</button>`;
+  d.innerHTML = `<select class="qt" aria-label="Aircraft type">${opts(type)}</select><span class="hrs"><input class="qh" type="number" min="0" step="10" value="${hrs}" inputmode="numeric" aria-label="Block hours a year"><span aria-hidden="true">h</span></span><button type="button" class="x" aria-label="Remove this aircraft">✕</button>`;
   d.querySelector('.x').addEventListener('click', () => { if ($('.fleet').children.length > 1) { d.remove(); calc(); } });
   return d;
 }

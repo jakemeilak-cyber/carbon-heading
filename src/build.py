@@ -129,10 +129,10 @@ def page(p):
 <meta property="og:locale" content="{i18n.T[L]["locale"] if L != 'en' else 'en_GB'}">
 {alternates(p['file'])}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="{pre}assets/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="{pre}assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="{pre}assets/icon-192.png?v=3" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="{pre}assets/fonts/sora-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
