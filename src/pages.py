@@ -358,6 +358,7 @@ AV_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
 <p style="margin-top:40px"><a class="btn line" href="eu-ets-1000-tonne-threshold.html">Read the full guide</a></p>
 </div></section>
 ''' + why_now() + alerts('aviation') + faq_html(AV_FAQ) + BAND
+AV_BODY = AV_BODY.replace('{ROUTE}', ROUTE).replace('{LOCK}', LOCK)
 add(file='aviation.html', prio='0.9',
     title='EU ETS threshold check for business aviation | Carbon Heading',
     desc='Free calculator: load your flight log and see if you are exempt from the EU ETS today and under the proposed 1,000 t threshold from 2029. Runs in your browser.',
@@ -492,6 +493,7 @@ MA_BODY = f'''<div class="hero">{GRAT}<div class="wrap"><div class="g">
 <p style="margin-top:36px" class="row"><a class="btn line" href="eu-ets-superyachts.html">Yacht guide</a><a class="btn line" href="eu-ets-ships-under-5000-gt.html">Ships under 5,000 GT</a></p>
 </div></section>
 ''' + why_now('sea') + alerts('marine') + faq_html(MA_FAQ, 'Questions owners ask') + BAND
+MA_BODY = MA_BODY.replace('{ROUTE}', ROUTE).replace('{LOCK}', LOCK)
 add(file='marine.html', prio='0.9',
     title='EU ETS check for yachts and ships under 5,000 GT | Carbon Heading',
     desc='Free EU ETS calculator for yachts over 24 m and ships from 400 GT: emissions in scope, allowance cost and coverage under each proposal. Runs in your browser.',

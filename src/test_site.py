@@ -63,5 +63,8 @@ async def main():
             await mp.screenshot(path=f'/home/claude/ch/shots/m-{name}.png', full_page=False)
         await b.close()
         print('outside requests:', outside)
+        import glob as _g, re as _r
+        for _f in _g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', '**', '*.html'), recursive=True):
+            for _m in set(_r.findall(r'\{[A-Z_]{3,}\}', open(_f).read())): errors.append((os.path.basename(_f), 'unfilled placeholder ' + _m))
         print('errors:', errors)
 asyncio.run(main()); srv.terminate()
